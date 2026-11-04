@@ -64,7 +64,7 @@ export async function DiscoverTopics({
               className={
                 tag === activeTag
                   ? "font-medium text-foreground underline decoration-border decoration-1 underline-offset-4 hover:decoration-primary"
-                  : "font-medium hover:underline hover:decoration-primary"
+                  : "font-light hover:underline hover:decoration-primary"
               }
             >
               {tag}
