@@ -127,7 +127,7 @@ export function BlogTopicsMenu({ topics, mode }: BlogTopicsMenuProps) {
               aria-current={mode.mode === "latest" ? "page" : undefined}
               onClick={() => setOpen(false)}
               className={cn(
-                "text-sm font-medium",
+                "text-sm font-light",
                 mode.mode === "latest"
                   ? "font-medium text-foreground underline decoration-border decoration-1 underline-offset-4 hover:decoration-primary"
                   : "hover:underline hover:decoration-primary",
@@ -143,7 +143,7 @@ export function BlogTopicsMenu({ topics, mode }: BlogTopicsMenuProps) {
                 aria-current={tag === activeTag ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "text-sm font-medium",
+                  "text-sm font-light",
                   tag === activeTag
                     ? "font-medium text-foreground underline decoration-border decoration-1 underline-offset-4 hover:decoration-primary"
                     : "hover:underline hover:decoration-primary",
