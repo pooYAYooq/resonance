@@ -127,6 +127,22 @@ describe("LikeToggle", () => {
     expect(screen.getByRole("button")).toHaveAttribute("aria-label", "Unlike");
   });
 
+  it.each(["compact", "reader", "collection", "icon"] as const)(
+    "uses the palette destructive colour for a liked %s heart",
+    (presentation) => {
+      render(
+        <LikeToggle
+          {...baseProps}
+          isLiked={true}
+          presentation={presentation}
+        />,
+      );
+      expect(screen.getByRole("button").querySelector("svg")).toHaveClass(
+        "text-destructive",
+      );
+    },
+  );
+
   it("uses aria-labelNotLiked when not liked", () => {
     render(<LikeToggle {...baseProps} isLiked={false} />);
     expect(screen.getByRole("button")).toHaveAttribute("aria-label", "Like");

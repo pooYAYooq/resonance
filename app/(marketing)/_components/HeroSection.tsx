@@ -14,10 +14,13 @@ import { AuthCTA } from "@/components/web/AuthCTA";
 export function HeroSection() {
   return (
     <section className="pt-24 pb-20 sm:pb-24">
-      <div className="relative border border-primary/5 bg-gradient-to-br from-muted/20 via-muted/10 to-primary/5 p-8 sm:p-12 lg:p-16 overflow-hidden">
+      <div
+        data-marketing-hero
+        className="relative border border-border/50 bg-gradient-to-br from-muted/20 via-muted/10 to-muted/5 p-8 sm:p-12 lg:p-16 overflow-hidden"
+      >
         {/* Decorative ambient blobs */}
-        <div className="absolute -top-100 -right-50 w-20 h-240 bg-primary/3 rounded-full blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-secondary/2 rounded-full blur-3xl" />
+        <div className="absolute -top-100 -right-50 w-20 h-240 bg-foreground/3 rounded-full blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-foreground/2 rounded-full blur-3xl" />
 
         <div className="relative z-10">
           <p className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both text-xs uppercase tracking-widest text-muted-foreground font-medium mb-4">

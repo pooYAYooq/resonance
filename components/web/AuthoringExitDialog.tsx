@@ -150,10 +150,8 @@ export function AuthoringExitDialog({
           {decision.kind === "confirm" && (
             <>
               <AlertDialogAction
-                variant={
-                  decision.risk === "sign-out" ? "destructive" : "outline"
-                }
-                className="h-auto min-h-11 whitespace-normal"
+                variant="outline"
+                className="h-auto min-h-11 whitespace-normal border-destructive text-destructive hover:text-destructive"
                 disabled={pending}
                 onClick={(event) => {
                   event.preventDefault();
@@ -164,6 +162,7 @@ export function AuthoringExitDialog({
               </AlertDialogAction>
               {decision.canSaveDraft && (
                 <AlertDialogAction
+                  variant="secondary"
                   className="h-auto min-h-11 whitespace-normal"
                   disabled={pending}
                   onClick={(event) => {
@@ -180,6 +179,7 @@ export function AuthoringExitDialog({
             decision.reason === "uncertain" &&
             onReconcile && (
               <AlertDialogAction
+                variant="secondary"
                 className="h-auto min-h-11 whitespace-normal"
                 disabled={pending}
                 onClick={(event) => {

@@ -17,7 +17,7 @@ export function FooterCTA() {
   if (isLoading) {
     return (
       <div className="md:max-w-xs w-full">
-        <div className="rounded-xs border border-primary/10 bg-gradient-to-tr from-muted/5 via-muted/5 to-primary/2 p-6">
+        <div className="rounded-xs border border-border/50 bg-gradient-to-tr from-muted/5 via-muted/5 to-muted/5 p-6">
           <div className="h-4 w-24 bg-muted/50 rounded-md animate-pulse mb-3" />
           <div className="h-3 w-full bg-muted/50 rounded-md animate-pulse mb-2" />
           <div className="h-3 w-5/6 bg-muted/50 rounded-md animate-pulse mb-4" />
@@ -29,7 +29,7 @@ export function FooterCTA() {
 
   return (
     <div className="md:max-w-xs w-full">
-      <div className="rounded-xs border border-primary/10 bg-gradient-to-tr from-muted/5 via-muted/5 to-primary/2 p-6">
+      <div className="rounded-xs border border-border/50 bg-gradient-to-tr from-muted/5 via-muted/5 to-muted/5 p-6">
         <div className="flex items-center gap-2 mb-3">
           <PenLine className="h-4 w-4 text-primary" />
           <span className="text-sm font-semibold text-foreground">

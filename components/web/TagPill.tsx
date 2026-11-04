@@ -21,7 +21,7 @@ export function TagPill({ tag, className }: TagPillProps) {
       href={`/blog?tag=${encodeURIComponent(tag)}`}
       className={cn(
         TAG_PILL_CLASSES,
-        "transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
+        "transition-colors hover:border-primary hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
         className,
       )}
     >

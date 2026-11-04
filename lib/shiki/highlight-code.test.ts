@@ -10,6 +10,19 @@ type ThemedToken = {
   };
 };
 
+function luminance(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((index) => {
+    const value = parseInt(hex.slice(index, index + 2), 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a: string, b: string) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 async function importAdapterWithHighlighter(
   createHighlighter: (options?: { themes: string[] }) => Promise<{
     loadLanguage: (language: string) => Promise<void>;
@@ -24,6 +37,26 @@ async function importAdapterWithHighlighter(
         themes: { light: string; dark: string };
       },
     ) => ThemedToken[][];
+    codeToTokens?: (
+      code: string,
+      options: {
+        lang: string;
+        themes: { light: string; dark: string };
+        defaultColor: false;
+      },
+    ) => {
+      tokens: Array<
+        Array<{
+          content: string;
+          offset: number;
+          htmlStyle?: Record<string, string>;
+        }>
+      >;
+      fg?: string;
+      bg?: string;
+      themeName?: string;
+      rootStyle?: string;
+    };
   }>,
 ) {
   vi.resetModules();
@@ -55,7 +88,7 @@ describe("highlightCode", () => {
 
     expect(highlighterOptions).toEqual([
       {
-        themes: ["github-dark"],
+        themes: ["github-light", "github-dark"],
         langs: [],
       },
     ]);
@@ -71,6 +104,90 @@ describe("highlightCode", () => {
       themes: ["github-dark", "github-light"],
       langs: [],
     });
+  });
+
+  it("returns editable tokens with accessible light and dark variables", async () => {
+    const codeToTokens = vi.fn(() => ({
+      tokens: [
+        [
+          {
+            content: "const",
+            offset: 0,
+            htmlStyle: {
+              "--shiki-light": "#000000",
+              "--shiki-dark": "#ffffff",
+            },
+          },
+        ],
+      ],
+      fg: "#000000",
+      bg: "#ffffff",
+      themeName: "test",
+      rootStyle: "",
+    }));
+    const { createEditorCodeHighlighter } = await importAdapterWithHighlighter(
+      async () => ({
+        loadLanguage: async () => undefined,
+        codeToTokens,
+      }),
+    );
+
+    const highlighter = await createEditorCodeHighlighter();
+    const result = highlighter.codeToTokens("const answer = 42", {
+      lang: "typescript",
+      themes: { light: "github-light", dark: "github-dark" },
+    });
+
+    expect(codeToTokens).toHaveBeenCalledWith("const answer = 42", {
+      lang: "typescript",
+      themes: { light: "github-light", dark: "github-dark" },
+      defaultColor: false,
+    });
+    expect(result.tokens[0][0].htmlStyle).toMatchObject({
+      "--shiki-light": "#000000",
+      "--shiki-dark": "#ffffff",
+    });
+    expect(result.tokens[0][0].htmlStyle).not.toHaveProperty("color");
+    expect(result.fg).toBeUndefined();
+    expect(result.bg).toBeUndefined();
+    expect(result.rootStyle).toBe(false);
+  });
+
+  it("adjusts live editor variables to the neutral code surfaces", async () => {
+    const codeToTokens = vi.fn(() => ({
+      tokens: [
+        [
+          {
+            content: "const",
+            offset: 0,
+            htmlStyle: {
+              "--shiki-light": "#777777",
+              "--shiki-dark": "#333333",
+            },
+          },
+        ],
+      ],
+    }));
+    const { createEditorCodeHighlighter } = await importAdapterWithHighlighter(
+      async () => ({
+        loadLanguage: async () => undefined,
+        codeToTokens,
+      }),
+    );
+
+    const highlighter = await createEditorCodeHighlighter();
+    const result = highlighter.codeToTokens("const answer = 42", {
+      lang: "typescript",
+      themes: { light: "github-light", dark: "github-dark" },
+    });
+    const styles = result.tokens[0][0].htmlStyle ?? {};
+
+    expect(contrast(styles["--shiki-light"], "#e2e2e2")).toBeGreaterThanOrEqual(
+      4.5,
+    );
+    expect(contrast(styles["--shiki-dark"], "#2a2a2a")).toBeGreaterThanOrEqual(
+      4.5,
+    );
   });
 
   it("returns dual-theme TypeScript tokens", async () => {

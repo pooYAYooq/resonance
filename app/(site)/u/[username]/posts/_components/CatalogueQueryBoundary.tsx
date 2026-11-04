@@ -76,10 +76,12 @@ export class CatalogueQueryBoundary extends Component<
         >
           <TriangleAlert
             aria-hidden="true"
-            className="size-12 text-muted-foreground"
+            className="size-12 text-destructive"
             strokeWidth={1.5}
           />
-          <h2 className="text-lg font-semibold">Could not load posts</h2>
+          <h2 className="text-lg font-semibold text-destructive">
+            Could not load posts
+          </h2>
           <p className="max-w-prose text-sm text-muted-foreground">
             Something went wrong while loading these published posts. Please try
             again.

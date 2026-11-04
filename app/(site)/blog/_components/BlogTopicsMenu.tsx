@@ -129,8 +129,8 @@ export function BlogTopicsMenu({ topics, mode }: BlogTopicsMenuProps) {
               className={cn(
                 "text-sm font-medium",
                 mode.mode === "latest"
-                  ? "text-primary"
-                  : "hover:text-primary hover:underline",
+                  ? "font-medium text-foreground underline decoration-border decoration-1 underline-offset-4 hover:decoration-primary"
+                  : "hover:underline hover:decoration-primary",
               )}
             >
               All topics
@@ -145,8 +145,8 @@ export function BlogTopicsMenu({ topics, mode }: BlogTopicsMenuProps) {
                 className={cn(
                   "text-sm font-medium",
                   tag === activeTag
-                    ? "text-primary"
-                    : "hover:text-primary hover:underline",
+                    ? "font-medium text-foreground underline decoration-border decoration-1 underline-offset-4 hover:decoration-primary"
+                    : "hover:underline hover:decoration-primary",
                 )}
               >
                 {tag}

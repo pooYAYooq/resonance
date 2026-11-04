@@ -103,7 +103,7 @@ describe("BlogPostCard", () => {
       "transition-colors",
       "motion-safe:transition-all",
       "md:motion-safe:hover:-translate-y-0.5",
-      "md:hover:bg-muted/30",
+      "md:hover:bg-muted/50",
     );
     expect(card).not.toHaveClass("gap-6", "py-6", "lg:grid-cols-[1fr_1fr]");
     const cover = screen.getByTestId("blog-card-cover");

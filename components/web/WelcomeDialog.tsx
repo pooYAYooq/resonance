@@ -133,12 +133,12 @@ export function WelcomeDialog() {
           }
           document.body.focus();
         }}
-        className="grid min-h-[188px] w-[440px] max-w-full place-items-center gap-0 overflow-hidden rounded-[9px] bg-[#ffffff] p-0 text-center text-[#33261e] shadow-[0_18px_60px_#1e2a2422] ring-0 sm:max-w-[440px] dark:bg-[#30231e] dark:text-[#f1ddd0] dark:shadow-[0_18px_60px_#00000055]"
+        className="grid min-h-[188px] w-[440px] max-w-full place-items-center gap-0 overflow-hidden rounded-[9px] bg-card p-0 text-center text-card-foreground shadow-[0_18px_60px_#1e2a2422] ring-0 sm:max-w-[440px]   dark:shadow-[0_18px_60px_#00000055]"
       >
         {/* Centred artwork band, faded 30% at each edge, nudged 3px below centre. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[118px] w-[min(340px,90%)] text-[#ab4a22] [transform:translate(-50%,calc(-50%_+_3px))] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_30%,#000_70%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_30%,#000_70%,transparent)] dark:text-[#efa471]"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[118px] w-[min(340px,90%)] text-primary [transform:translate(-50%,calc(-50%_+_3px))] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_30%,#000_70%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_30%,#000_70%,transparent)] "
         >
           <svg
             viewBox={`0 0 ${ART_WIDTH} ${ART_VIEWBOX_HEIGHT}`}
@@ -163,7 +163,7 @@ export function WelcomeDialog() {
           type="button"
           aria-label="Close welcome"
           onClick={close}
-          className="absolute top-[9px] right-[9px] grid size-[30px] cursor-pointer place-items-center rounded-[7px] text-[#33261e] opacity-65 hover:bg-[#00000010] hover:opacity-100 dark:text-[#f1ddd0] dark:hover:bg-[#ffffff14]"
+          className="absolute top-[9px] right-[9px] grid size-[30px] cursor-pointer place-items-center rounded-[7px] text-card-foreground opacity-65 hover:bg-[#00000010] hover:opacity-100 focus-visible:opacity-100 dark:hover:bg-[#ffffff14]"
         >
           <X className="size-[15px]" strokeWidth={1.8} />
         </button>

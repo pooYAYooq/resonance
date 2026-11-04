@@ -127,7 +127,9 @@ export function AuthSync({ children }: AuthSyncProps) {
           role="alert"
           className="fixed bottom-4 right-4 z-50 flex max-w-sm items-center gap-3 rounded-lg border border-border bg-background p-4 text-sm text-foreground shadow-lg"
         >
-          <span>We could not finish setting up your account.</span>
+          <span className="text-destructive">
+            We could not finish setting up your account.
+          </span>
           <button
             type="button"
             onClick={retry}

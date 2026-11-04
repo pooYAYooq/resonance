@@ -88,7 +88,7 @@ export function FollowerGrowthChart({
                         className={`min-w-0 flex-1 rounded-t-sm transition-colors ${
                           isZero
                             ? "bg-muted-foreground/25"
-                            : "bg-primary/80 hover:bg-primary"
+                            : "bg-primary hover:bg-primary-hover"
                         }`}
                         style={{ height: barHeight }}
                       />

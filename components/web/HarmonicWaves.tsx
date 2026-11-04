@@ -85,7 +85,7 @@ export function HarmonicWaves({ className }: { className?: string }) {
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-0 text-[#ab4a22] dark:text-[#efa471]",
+        "pointer-events-none absolute inset-0 text-primary",
         className,
       )}
     >

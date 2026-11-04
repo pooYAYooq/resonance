@@ -2518,7 +2518,7 @@ function CreateEditor() {
                 <Button
                   ref={reviewEntryRef}
                   type="button"
-                  className="bg-foreground text-background hover:bg-foreground/80 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+                  className="aria-disabled:pointer-events-none"
                   aria-disabled={
                     isPending ||
                     Boolean(sessionState.pendingTarget) ||
@@ -2535,7 +2535,7 @@ function CreateEditor() {
                 <Button
                   ref={reviewEntryRef}
                   type="button"
-                  className="bg-foreground text-background hover:bg-foreground/80 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+                  className="aria-disabled:pointer-events-none"
                   aria-disabled={
                     isPending ||
                     Boolean(sessionState.pendingTarget) ||
@@ -2612,7 +2612,7 @@ function TargetTransitionNotice({
 }) {
   if (error) {
     return (
-      <div className="rounded-md border border-destructive/50 bg-destructive/5 p-4 text-sm">
+      <div className="rounded-md border border-border bg-card p-4 text-sm text-destructive">
         {error}
       </div>
     );
@@ -2626,12 +2626,17 @@ function TargetTransitionNotice({
   }
   if (!onConfirm) return null;
   return (
-    <div className="flex flex-col gap-3 rounded-md border border-amber-500/50 bg-amber-500/5 p-4 text-sm">
+    <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-4 text-sm">
       <p>
         You have unsaved changes. Load the requested document and discard this
         session?
       </p>
-      <Button type="button" variant="outline" onClick={onConfirm}>
+      <Button
+        type="button"
+        variant="outline"
+        className="border-destructive text-destructive hover:text-destructive"
+        onClick={onConfirm}
+      >
         Load requested document
       </Button>
     </div>

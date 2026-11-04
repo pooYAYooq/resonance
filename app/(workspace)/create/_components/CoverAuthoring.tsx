@@ -100,7 +100,7 @@ export default function CoverAuthoring({
           <p
             id={`${helpId}-error`}
             role="alert"
-            className="rounded-md border border-destructive/50 bg-destructive/5 p-3 text-sm"
+            className="rounded-md border border-border bg-card p-3 text-sm text-destructive"
           >
             {REVIEW_BLOCKER_MESSAGES["cover-load-failed"]}
           </p>

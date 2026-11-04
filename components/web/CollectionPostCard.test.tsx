@@ -213,8 +213,8 @@ describe("CollectionPostCard", () => {
 
     expect(getCard(container)).toHaveClass(
       "sm:transition-colors",
-      "sm:hover:bg-muted/50",
-      "sm:focus-within:bg-muted/50",
+      "sm:hover:bg-muted",
+      "sm:focus-within:bg-muted",
     );
   });
 

@@ -132,7 +132,8 @@ function DeleteAllNotificationsDialogBody({
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction
-            variant="destructive"
+            variant="outline"
+            className="border-destructive-solid bg-destructive-solid text-destructive-foreground hover:bg-destructive-solid-hover hover:text-destructive-foreground"
             disabled={selectedEmpty}
             onClick={() => onConfirm(selectedScope)}
           >

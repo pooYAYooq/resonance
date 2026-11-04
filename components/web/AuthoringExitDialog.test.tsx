@@ -119,6 +119,12 @@ describe("AuthoringExitDialog", () => {
         name: "Sign out?",
       }),
     ).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Discard & sign out" }),
+    ).toHaveAttribute("data-variant", "outline");
+    expect(
+      screen.getByRole("button", { name: "Save & sign out" }),
+    ).toHaveAttribute("data-variant", "secondary");
     await user.click(
       screen.getByRole("button", { name: "Discard & sign out" }),
     );

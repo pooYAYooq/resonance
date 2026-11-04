@@ -53,9 +53,9 @@ export default async function BlogPost({ searchParams }: BlogPageProps) {
         data-testid="blog-hero"
         className="-mx-4 pt-0 pb-8 sm:pb-10 md:mx-0 md:pt-8 lg:pt-12"
       >
-        <div className="relative border border-primary/5 bg-linear-to-br from-muted/20 via-muted/10 to-primary/5 p-6 sm:p-10 lg:p-16 overflow-hidden">
-          <div className="absolute -top-100 -right-50 w-20 h-240 bg-primary/3 rounded-full blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-secondary/2 rounded-full blur-3xl" />
+        <div className="relative border border-border/50 bg-linear-to-br from-muted/20 via-muted/10 to-muted/5 p-6 sm:p-10 lg:p-16 overflow-hidden">
+          <div className="absolute -top-100 -right-50 w-20 h-240 bg-foreground/3 rounded-full blur-3xl" />
+          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-foreground/2 rounded-full blur-3xl" />
           <div className="relative z-10">
             <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium mb-3 sm:mb-4">
               Resonance / Blog
@@ -105,7 +105,7 @@ export default async function BlogPost({ searchParams }: BlogPageProps) {
             {mode.mode !== "latest" ? (
               <Link
                 href={`${buildDiscoverLatestLink()}#blog-results`}
-                className="shrink-0 whitespace-nowrap text-sm font-medium text-primary hover:underline"
+                className="shrink-0 whitespace-nowrap text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
               >
                 All posts
               </Link>

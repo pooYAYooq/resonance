@@ -124,7 +124,7 @@ export function AuthorShowcase({
             {username !== null ? (
               <Link
                 href={`${buildProfilePath(username)}/posts`}
-                className="flex shrink-0 items-center gap-2 text-[11px] whitespace-nowrap text-[#ab4a22] hover:underline md:text-[12px] dark:text-[#efa471]"
+                className="flex shrink-0 items-center gap-2 text-[11px] whitespace-nowrap text-foreground underline underline-offset-4 hover:text-primary md:text-[12px]"
               >
                 View all posts
                 <ArrowRight aria-hidden="true" className="size-[15px]" />

@@ -42,7 +42,7 @@ export async function DiscoverTopics({
         </p>
         <Link
           href={`${buildDiscoverLatestLink()}#blog-results`}
-          className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
+          className="mt-4 inline-block text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
         >
           Browse all posts
         </Link>
@@ -63,8 +63,8 @@ export async function DiscoverTopics({
               aria-current={tag === activeTag ? "page" : undefined}
               className={
                 tag === activeTag
-                  ? "font-medium text-primary"
-                  : "font-medium hover:text-primary hover:underline"
+                  ? "font-medium text-foreground underline decoration-border decoration-1 underline-offset-4 hover:decoration-primary"
+                  : "font-medium hover:underline hover:decoration-primary"
               }
             >
               {tag}

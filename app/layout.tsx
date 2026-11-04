@@ -69,7 +69,7 @@ export default function RootLayout({
           <ConvexClientProvider>
             <AuthoringExitProvider>{children}</AuthoringExitProvider>
           </ConvexClientProvider>
-          <Toaster richColors closeButton />
+          <Toaster closeButton />
         </ThemeProvider>
       </body>
     </html>

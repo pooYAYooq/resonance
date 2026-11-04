@@ -105,7 +105,7 @@ export function CommentComposer({
           <span>Sign in to join the conversation.</span>
           <Button
             variant="link"
-            className="h-auto p-0"
+            className="h-auto p-0 text-foreground underline hover:text-primary"
             onClick={() =>
               router.push(buildAuthHref("/auth/login", getCurrentReturnTo()))
             }
@@ -114,7 +114,7 @@ export function CommentComposer({
           </Button>
           <Button
             variant="link"
-            className="h-auto p-0"
+            className="h-auto p-0 text-foreground underline hover:text-primary"
             onClick={() =>
               router.push(buildAuthHref("/auth/sign-up", getCurrentReturnTo()))
             }

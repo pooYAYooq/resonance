@@ -97,10 +97,10 @@ export function AuthorProfile({
 
   return (
     <div className="flex min-w-0 flex-col">
-      <div className="relative flex min-h-[178px] flex-col justify-center overflow-hidden rounded-lg bg-[#f5efe7] px-[25px] py-[30px] md:min-h-[216px] md:px-[42px] md:py-[39px] dark:bg-[#30231e]">
+      <div className="relative flex min-h-[178px] flex-col justify-center overflow-hidden rounded-lg bg-muted px-[25px] py-[30px] md:min-h-[216px] md:px-[42px] md:py-[39px] ">
         <HarmonicWaves />
         {hasKicker ? (
-          <p className="relative z-1 flex flex-wrap items-center gap-x-[9px] gap-y-[5px] text-[10px] tracking-[0.025em] text-[#33261e] opacity-80 md:text-[11px] dark:text-[#f1ddd0]">
+          <p className="relative z-1 flex flex-wrap items-center gap-x-[9px] gap-y-[5px] text-[10px] tracking-[0.025em] text-foreground opacity-80 md:text-[11px] ">
             {countryName !== null ? <span>{countryName}</span> : null}
             {countryName !== null && hasJoined ? (
               <span aria-hidden="true">·</span>
@@ -114,7 +114,7 @@ export function AuthorProfile({
             ) : null}
           </p>
         ) : null}
-        <h1 className="relative z-1 mt-[14px] max-w-[270px] text-[clamp(35px,5.5vw,65px)] leading-[1.03] font-semibold tracking-[-0.075em] text-[#33261e] [overflow-wrap:anywhere] md:max-w-[580px] dark:text-[#f1ddd0]">
+        <h1 className="relative z-1 mt-[14px] max-w-[270px] text-[clamp(35px,5.5vw,65px)] leading-[1.03] font-semibold tracking-[-0.075em] text-foreground [overflow-wrap:anywhere] md:max-w-[580px] ">
           {displayName}
         </h1>
       </div>
@@ -148,7 +148,7 @@ export function AuthorProfile({
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer nofollow ugc"
-                    className="text-[#ab4a22] hover:underline dark:text-[#efa471]"
+                    className="text-foreground underline underline-offset-4 hover:text-primary"
                   >
                     {SOCIAL_LABELS[platform]} <span aria-hidden="true">↗</span>
                   </a>

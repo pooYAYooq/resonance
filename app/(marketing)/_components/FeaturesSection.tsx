@@ -59,11 +59,11 @@ export function FeaturesSection() {
             return (
               <Card
                 key={feature.title}
-                className={`animate-in fade-in-0 slide-in-from-bottom-4 duration-700 ${delayClass} fill-mode-both transition-all hover:shadow-lg hover:border-primary/20`}
+                className={`animate-in fade-in-0 slide-in-from-bottom-4 duration-700 ${delayClass} fill-mode-both transition-all hover:shadow-lg hover:border-input`}
               >
                 <CardHeader>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 text-primary">
+                    <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-muted text-foreground">
                       <Icon className="h-5 w-5" />
                     </div>
                   </div>

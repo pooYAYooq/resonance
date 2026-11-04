@@ -75,7 +75,11 @@ export function DeletePostDialog({
           <AlertDialogAction
             variant="outline"
             disabled={pending}
-            className="text-destructive hover:border-destructive! hover:bg-destructive! hover:text-management-delete-foreground!"
+            className={
+              kind === "pending-update"
+                ? "border-destructive text-destructive hover:text-destructive"
+                : "border-destructive-solid bg-destructive-solid text-destructive-foreground hover:bg-destructive-solid-hover hover:text-destructive-foreground"
+            }
             onClick={(event) => {
               event.preventDefault();
               onConfirm();

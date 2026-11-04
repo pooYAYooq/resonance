@@ -330,6 +330,7 @@ export function UsernameEditor({
         />
         <Button
           type="button"
+          variant="secondary"
           disabled={!canSave}
           onClick={requestSave}
           className="cursor-pointer"
@@ -362,14 +363,14 @@ export function UsernameEditor({
       {usernameConflict && (
         <div
           role="alert"
-          className="flex flex-col gap-2 text-sm text-destructive"
+          className="flex flex-col gap-2 text-sm text-foreground"
         >
           <p>{CONFLICT_MESSAGE}</p>
           <Button
             type="button"
             variant="outline"
             size="sm"
-            className="w-fit"
+            className="w-fit border-destructive text-destructive hover:text-destructive"
             onClick={handleReload}
           >
             Load saved username
@@ -407,6 +408,7 @@ export function UsernameEditor({
             </Button>
             <Button
               type="button"
+              variant="secondary"
               disabled={pending}
               onClick={() => {
                 if (confirmation !== null) void submit(confirmation.target);

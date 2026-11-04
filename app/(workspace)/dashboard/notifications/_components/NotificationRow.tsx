@@ -198,8 +198,8 @@ export function NotificationRow({
   const hasDetails = notification.type !== "follow";
 
   const cardClassName = cn(
-    "min-w-0 w-full rounded-sm border border-border p-1 transition-colors hover:bg-muted/50 focus-within:bg-muted/50",
-    isUnread ? "bg-muted/50" : "bg-card",
+    "min-w-0 w-full rounded-sm border border-border p-1 transition-colors hover:bg-muted focus-within:bg-muted",
+    isUnread ? "bg-muted" : "bg-card",
   );
 
   const handleActivate = () => {
@@ -229,7 +229,7 @@ export function NotificationRow({
         data-testid="notification-mobile"
         className={cn(
           "-mx-4 grid grid-cols-[42px_minmax(0,1fr)] gap-x-2 px-4 py-3 transition-colors sm:hidden",
-          isUnread && "bg-muted/50",
+          isUnread && "bg-muted",
         )}
       >
         {/* A: Avatar, actor, and action. */}

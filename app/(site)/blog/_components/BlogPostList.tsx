@@ -64,7 +64,7 @@ export function BlogPostList({ mode }: BlogPostListProps) {
           mode.mode === "latest" ? null : (
             <Link
               href={`${buildDiscoverLatestLink()}#blog-results`}
-              className="text-sm font-medium text-primary hover:underline"
+              className="text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
             >
               {mode.mode === "search" ? "Clear search" : "Browse all posts"}
             </Link>
