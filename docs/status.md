@@ -6,9 +6,11 @@ a session history.
 
 ## Current focus
 
-V1-21 visual system. V1-20 is complete: the author gallery, feed, Blog, and
-Saved/Liked cards share the post-card primitives, and the collection matrix from
-320 to 1920 is recorded in
+V1-21 visual system. PR 1 colour is implemented and verified on
+`feat/visual-colour-system`; review and merge are pending. Typography is the
+next area. V1-20 is complete: the author gallery, feed, Blog, and Saved/Liked
+cards share the post-card primitives, and the collection matrix from 320 to 1920
+is recorded in
 [accessibility evidence](ACCESSIBILITY.md#saved-and-liked-card-primitives-2026-10-31).
 Landing is V1-29; Dashboard Overview is V1-28. Both are final v1.0 surfaces,
 after V1-21/V1-23 and before release readiness.
@@ -16,12 +18,12 @@ after V1-21/V1-23 and before release readiness.
 
 ## Next action
 
-Start V1-21, including Follow/Following colors and the light-theme contrast
-observations from V1-11. V1-28 and V1-29 each need a design session before
-implementation. V1-28 must settle the dashboard's purpose, composition, and data
-needs, and may change the architecture. V1-29 uses authored mock visuals, not
-live posts. The public Blog and signed-in feed matrices, plus search and
-responsive filter regressions, are recorded in
+Review and merge the colour PR, then start the typography area. V1-28 and V1-29
+each need a design session before implementation. V1-28 must settle the
+dashboard's purpose, composition, and data needs, and may change the
+architecture. V1-29 uses authored mock visuals, not live posts. The public Blog
+and signed-in feed matrices, plus search and responsive filter regressions, are
+recorded in
 [accessibility evidence](ACCESSIBILITY.md#feed-and-blog-cards-2026-10-30).
 The remaining physical-mobile verification for auth is recorded in
 [known limitations](KNOWN_LIMITATIONS.md#authentication-and-sessions).

@@ -172,6 +172,11 @@ work is tracked in `ROADMAP.md`.
 
 ### Changed
 
+- Refined the light and dark colour system around neutral surfaces, a restrained
+  ember accent, coordinated status colours, and visible focus states. The
+  palette is shared across navigation, reader surfaces, authoring,
+  notifications, charts, and code blocks, with WCAG AA contrast verified for
+  interface text and focus indicators.
 - Page and panel scrollbars use a consistent, theme-aware appearance, and
   confirmation dialogs preserve the page layout when scrolling is locked.
 - Create's writing canvas fills the page background and places its Undo and
