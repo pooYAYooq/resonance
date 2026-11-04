@@ -90,7 +90,7 @@ export function AuthorPostCard({
   return (
     <Card
       data-featured={featured ? "true" : undefined}
-      className="relative h-full gap-0 overflow-visible rounded-sm p-0 transition-colors hover:bg-muted/30"
+      className="relative h-full gap-0 overflow-visible rounded-sm p-0 transition-colors hover:bg-muted/50"
     >
       <Link
         href={`/blog/${post.postId}`}

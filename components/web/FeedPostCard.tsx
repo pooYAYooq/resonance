@@ -53,7 +53,7 @@ export function FeedPostCard({
   return (
     <Card
       className={cn(
-        "h-full gap-0 overflow-hidden rounded-sm p-0 transition-colors motion-safe:transition-all max-md:rounded-none max-md:bg-transparent max-md:shadow-none max-md:ring-0 md:motion-safe:hover:-translate-y-0.5 md:hover:bg-muted/30",
+        "h-full gap-0 overflow-hidden rounded-sm p-0 transition-colors motion-safe:transition-all max-md:rounded-none max-md:bg-transparent max-md:shadow-none max-md:ring-0 md:motion-safe:hover:-translate-y-0.5 md:hover:bg-muted/50",
         "lg:grid lg:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]",
       )}
     >
@@ -82,7 +82,7 @@ export function FeedPostCard({
         <Link href={postHref}>
           <h2
             className={cn(
-              "line-clamp-2 break-words font-semibold tracking-[-0.02em] hover:text-primary",
+              "line-clamp-2 break-words font-semibold tracking-[-0.02em] hover:underline hover:decoration-primary",
               titleClasses(title),
             )}
           >

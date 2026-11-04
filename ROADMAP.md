@@ -185,12 +185,15 @@ merged main `96e200e`; automated and browser-fixture results are in
 
 Source: `docs/PHASE_3A.md` 3A.5.
 
-| ID    | Item                                                 | Status | Estimate |
-| ----- | ---------------------------------------------------- | ------ | -------- |
-| V1-21 | Typography, color, surface, spacing, density systems | Todo   | L        |
-| V1-22 | Shared page-state language                           | Todo   | M        |
-| V1-23 | Responsive and interaction polish                    | Todo   | M        |
+| ID    | Item                                                 | Status      | Estimate |
+| ----- | ---------------------------------------------------- | ----------- | -------- |
+| V1-21 | Typography, color, surface, spacing, density systems | In progress | L        |
+| V1-22 | Shared page-state language                           | Todo        | M        |
+| V1-23 | Responsive and interaction polish                    | Todo        | M        |
 
+- PR 1 colour is implemented and verified on `feat/visual-colour-system`; it is
+  awaiting review and merge. Typography is the next area. The PR includes the
+  V1-11 light-theme contrast fixes and the Follow/Following decision.
 - V1-21 includes Follow/Following colors and the light-theme observations
   from V1-11: primary button text at 3.12:1 and focus border at 2.96:1.
 - V1-22 retains broader page-state work. Malformed editor-target recovery is

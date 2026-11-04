@@ -147,7 +147,7 @@ export default function EditProfileRoute() {
             type="button"
             className="cursor-pointer px-6 aria-disabled:cursor-default aria-disabled:opacity-50"
             aria-disabled={!canSave || savePending}
-            variant={canSave && !savePending ? "default" : "secondary"}
+            variant="secondary"
             onClick={() => {
               if (canSave && !savePending) requestSave();
             }}

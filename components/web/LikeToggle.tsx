@@ -131,12 +131,7 @@ export function LikeToggle({
               ? "inline-start"
               : undefined
           }
-          className={cn(
-            localLiked &&
-              (presentation === "compact" || presentation === "icon"
-                ? "text-red-500"
-                : "text-destructive"),
-          )}
+          className={cn(localLiked && "text-destructive")}
           fill={localLiked ? "currentColor" : "none"}
         />
       )}

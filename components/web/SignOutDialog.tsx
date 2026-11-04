@@ -64,7 +64,7 @@ export function SignOutDialog({
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
           <AlertDialogAction
-            variant="destructive"
+            variant="secondary"
             disabled={pending}
             onClick={(event) => {
               event.preventDefault();

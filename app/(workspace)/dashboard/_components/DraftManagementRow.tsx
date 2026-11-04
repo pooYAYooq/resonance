@@ -45,13 +45,13 @@ export function DraftManagementRow({
     <article
       aria-label={title}
       aria-busy={deleting}
-      className="overflow-hidden rounded-sm border bg-card sm:grid sm:min-w-0 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-start sm:gap-x-4 sm:gap-y-1 sm:overflow-visible sm:rounded-none sm:border-x-0 sm:border-t-0 sm:bg-transparent sm:p-5 sm:transition-colors sm:last:border-b-0 sm:hover:bg-muted/50 sm:focus-within:bg-muted/50 lg:grid-cols-[11rem_minmax(0,1fr)_12rem] lg:items-center"
+      className="overflow-hidden rounded-sm border bg-card sm:grid sm:min-w-0 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-start sm:gap-x-4 sm:gap-y-1 sm:overflow-visible sm:rounded-none sm:border-x-0 sm:border-t-0 sm:bg-transparent sm:p-5 sm:transition-colors sm:last:border-b-0 sm:hover:bg-muted sm:focus-within:bg-muted lg:grid-cols-[11rem_minmax(0,1fr)_12rem] lg:items-center"
     >
       <h2 className="truncate px-4 pt-4 text-lg font-semibold leading-7 sm:col-start-2 sm:row-start-1 sm:px-0 sm:pt-0">
         <Link
           href={resumeHref}
           title={title}
-          className="rounded-sm underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="rounded-sm underline-offset-4 transition-colors hover:underline hover:decoration-primary focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           {title}
         </Link>
@@ -81,7 +81,7 @@ export function DraftManagementRow({
             {draft.tags.length > 0 ? (
               <span className="truncate">{draft.tags.join(" · ")}</span>
             ) : (
-              <span className="text-muted-foreground/70">No tags</span>
+              <span className="text-muted-foreground">No tags</span>
             )}
           </div>
         </div>

@@ -3,6 +3,22 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* A restrained ember glow gives the light marketing hero its own character. */
+:root:not(.dark) [data-marketing-hero] {
+  background-image:
+    radial-gradient(
+      ellipse at 96% 8%,
+      color-mix(in srgb, var(--primary) 13%, transparent),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 2% 98%,
+      color-mix(in srgb, var(--primary) 8%, transparent),
+      transparent 38%
+    ),
+    linear-gradient(135deg, #f0f0f0, var(--background) 70%);
+}
+
 /* The Create canvas continues beneath the viewport scrollbar. */
 html[data-create-scrollbar] {
   --create-scrollbar-track: var(--background);
@@ -112,9 +128,67 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
 /* BlockNote's unlayered stylesheet suppresses the editable surface outline.
  * Match the application's keyboard focus without overriding editor internals. */
 [data-studio-canvas] .bn-editor[contenteditable="true"]:focus-visible {
-  outline: 1px solid var(--ring);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
+
+/* BlockNote hardcodes a dark code block. Use the neutral theme surface so the
+ * live editor's light/dark syntax tokens sit on the same surface as the reader. */
+[data-studio-canvas] .bn-block-content[data-content-type="codeBlock"] {
+  color: var(--foreground) !important;
+  background-color: var(--muted) !important;
+}
+
+[data-studio-canvas]
+  .bn-block-content[data-content-type="codeBlock"]
+  > div
+  > select {
+  color: var(--foreground) !important;
+}
+
+[data-studio-canvas]
+  .bn-block-content[data-content-type="codeBlock"]:hover
+  > div
+  > select,
+[data-studio-canvas]
+  .bn-block-content[data-content-type="codeBlock"]
+  > div
+  > select:hover,
+[data-studio-canvas]
+  .bn-block-content[data-content-type="codeBlock"]
+  > div
+  > select:focus {
+  opacity: 0.7 !important;
+}
+
+[data-studio-canvas]
+  .bn-block-content[data-content-type="codeBlock"]
+  > div
+  > select:focus-visible {
+  opacity: 1 !important;
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* BlockNote uses blue for editor selection internals. Keep those states
+ * neutral and leave orange for keyboard focus. */
+[data-studio-canvas] .bn-block-content.ProseMirror-selectednode > *,
+[data-studio-canvas] .ProseMirror-selectednode > .bn-block-content > * {
+  outline-color: var(--input) !important;
+}
+
+[data-studio-canvas] .ProseMirror .column-resize-handle {
+  background-color: var(--input) !important;
+}
+
+[data-studio-canvas] .ProseMirror .selectedCell:after {
+  background: color-mix(
+    in oklab,
+    var(--foreground) 10%,
+    transparent
+  ) !important;
+}
+
 @media (min-width: 40rem) {
   [data-studio-canvas] .bn-editor {
     padding-inline: 54px;
@@ -145,45 +219,45 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
 
 /* Theme is Darkmater from tweakcn.com */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.2101 0.0318 264.6645);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2101 0.0318 264.6645);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2101 0.0318 264.6645);
-  --primary: oklch(0.6716 0.1368 48.513);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.536 0.0398 196.028);
-  --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.967 0.0029 264.5419);
-  --muted-foreground: oklch(0.551 0.0234 264.3637);
-  --accent: oklch(0.9491 0 0);
-  --accent-foreground: oklch(0.2101 0.0318 264.6645);
-  --destructive: oklch(0.6368 0.2078 25.3313);
-  --destructive-foreground: oklch(0.9851 0 0);
+  --background: #fafafa;
+  --foreground: #262626;
+  --card: #f0f0f0;
+  --card-foreground: #262626;
+  --popover: #fafafa;
+  --popover-foreground: #262626;
+  --primary: #a64318;
+  --primary-hover: #8f3812;
+  --primary-pressed: #762d0e;
+  --primary-foreground: #ffffff;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #e2e2e2;
+  --muted-foreground: #5f5f5f;
+  --accent: #d8d8d8;
+  --accent-foreground: #262626;
+  --destructive: #b91c1c;
+  --destructive-solid: #b91c1c;
+  --destructive-solid-hover: #991b1b;
+  --destructive-foreground: #ffffff;
   /* Theme-aware Edit text accent for the published management action group. */
-  --management-edit: oklch(0.5 0.13 155);
-  /* Follow icons distinguish the available action from an active connection. */
-  --follow-action: oklch(0.5 0.16 250);
-  --follow-active: oklch(0.5 0.13 155);
-  /* Confirmation hover stays white in both themes without changing primitives. */
-  --management-delete-foreground: oklch(1 0 0);
-  --border: oklch(0.9276 0.0058 264.5313);
-  --input: oklch(0.9276 0.0058 264.5313);
-  --ring: oklch(0.6716 0.1368 48.513);
-  --chart-1: oklch(0.594 0.0443 196.0233);
-  --chart-2: oklch(0.7214 0.1337 49.9802);
-  --chart-3: oklch(0.8721 0.0864 68.5474);
-  --chart-4: oklch(0.6268 0 0);
-  --chart-5: oklch(0.683 0 0);
-  --sidebar: oklch(0.967 0.0029 264.5419);
-  --sidebar-foreground: oklch(0.2101 0.0318 264.6645);
-  --sidebar-primary: oklch(0.6716 0.1368 48.513);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(1 0 0);
-  --sidebar-accent-foreground: oklch(0.2101 0.0318 264.6645);
-  --sidebar-border: oklch(0.9276 0.0058 264.5313);
-  --sidebar-ring: oklch(0.6716 0.1368 48.513);
+  --management-edit: #176a3b;
+  --border: #d4d4d4;
+  --input: #7a7a7a;
+  --outline-hover-border: #7a7a7a;
+  --outline-hover-top: #ffffff;
+  --outline-hover-bottom: #f3f3f3;
+  --outline-hover-shadow: 0 3px 6px rgb(0 0 0 / 0.13);
+  --outline-pressed: #ebebeb;
+  --outline-pressed-shadow: inset 0 2px 4px rgb(0 0 0 / 0.12);
+  --ring: #a64318;
+  --sidebar: #f0f0f0;
+  --sidebar-foreground: #262626;
+  --sidebar-primary: #a64318;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d8d8d8;
+  --sidebar-accent-foreground: #262626;
+  --sidebar-border: #d4d4d4;
+  --sidebar-ring: #a64318;
   --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-neuton), ui-serif, Georgia, serif;
   --font-mono: JetBrains Mono, monospace;
@@ -212,41 +286,46 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
 }
 
 .dark {
-  --background: oklch(0.1797 0.0043 308.1928);
-  --foreground: oklch(0.8109 0 0);
-  --card: oklch(0.1822 0 0);
-  --card-foreground: oklch(0.8109 0 0);
-  --popover: oklch(0.1797 0.0043 308.1928);
-  --popover-foreground: oklch(0.8109 0 0);
-  --primary: oklch(0.7214 0.1337 49.9802);
-  --primary-foreground: oklch(0.1797 0.0043 308.1928);
-  --secondary: oklch(0.594 0.0443 196.0233);
-  --secondary-foreground: oklch(0.1797 0.0043 308.1928);
-  --muted: oklch(0.252 0 0);
-  --muted-foreground: oklch(0.6268 0 0);
-  --accent: oklch(0.3211 0 0);
-  --accent-foreground: oklch(0.8109 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.1797 0.0043 308.1928);
-  --management-edit: oklch(0.78 0.16 155);
-  --follow-action: oklch(0.75 0.13 250);
-  --follow-active: oklch(0.78 0.16 155);
-  --border: oklch(0.252 0 0);
-  --input: oklch(0.252 0 0);
-  --ring: oklch(0.7214 0.1337 49.9802);
-  --chart-1: oklch(0.594 0.0443 196.0233);
-  --chart-2: oklch(0.7214 0.1337 49.9802);
-  --chart-3: oklch(0.8721 0.0864 68.5474);
-  --chart-4: oklch(0.6268 0 0);
-  --chart-5: oklch(0.683 0 0);
-  --sidebar: oklch(0.1822 0 0);
-  --sidebar-foreground: oklch(0.8109 0 0);
-  --sidebar-primary: oklch(0.7214 0.1337 49.9802);
-  --sidebar-primary-foreground: oklch(0.1797 0.0043 308.1928);
-  --sidebar-accent: oklch(0.3211 0 0);
-  --sidebar-accent-foreground: oklch(0.8109 0 0);
-  --sidebar-border: oklch(0.252 0 0);
-  --sidebar-ring: oklch(0.7214 0.1337 49.9802);
+  --background: #202020;
+  --foreground: #ededed;
+  --card: #242424;
+  --card-foreground: #ededed;
+  --popover: #242424;
+  --popover-foreground: #ededed;
+  --primary: #f09a65;
+  --primary-hover: #f7ac7e;
+  --primary-pressed: #ffc19a;
+  --primary-foreground: #202020;
+  --secondary: #ededed;
+  --secondary-foreground: #202020;
+  --muted: #2a2a2a;
+  --muted-foreground: #aaaaaa;
+  --accent: #414141;
+  --accent-foreground: #ededed;
+  --destructive: #ff6038;
+  --destructive-solid: #c81e1e;
+  --destructive-solid-hover: #a51d1d;
+  --destructive-foreground: #ffffff;
+  --management-edit: #64c98a;
+  --border: #4b4b4b;
+  --input: #999999;
+  --neutral-button-border: #767676;
+  --outline-hover-border: #858585;
+  --outline-hover-top: #393939;
+  --outline-hover-bottom: #2c2c2c;
+  --outline-hover-shadow: inset 0 0 0 0.5px #858585, 0 3px 6px rgb(0 0 0 / 0.5);
+  --outline-pressed: #282828;
+  --outline-pressed-shadow:
+    inset 0 0 0 0.5px #858585, inset 0 2px 4px rgb(0 0 0 / 0.5);
+  --ring: #f09a65;
+  --sidebar: #242424;
+  --sidebar-foreground: #ededed;
+  --sidebar-primary: #f09a65;
+  --sidebar-primary-foreground: #202020;
+  --sidebar-accent: #414141;
+  --sidebar-accent-foreground: #ededed;
+  --sidebar-border: #4b4b4b;
+  --sidebar-ring: #f09a65;
   --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-neuton), ui-serif, Georgia, serif;
   --font-mono: JetBrains Mono, monospace;
@@ -333,6 +412,7 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -341,19 +421,13 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-solid: var(--destructive-solid);
+  --color-destructive-solid-hover: var(--destructive-solid-hover);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-management-edit: var(--management-edit);
-  --color-follow-action: var(--follow-action);
-  --color-follow-active: var(--follow-active);
-  --color-management-delete-foreground: var(--management-delete-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -396,10 +470,10 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
 }
 
 .bn-suggestion-menu [role="option"][aria-selected="true"] {
-  background-color: var(--primary) !important;
-  color: var(--primary-foreground) !important;
-  border: 2px solid var(--ring);
-  box-shadow: 0 0 0 1px var(--primary-foreground);
+  background-color: var(--accent) !important;
+  color: var(--accent-foreground) !important;
+  border: 2px solid var(--input);
+  box-shadow: 0 0 0 1px var(--background);
   font-weight: 600;
   outline-offset: -2px;
 }
@@ -417,7 +491,7 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
   > [data-position="left"]
   svg,
 .bn-suggestion-menu [role="option"][aria-selected="true"] > .flex-1 {
-  color: var(--primary-foreground) !important;
+  color: var(--accent-foreground) !important;
 }
 
 /*
@@ -532,9 +606,26 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
   color: var(--shiki-dark);
 }
 
-/* Keyboard focus uses a solid 1px line instead of a soft halo. Bordered
- * controls reuse their rounded edge; other targets use an offset outline.
- * Keep these overrides in the utilities layer alongside Tailwind focus styles. */
+/* The live editor receives both theme colours as CSS variables from Shiki. */
+.bn-editor .shiki {
+  color: var(--shiki-light) !important;
+}
+
+.dark .bn-editor .shiki {
+  color: var(--shiki-dark) !important;
+}
+
+/* Toast surfaces stay neutral; status is carried by the icon and title. */
+[data-sonner-toast][data-type="success"] [data-icon],
+[data-sonner-toast][data-type="success"] [data-title] {
+  color: var(--management-edit) !important;
+}
+[data-sonner-toast][data-type="error"] [data-icon],
+[data-sonner-toast][data-type="error"] [data-title] {
+  color: var(--destructive) !important;
+}
+
+/* Focus uses a separate outline so orange and invalid borders remain visible. */
 @layer utilities {
   a[href],
   button:not(:disabled):not([aria-disabled="true"]) {
@@ -544,6 +635,239 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
   button:disabled,
   button[aria-disabled="true"] {
     cursor: not-allowed;
+    opacity: 1 !important;
+    color: var(--muted-foreground) !important;
+    background-color: var(--muted) !important;
+    border-color: var(--input) !important;
+  }
+
+  /* Neutral outlined controls share a soft-depth interaction in both themes. */
+  :is(
+      :is(
+        [data-slot="button"],
+        [data-slot="alert-dialog-action"],
+        [data-slot="alert-dialog-cancel"]
+      )[data-variant="outline"],
+      a[class~="group/button"][class~="border-border"]
+    ):not([class~="border-destructive"]):not(
+      [class~="border-destructive-solid"]
+    ) {
+    border-color: var(--input);
+    background-color: transparent;
+  }
+
+  /* Dark neutral buttons use one lower-contrast border across variants. */
+  .dark
+    :is(
+      [data-variant="outline"],
+      [data-variant="ghost"],
+      [data-variant="secondary"],
+      a[class~="group/button"][class~="border-border"]
+    ):not([class~="border-destructive"]):not(
+      [class~="border-destructive-solid"]
+    ):not([class~="bg-primary"]):not([class~="bg-destructive"]):not(
+      [class~="bg-destructive-solid"]
+    ) {
+    border-color: var(--neutral-button-border) !important;
+    box-shadow: none !important;
+  }
+
+  @media (hover: hover) {
+    .dark
+      :is(
+        [data-variant="outline"],
+        a[class~="group/button"][class~="border-border"]
+      ):not([class~="border-destructive"]):not(
+        [class~="border-destructive-solid"]
+      ):not([class~="bg-primary"]):not([class~="bg-destructive"]):not(
+        [class~="bg-destructive-solid"]
+      ):not(:disabled):not([aria-disabled="true"]):hover {
+      border-color: var(--outline-hover-border) !important;
+      box-shadow: var(--outline-hover-shadow) !important;
+    }
+  }
+
+  .dark
+    :is(
+      [data-variant="outline"],
+      a[class~="group/button"][class~="border-border"]
+    ):not([class~="border-destructive"]):not(
+      [class~="border-destructive-solid"]
+    ):not([class~="bg-primary"]):not([class~="bg-destructive"]):not(
+      [class~="bg-destructive-solid"]
+    ):not(:disabled):not([aria-disabled="true"]):active {
+    box-shadow: var(--outline-pressed-shadow) !important;
+  }
+
+  @media (hover: hover) {
+    :is(
+        :is(
+          [data-slot="button"],
+          [data-slot="alert-dialog-action"],
+          [data-slot="alert-dialog-cancel"]
+        )[data-variant="outline"],
+        a[class~="group/button"][class~="border-border"]
+      ):not([class~="border-destructive"]):not(
+        [class~="border-destructive-solid"]
+      ):not(:disabled):not([aria-disabled="true"]):hover {
+      border-color: var(--outline-hover-border);
+      background-image: linear-gradient(
+        var(--outline-hover-top),
+        var(--outline-hover-bottom)
+      );
+      box-shadow: var(--outline-hover-shadow);
+    }
+  }
+
+  :is(
+      :is(
+        [data-slot="button"],
+        [data-slot="alert-dialog-action"],
+        [data-slot="alert-dialog-cancel"]
+      )[data-variant="outline"],
+      a[class~="group/button"][class~="border-border"]
+    ):not([class~="border-destructive"]):not(
+      [class~="border-destructive-solid"]
+    ):not(:disabled):not([aria-disabled="true"]):active {
+    background-image: none;
+    background-color: var(--outline-pressed);
+    box-shadow: var(--outline-pressed-shadow);
+  }
+
+  /* Solid destructive actions reuse the outline primitive, whose dark
+   * background and border utilities would otherwise win. */
+  :is(
+      [data-slot="button"],
+      [data-slot="alert-dialog-action"],
+      [data-slot="alert-dialog-cancel"]
+    )[data-variant="outline"][class~="bg-destructive-solid"]:not(:disabled):not(
+      [aria-disabled="true"]
+    ) {
+    border-color: var(--destructive-solid) !important;
+    background-color: var(--destructive-solid) !important;
+  }
+
+  @media (hover: hover) {
+    :is(
+        [data-slot="button"],
+        [data-slot="alert-dialog-action"],
+        [data-slot="alert-dialog-cancel"]
+      )[data-variant="outline"][class~="bg-destructive-solid"]:not(
+        :disabled
+      ):not([aria-disabled="true"]):hover {
+      background-color: var(--destructive-solid-hover) !important;
+    }
+  }
+
+  /* Keep outlined destructive labels readable on an opaque surface. */
+  :is(
+      [data-slot="button"],
+      [data-slot="alert-dialog-action"],
+      [data-slot="alert-dialog-cancel"]
+    )[data-variant="outline"][class~="border-destructive"] {
+    background-color: var(--background);
+  }
+
+  @media (hover: hover) {
+    :is(
+        [data-slot="button"],
+        [data-slot="alert-dialog-action"],
+        [data-slot="alert-dialog-cancel"]
+      )[data-variant="outline"][class~="border-destructive"]:not(:disabled):not(
+        [aria-disabled="true"]
+      ):hover {
+      background-color: var(--muted);
+    }
+  }
+
+  :is(
+      [data-slot="button"],
+      [data-slot="alert-dialog-action"],
+      [data-slot="alert-dialog-cancel"]
+    )[data-variant="outline"][class~="border-destructive"]:not(:disabled):not(
+      [aria-disabled="true"]
+    ):active {
+    background-color: var(--muted);
+  }
+
+  :is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="checkbox"],
+    #post-title,
+    select
+  )[aria-invalid="true"] {
+    border-color: var(--destructive) !important;
+    color: var(--foreground) !important;
+  }
+
+  [data-slot="field"][data-invalid="true"] {
+    color: var(--foreground);
+  }
+
+  :is(input, textarea, select):disabled,
+  :is(
+    [data-slot="dropdown-menu-item"],
+    [data-slot="dropdown-menu-checkbox-item"],
+    [data-slot="dropdown-menu-radio-item"]
+  )[data-disabled],
+  [data-slot="field"][data-disabled="true"] [data-slot="field-label"],
+  .peer:disabled ~ [data-slot="label"] {
+    opacity: 1 !important;
+    color: var(--muted-foreground) !important;
+  }
+
+  .dark :is([data-slot="input"], [data-slot="textarea"]) {
+    background-color: var(--muted) !important;
+  }
+
+  [data-slot="checkbox"]:disabled[data-state="checked"] {
+    background-color: var(--secondary) !important;
+    border-color: var(--secondary) !important;
+    color: var(--secondary-foreground) !important;
+  }
+
+  @media (hover: hover) {
+    :is(
+        [data-slot="button"],
+        [data-slot="alert-dialog-action"],
+        [data-slot="alert-dialog-cancel"]
+      )[data-variant="default"]:not(:disabled):not(
+        [aria-disabled="true"]
+      ):hover,
+    a.bg-primary:hover {
+      background-color: var(--primary-hover) !important;
+    }
+  }
+
+  :is(
+      [data-slot="button"],
+      [data-slot="alert-dialog-action"],
+      [data-slot="alert-dialog-cancel"]
+    )[data-variant="default"]:not(:disabled):not([aria-disabled="true"]):active,
+  a.bg-primary:active {
+    background-color: var(--primary-pressed) !important;
+  }
+
+  /* buttonVariants links do not carry the Button component's data attributes. */
+  a[class~="bg-background"][class~="border-border"][class~="shadow-xs"] {
+    border-color: var(--input);
+    background-color: transparent;
+  }
+
+  @media (hover: hover) {
+    a[class~="bg-background"][class~="border-border"][class~="shadow-xs"]:hover {
+      background-color: var(--muted);
+    }
+  }
+
+  a[class~="bg-background"][class~="border-border"][class~="shadow-xs"]:active {
+    background-color: var(--accent);
+  }
+
+  [data-slot="dropdown-menu-item"][data-variant="destructive"]:focus {
+    background-color: var(--popover) !important;
+    color: var(--destructive) !important;
   }
 
   :is(
@@ -558,26 +882,8 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
   ):focus-visible {
     --tw-ring-shadow: 0 0 #0000;
     --tw-inset-ring-shadow: 0 0 #0000;
-    outline: 1px solid var(--ring);
-    outline-offset: 0;
-  }
-
-  :is(
-    [data-slot="button"],
-    [class~="group/button"],
-    [data-slot="input"],
-    [data-slot="textarea"],
-    [data-slot="checkbox"],
-    [id="post-title"],
-    select
-  ):focus-visible {
-    border-color: var(--ring);
-    outline: none;
-  }
-
-  /* A checked box already has a primary-colored border at rest. */
-  [data-slot="checkbox"][data-state="checked"]:focus-visible {
-    border-color: var(--primary-foreground);
+    outline: 2px solid var(--ring) !important;
+    outline-offset: 2px !important;
   }
 }
 

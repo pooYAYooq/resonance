@@ -61,7 +61,7 @@ describe("BlogTopicsMenu", () => {
       "aria-current",
       "page",
     );
-    expect(screen.getByRole("link", { name: "Technology" })).not.toHaveClass(
+    expect(screen.getByRole("link", { name: "Technology" })).toHaveClass(
       "underline",
     );
     expect(screen.getByRole("link", { name: "Design" })).not.toHaveAttribute(
@@ -90,7 +90,7 @@ describe("BlogTopicsMenu", () => {
     expect(links).toEqual(["All topics", "Technology", "Culture", "Design"]);
   });
 
-  it("keeps the selected All topics link colored without an underline", async () => {
+  it("keeps the selected All topics link neutral and visibly selected", async () => {
     const user = userEvent.setup();
     render(<BlogTopicsMenu topics={topics} mode={{ mode: "latest" }} />);
 
@@ -98,8 +98,7 @@ describe("BlogTopicsMenu", () => {
 
     const allTopics = screen.getByRole("link", { name: "All topics" });
     expect(allTopics).toHaveAttribute("aria-current", "page");
-    expect(allTopics).toHaveClass("text-primary");
-    expect(allTopics).not.toHaveClass("underline");
+    expect(allTopics).toHaveClass("text-foreground", "underline");
   });
 
   it("clears an active topic without scrolling to the top", async () => {

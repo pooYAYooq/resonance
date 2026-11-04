@@ -180,7 +180,7 @@ export function AppNavigation({
             <Icon
               className={cn(
                 "size-4 shrink-0 text-muted-foreground",
-                workspaceMode && active && "text-foreground",
+                active && "text-primary",
                 mobileDrawer && "size-5",
               )}
               aria-hidden="true"
@@ -322,7 +322,7 @@ export function AppNavigation({
                 <Settings
                   className={cn(
                     "size-5 shrink-0 text-muted-foreground",
-                    pathname === "/settings" && "text-foreground",
+                    pathname === "/settings" && "text-primary",
                   )}
                   aria-hidden="true"
                 />
@@ -349,7 +349,7 @@ export function AppNavigation({
                   aria-pressed={theme === value}
                   className={cn(
                     "h-12 min-w-0 flex-1",
-                    theme === value && "bg-accent",
+                    theme === value && "border-input bg-accent",
                   )}
                   onClick={() => setTheme(value)}
                 >
@@ -419,15 +419,19 @@ export function AppNavigation({
               <Link
                 className={cn(
                   linkClass,
-                  "text-primary hover:text-primary",
-                  pathname === "/create" && "bg-muted text-primary",
+                  pathname === "/create" && "bg-muted text-foreground",
                 )}
                 href="/create"
                 onClick={close}
                 aria-current={pathname === "/create" ? "page" : undefined}
               >
                 <PenLine
-                  className="size-5 shrink-0 text-primary"
+                  className={cn(
+                    "size-5 shrink-0",
+                    pathname === "/create"
+                      ? "text-primary"
+                      : "text-muted-foreground",
+                  )}
                   aria-hidden="true"
                 />
                 <span className={cn(collapsed && "sr-only")}>New Post</span>
@@ -506,9 +510,7 @@ export function AppNavigation({
                 <Bell
                   className={cn(
                     "size-4 shrink-0 text-muted-foreground",
-                    workspaceMode &&
-                      pathname === "/dashboard/notifications" &&
-                      "text-foreground",
+                    pathname === "/dashboard/notifications" && "text-primary",
                   )}
                   aria-hidden="true"
                 />
@@ -543,7 +545,7 @@ export function AppNavigation({
           <div className="-my-2.5 h-px w-full bg-border" aria-hidden="true" />
           <Button
             variant="ghost"
-            className="min-h-12 w-full justify-start gap-3 px-[8.5px] text-base text-destructive hover:text-destructive"
+            className="min-h-12 w-full justify-start gap-3 px-[8.5px] text-base"
             onClick={(event) => {
               const returnFocus =
                 returnFocusRef?.current ?? event.currentTarget;
@@ -637,9 +639,12 @@ export function AppNavigation({
                   label={`${label} theme`}
                 >
                   <Button
-                    variant={theme === value ? "default" : "outline"}
+                    variant="ghost"
                     aria-pressed={theme === value}
-                    className="min-h-11 gap-1.5 px-2"
+                    className={cn(
+                      "min-h-11 gap-1.5 border border-transparent px-2",
+                      theme === value && "border-input bg-accent",
+                    )}
                     onClick={() => setTheme(value)}
                   >
                     <Icon className="size-4" aria-hidden="true" />

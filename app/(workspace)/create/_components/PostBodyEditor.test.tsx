@@ -294,6 +294,40 @@ describe("PostBodyEditor configuration", () => {
     }
   });
 
+  it("gives live editor code tokens both theme colours", async () => {
+    const editor = BlockNoteEditor.create({ schema: editorSchema });
+    const container = document.createElement("div");
+    editor.mount(container);
+
+    try {
+      editor.replaceBlocks(editor.document, [
+        {
+          type: "codeBlock",
+          props: { language: "typescript" },
+          content: "const answer = 42;",
+        },
+      ]);
+
+      await waitFor(
+        () =>
+          expect(
+            container.querySelectorAll('[data-content-type="codeBlock"] .shiki')
+              .length,
+          ).toBeGreaterThan(0),
+        { timeout: 5_000 },
+      );
+
+      const token = container.querySelector(
+        '[data-content-type="codeBlock"] .shiki',
+      );
+      const style = token?.getAttribute("style") ?? "";
+      expect(style).toContain("--shiki-light:");
+      expect(style).toContain("--shiki-dark:");
+    } finally {
+      editor.unmount();
+    }
+  });
+
   it("normalizes unknown code languages to the canonical fallback", () => {
     expect(
       normalizeBlock({

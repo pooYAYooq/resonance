@@ -625,7 +625,12 @@ export function ProfileIdentityForm({
         </FieldSet>
 
         {(conflict || formError) && (
-          <div role="alert" className="text-sm text-destructive">
+          <div
+            role="alert"
+            className={
+              conflict ? "text-sm text-foreground" : "text-sm text-destructive"
+            }
+          >
             <p>
               {conflict
                 ? "Another version of your profile was saved. Loading it will replace your unsaved changes."
@@ -636,7 +641,7 @@ export function ProfileIdentityForm({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="mt-2"
+                className="mt-2 border-destructive text-destructive hover:text-destructive"
                 onClick={handleReload}
               >
                 Load saved version

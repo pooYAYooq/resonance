@@ -149,7 +149,7 @@ export function PostCard({
 
       <CardContent className="pt-4 pb-4 flex-1">
         <Link href={postHref}>
-          <h2 className="text-xl mb-3 font-semibold hover:text-primary">
+          <h2 className="text-xl mb-3 font-semibold hover:underline hover:decoration-primary">
             {title}
           </h2>
         </Link>
@@ -177,7 +177,7 @@ export function PostCard({
           <Link
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "hover:text-primary hover:no-underline",
+              "hover:text-foreground",
             )}
             href={postHref}
           >

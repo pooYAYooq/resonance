@@ -102,15 +102,8 @@ export function FollowButton({
         presentation !== "default"
           ? "ghost"
           : localFollowing
-            ? "default"
+            ? "secondary"
             : "outline"
-      }
-      className={
-        presentation !== "default"
-          ? localFollowing
-            ? "text-follow-active hover:text-destructive focus-visible:text-destructive"
-            : "text-follow-action hover:text-follow-action"
-          : undefined
       }
       size={presentation === "icon" ? "icon-sm" : size}
       title={

@@ -622,7 +622,7 @@ export function SelectedWorkEditor({
           </p>
 
           {state.conflict && (
-            <div role="alert" className="text-sm text-destructive">
+            <div role="alert" className="text-sm text-foreground">
               <p>
                 Your featured posts changed elsewhere. Load the saved version to
                 replace your changes.
@@ -631,7 +631,7 @@ export function SelectedWorkEditor({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="mt-2"
+                className="mt-2 border-destructive text-destructive hover:text-destructive"
                 onClick={handleReload}
               >
                 Load saved version

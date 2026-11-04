@@ -34,7 +34,7 @@ export function CollectionPostCard({
   const postHref = `/blog/${postId}`;
 
   return (
-    <Card className="grid grid-cols-[96px_minmax(0,1fr)] items-start gap-3 rounded-none border-b border-border/70 bg-transparent p-0 pt-3 pb-4 shadow-none ring-0 overflow-visible last:border-b-0 sm:grid-cols-[112px_minmax(0,1fr)] sm:gap-4 sm:rounded-sm sm:border-0 sm:bg-card sm:p-4 sm:shadow-xs sm:ring-1 sm:overflow-hidden sm:transition-colors sm:hover:bg-muted/50 sm:focus-within:bg-muted/50 xl:h-full">
+    <Card className="grid grid-cols-[96px_minmax(0,1fr)] items-start gap-3 rounded-none border-b border-border/70 bg-transparent p-0 pt-3 pb-4 shadow-none ring-0 overflow-visible last:border-b-0 sm:grid-cols-[112px_minmax(0,1fr)] sm:gap-4 sm:rounded-sm sm:border-0 sm:bg-card sm:p-4 sm:shadow-xs sm:ring-1 sm:overflow-hidden sm:transition-colors sm:hover:bg-muted sm:focus-within:bg-muted xl:h-full">
       <PostCardCover
         ratio="3/2"
         className="col-start-1 row-start-1 w-[96px] shrink-0 self-start rounded-sm sm:w-28"
@@ -50,7 +50,7 @@ export function CollectionPostCard({
         <h3 className="text-[15px] font-semibold leading-snug sm:text-base">
           <Link
             href={postHref}
-            className="line-clamp-2 break-words hover:text-primary hover:underline"
+            className="line-clamp-2 break-words hover:underline hover:decoration-primary"
           >
             {title}
           </Link>

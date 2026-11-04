@@ -207,7 +207,7 @@ export function AccountMenu({
                       value={value}
                       aria-label={label}
                       onSelect={(event) => event.preventDefault()}
-                      className="flex min-h-11 items-center justify-center rounded-md px-1 py-2 data-[state=checked]:bg-accent data-[state=checked]:text-accent-foreground [&>span]:hidden"
+                      className="flex min-h-11 items-center justify-center rounded-md border border-transparent px-1 py-2 data-[state=checked]:border-input data-[state=checked]:bg-accent data-[state=checked]:text-accent-foreground [&>span]:hidden"
                     >
                       <Icon aria-hidden="true" />
                     </DropdownMenuRadioItem>
@@ -223,7 +223,6 @@ export function AccountMenu({
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem
-            variant="destructive"
             onSelect={() => {
               onNavigateAction?.();
               if (exit)

@@ -69,7 +69,7 @@ describe("FollowerGrowthChart", () => {
     expect(bars[27]).toHaveStyle({ height: "16.666666666666664%" });
     expect(bars[0]).toHaveStyle({ height: "0.25rem" });
     expect(bars[0]).toHaveClass("bg-muted-foreground/25");
-    expect(bars[29]).toHaveClass("bg-primary/80", "hover:bg-primary");
+    expect(bars[29]).toHaveClass("bg-primary", "hover:bg-primary-hover");
   });
 
   it("uses a minimum scale ceiling for small maxima and emphasizes hovered bars", () => {
@@ -89,7 +89,7 @@ describe("FollowerGrowthChart", () => {
     );
 
     expect(bars[27]).toHaveStyle({ height: "20%" });
-    expect(bars[27]).toHaveClass("bg-primary/80", "hover:bg-primary");
+    expect(bars[27]).toHaveClass("bg-primary", "hover:bg-primary-hover");
   });
 
   it("shows exact pointer-only tooltip values without making bars focusable", async () => {

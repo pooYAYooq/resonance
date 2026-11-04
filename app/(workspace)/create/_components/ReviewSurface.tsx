@@ -83,7 +83,7 @@ export default function ReviewSurface({
         {blockerMessage && (
           <p
             role="alert"
-            className="mt-6 rounded-md border border-destructive/50 bg-destructive/5 p-4 text-sm"
+            className="mt-6 rounded-md border border-border bg-card p-4 text-sm text-destructive"
           >
             {blockerMessage}
           </p>

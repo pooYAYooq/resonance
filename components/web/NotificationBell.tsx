@@ -40,14 +40,14 @@ export function NotificationBell() {
       <SheetTrigger asChild>
         <Button
           ref={triggerRef}
-          variant="ghost"
+          variant="outline"
           size="icon"
-          className="relative"
+          className="relative bg-transparent dark:bg-transparent"
           aria-label={label}
         >
           <Bell />
           {count > 0 && (
-            <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 inline-flex items-center justify-center rounded-full bg-destructive text-destructive-foreground text-xs font-semibold leading-none">
+            <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-semibold leading-none">
               {count > 99 ? "99+" : count}
             </span>
           )}

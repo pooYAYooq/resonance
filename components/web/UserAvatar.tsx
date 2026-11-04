@@ -65,7 +65,7 @@ export function UserAvatar({
   return (
     <Avatar className={className}>
       <AvatarImage src={imageSrc} alt={`${displayName} avatar`} />
-      <AvatarFallback className="font-extrabold text-primary">
+      <AvatarFallback className="font-extrabold text-foreground">
         {initials}
       </AvatarFallback>
     </Avatar>

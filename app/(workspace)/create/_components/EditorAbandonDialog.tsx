@@ -75,7 +75,7 @@ export function EditorAbandonDialog({
           </AlertDialogCancel>
           <AlertDialogAction
             variant="outline"
-            className="min-h-11"
+            className="min-h-11 border-destructive text-destructive hover:text-destructive"
             disabled={blocked}
             onClick={(event) => {
               event.preventDefault();

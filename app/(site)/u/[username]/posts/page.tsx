@@ -106,7 +106,7 @@ export default async function CatalogueRoute({ params }: CatalogueRouteProps) {
         {profileUsername !== null ? (
           <Link
             href={buildProfilePath(profileUsername)}
-            className="ml-auto flex shrink-0 items-center gap-2 text-[12px] text-[#ab4a22] hover:underline md:text-[13px] dark:text-[#efa471]"
+            className="ml-auto flex shrink-0 items-center gap-2 text-[12px] text-foreground underline underline-offset-4 hover:text-primary md:text-[13px]"
           >
             <ArrowLeft aria-hidden="true" className="size-[15px]" />
             Back to profile

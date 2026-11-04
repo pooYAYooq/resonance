@@ -101,6 +101,20 @@ describe("FollowButton", () => {
     ).toBeInTheDocument();
   });
 
+  it("keeps full and icon-only following actions neutral", () => {
+    useQueryMock.mockReturnValue(true);
+    const { rerender } = render(<FollowButton {...baseProps} />);
+    expect(
+      screen.getByRole("button", { name: "Unfollow Ada" }),
+    ).toHaveAttribute("data-variant", "secondary");
+
+    rerender(<FollowButton {...baseProps} presentation="icon" />);
+    const button = screen.getByRole("button", { name: "Unfollow Ada" });
+    expect(button).not.toHaveClass("hover:text-destructive");
+    expect(button).not.toHaveClass("focus-visible:text-destructive");
+    expect(button).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("sets aria-pressed to true when following", () => {
     useQueryMock.mockReturnValue(undefined);
     render(<FollowButton {...baseProps} isFollowing={true} />);

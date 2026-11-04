@@ -16,7 +16,7 @@ export async function StatsSection() {
   return (
     <section className="py-16 md:py-24">
       <div className="max-w-7xl mx-auto w-full px-4 md:px-6 lg:px-8">
-        <div className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both border border-primary/5 bg-gradient-to-br from-muted/20 via-muted/10 to-primary/5 p-8 sm:p-12 lg:p-16">
+        <div className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both border border-border/50 bg-gradient-to-br from-muted/20 via-muted/10 to-muted/5 p-8 sm:p-12 lg:p-16">
           <div className="text-center mb-10 md:mb-12">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
               A growing community

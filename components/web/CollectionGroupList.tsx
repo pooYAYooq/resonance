@@ -63,7 +63,7 @@ export function CollectionGroupList({
                 aria-expanded={!collapsed}
                 aria-controls={panelId}
                 onClick={() => toggleGroup(group.key)}
-                className="flex w-full items-center gap-2 rounded-md px-0 py-1.5 text-left text-sm font-medium transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:bg-muted/50 sm:px-4"
+                className="flex w-full items-center gap-2 rounded-md px-0 py-1.5 text-left text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:bg-muted sm:px-4"
               >
                 <ChevronDown
                   aria-hidden="true"
