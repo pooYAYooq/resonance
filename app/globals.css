@@ -615,6 +615,66 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
   color: var(--shiki-dark) !important;
 }
 
+/* Text navigation reveals a centred neutral line on hover. */
+.site-nav-link {
+  position: relative;
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  padding-inline: 0.625rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav-link::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--input);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s ease;
+}
+
+@media (hover: hover) {
+  .site-nav-link:not([aria-current="page"]):hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.site-nav-link[data-nav-hover-hold]::after {
+  transform: scaleX(1);
+}
+
+.site-nav-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background-color: var(--primary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-nav-indicator[data-ready="true"] {
+  transition:
+    transform 0.4s ease,
+    width 0.4s ease,
+    opacity 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-link::after,
+  .site-nav-indicator[data-ready="true"] {
+    transition: none;
+  }
+}
+
 /* Toast surfaces stay neutral; status is carried by the icon and title. */
 [data-sonner-toast][data-type="success"] [data-icon],
 [data-sonner-toast][data-type="success"] [data-title] {

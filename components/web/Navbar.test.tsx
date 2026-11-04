@@ -12,12 +12,14 @@ import { Navbar } from "./Navbar";
 
 const {
   useConvexAuthState,
+  pathnameState,
   useQueryState,
   signOutMock,
   toastSuccessMock,
   pushMock,
 } = vi.hoisted(() => ({
   useConvexAuthState: vi.fn(),
+  pathnameState: vi.fn(),
   useQueryState: vi.fn(),
   signOutMock: vi.fn(),
   toastSuccessMock: vi.fn(),
@@ -28,6 +30,7 @@ let currentQueryValue: unknown = undefined;
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: pushMock }),
+  usePathname: () => pathnameState(),
 }));
 
 vi.mock("sonner", () => ({
@@ -77,6 +80,7 @@ const currentUser = {
 
 describe("Navbar", () => {
   beforeEach(() => {
+    pathnameState.mockReturnValue("/");
     useConvexAuthState.mockReturnValue({
       isAuthenticated: false,
       isLoading: false,
@@ -110,6 +114,236 @@ describe("Navbar", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "RESONANCE" }),
     ).toHaveClass("text-2xl");
+  });
+
+  it("identifies only the current navigation page", () => {
+    pathnameState.mockReturnValue("/blog");
+    render(<Navbar />);
+    expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("link", { name: "Home" })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
+
+  it("places the active indicator without animating when the navbar mounts", () => {
+    pathnameState.mockReturnValue("/blog");
+    const { container } = render(<Navbar />);
+    const indicator = container.querySelector<HTMLElement>(
+      "[data-site-nav-indicator]",
+    );
+    expect(indicator).not.toBeNull();
+    expect(indicator).not.toHaveAttribute("data-ready", "true");
+    expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
+  it("moves the current-page indicator when a navigation click is released", () => {
+    const left = vi
+      .spyOn(HTMLElement.prototype, "offsetLeft", "get")
+      .mockImplementation(function (this: HTMLElement) {
+        return this.textContent === "Blog" ? 70 : 0;
+      });
+    const width = vi
+      .spyOn(HTMLElement.prototype, "offsetWidth", "get")
+      .mockReturnValue(55);
+    try {
+      const { container, rerender } = render(<Navbar />);
+      const indicator = container.querySelector<HTMLElement>(
+        "[data-site-nav-indicator]",
+      );
+      expect(indicator).not.toBeNull();
+      expect(indicator).toHaveStyle({
+        transform: "translateX(0px)",
+        width: "55px",
+      });
+      const blog = screen.getByRole("link", { name: "Blog" });
+      fireEvent.mouseDown(blog);
+      expect(indicator).toHaveStyle({ transform: "translateX(0px)" });
+      fireEvent.click(blog, { button: 0 });
+      expect(indicator).toHaveStyle({ transform: "translateX(70px)" });
+      pathnameState.mockReturnValue("/blog");
+      rerender(<Navbar />);
+      expect(blog).toHaveAttribute("aria-current", "page");
+      expect(indicator).toHaveStyle({ transform: "translateX(70px)" });
+    } finally {
+      left.mockRestore();
+      width.mockRestore();
+    }
+  });
+
+  it("keeps the destination hover line until the indicator arrives", () => {
+    const { container, rerender } = render(<Navbar />);
+    const blog = screen.getByRole("link", { name: "Blog" });
+    const indicator = container.querySelector<HTMLElement>(
+      "[data-site-nav-indicator]",
+    );
+    fireEvent.click(blog, { button: 0 });
+    fireEvent.mouseLeave(blog);
+    pathnameState.mockReturnValue("/blog");
+    rerender(<Navbar />);
+    expect(blog).toHaveAttribute("aria-current", "page");
+    expect(blog).toHaveAttribute("data-nav-hover-hold");
+    fireEvent.transitionEnd(indicator!, { propertyName: "transform" });
+    expect(blog).not.toHaveAttribute("data-nav-hover-hold");
+  });
+
+  it("clears the held line if the transition is interrupted", () => {
+    vi.useFakeTimers();
+    try {
+      render(<Navbar />);
+      const blog = screen.getByRole("link", { name: "Blog" });
+      fireEvent.click(blog, { button: 0 });
+      expect(blog).toHaveAttribute("data-nav-hover-hold");
+      vi.advanceTimersByTime(500);
+      expect(blog).not.toHaveAttribute("data-nav-hover-hold");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not hold a line when reduced motion is enabled", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    try {
+      render(<Navbar />);
+      const blog = screen.getByRole("link", { name: "Blog" });
+      fireEvent.click(blog, { button: 0 });
+      expect(blog).not.toHaveAttribute("data-nav-hover-hold");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("does not move back if the navbar resizes while navigation is pending", () => {
+    let onResize = () => {};
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: () => void) {
+          onResize = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const left = vi
+      .spyOn(HTMLElement.prototype, "offsetLeft", "get")
+      .mockImplementation(function (this: HTMLElement) {
+        return this.textContent === "Blog" ? 70 : 0;
+      });
+    try {
+      const { container } = render(<Navbar />);
+      const indicator = container.querySelector<HTMLElement>(
+        "[data-site-nav-indicator]",
+      );
+      fireEvent.click(screen.getByRole("link", { name: "Blog" }), {
+        button: 0,
+      });
+      onResize();
+      expect(indicator).toHaveStyle({ transform: "translateX(70px)" });
+    } finally {
+      left.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("moves the indicator back if the current page is chosen while navigation is pending", () => {
+    const left = vi
+      .spyOn(HTMLElement.prototype, "offsetLeft", "get")
+      .mockImplementation(function (this: HTMLElement) {
+        return this.textContent === "Blog" ? 70 : 0;
+      });
+    try {
+      const { container } = render(<Navbar />);
+      const indicator = container.querySelector<HTMLElement>(
+        "[data-site-nav-indicator]",
+      );
+      const blog = screen.getByRole("link", { name: "Blog" });
+      const home = screen.getByRole("link", { name: "Home" });
+      fireEvent.click(blog, { button: 0 });
+      expect(blog).toHaveAttribute("data-nav-hover-hold");
+      fireEvent.click(home, { button: 0 });
+      expect(indicator).toHaveStyle({ transform: "translateX(0px)" });
+      expect(blog).not.toHaveAttribute("data-nav-hover-hold");
+    } finally {
+      left.mockRestore();
+    }
+  });
+
+  it("keeps the indicator on the current page when navigation is prevented", () => {
+    const left = vi
+      .spyOn(HTMLElement.prototype, "offsetLeft", "get")
+      .mockImplementation(function (this: HTMLElement) {
+        return this.textContent === "Blog" ? 70 : 0;
+      });
+    const preventNavigation = (event: MouseEvent) => event.preventDefault();
+    document.addEventListener("click", preventNavigation, true);
+    try {
+      const { container } = render(<Navbar />);
+      const indicator = container.querySelector<HTMLElement>(
+        "[data-site-nav-indicator]",
+      );
+      fireEvent.click(screen.getByRole("link", { name: "Blog" }), {
+        button: 0,
+      });
+      expect(indicator).toHaveStyle({ transform: "translateX(0px)" });
+    } finally {
+      document.removeEventListener("click", preventNavigation, true);
+      left.mockRestore();
+    }
+  });
+
+  it("does not move the indicator when opening a link in a new tab", () => {
+    const left = vi
+      .spyOn(HTMLElement.prototype, "offsetLeft", "get")
+      .mockImplementation(function (this: HTMLElement) {
+        return this.textContent === "Blog" ? 70 : 0;
+      });
+    try {
+      const { container } = render(<Navbar />);
+      const indicator = container.querySelector<HTMLElement>(
+        "[data-site-nav-indicator]",
+      );
+      fireEvent.click(screen.getByRole("link", { name: "Blog" }), {
+        button: 0,
+        ctrlKey: true,
+      });
+      expect(indicator).toHaveStyle({ transform: "translateX(0px)" });
+    } finally {
+      left.mockRestore();
+    }
+  });
+
+  it("marks Home as current on the signed-out home page", () => {
+    render(<Navbar />);
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("link", { name: "Blog" })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
+
+  it("marks Feed as current for signed-in readers", () => {
+    pathnameState.mockReturnValue("/dashboard/feed");
+    useConvexAuthState.mockReturnValue({
+      isAuthenticated: true,
+      isLoading: false,
+    });
+    currentQueryValue = currentUser;
+    render(<Navbar />);
+    expect(screen.getByRole("link", { name: "Feed" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("link", { name: "Blog" })).not.toHaveAttribute(
+      "aria-current",
+    );
   });
 
   it("does not show auth buttons while auth is loading", () => {
