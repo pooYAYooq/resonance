@@ -32,8 +32,8 @@ export function HighlightedCodeClient({
   }, [code, language]);
 
   return (
-    <pre className="overflow-x-auto rounded-md bg-muted p-4">
-      <code data-language={normalizedLanguage}>
+    <pre className="overflow-x-auto rounded-md bg-muted p-4 type-code">
+      <code className="type-code" data-language={normalizedLanguage}>
         {lines
           ? lines.map((line, lineIndex) => (
               <Fragment key={lineIndex}>

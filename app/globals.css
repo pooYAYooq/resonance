@@ -171,6 +171,52 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
 }
 
 /* BlockNote uses blue for editor selection internals. Keep those states
+ * distinct, and give editor code the Propo face while leaving the surrounding
+ * editing scale untouched. BlockNote's own `pre` scrolls horizontally. */
+[data-studio-canvas] .bn-editor [data-content-type="codeBlock"] pre,
+[data-studio-canvas] .bn-editor [data-content-type="codeBlock"] code,
+[data-studio-canvas] .bn-editor .bn-inline-content code {
+  font-family: var(--font-code);
+  font-variant-ligatures: contextual common-ligatures;
+}
+[data-studio-canvas] .bn-editor [data-content-type="codeBlock"] pre,
+[data-studio-canvas] .bn-editor .bn-inline-content code {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+/* The preflight rule puts a monospace stack directly on code elements, so
+ * block code must explicitly inherit the role rather than rely on the pre. */
+pre.type-code code {
+  font-family: inherit;
+  font-size: inherit;
+  font-variant-ligatures: inherit;
+}
+
+/* The block and its scroll container must not inherit the line's min-content
+ * width. Without this the code block grows past the editor column on small
+ * screens and the page scrolls instead of the block. */
+[data-studio-canvas]
+  .bn-editor
+  .bn-block-content[data-content-type="codeBlock"],
+[data-studio-canvas] .bn-editor [data-content-type="codeBlock"] > pre {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+[data-studio-canvas] .bn-editor .bn-inline-content code {
+  overflow-wrap: anywhere;
+}
+/* On phones, soft-wrap code so authors and readers can see the whole line
+ * without a horizontal scrollbar. Wider screens keep scrolling. */
+@media (width < 40rem) {
+  pre.type-code,
+  [data-studio-canvas] .bn-editor [data-content-type="codeBlock"] > pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* BlockNote uses blue for editor selection internals. Keep those states
  * neutral and leave orange for keyboard focus. */
 [data-studio-canvas] .bn-block-content.ProseMirror-selectednode > *,
 [data-studio-canvas] .ProseMirror-selectednode > .bn-block-content > * {
@@ -410,6 +456,9 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
   /* Interface roles keep a sans fallback even if the webfont variable is
    * missing; the reader and editor keep their existing font tokens. */
   --font-interface: var(--font-work-sans, ui-sans-serif), system-ui, sans-serif;
+  /* Code keeps a monospace fallback when the local Propo face is unavailable. */
+  --font-code:
+    var(--font-jetbrains-propo, "JetBrains Mono"), ui-monospace, monospace;
 }
 @utility type-page-title {
   font-family: var(--font-interface);
@@ -455,10 +504,14 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
   line-height: 1.5;
 }
 @utility type-code {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.5;
+  font-variant-ligatures: contextual common-ligatures;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 /* Large app titles step up at the document breakpoint; the base size stays

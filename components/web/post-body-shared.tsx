@@ -90,7 +90,7 @@ export function renderInlineContent(
         : inline.text;
     let node: ReactNode = children;
     const styles = inline.styles ?? {};
-    if (styles.code) node = <code>{node}</code>;
+    if (styles.code) node = <code className="type-code">{node}</code>;
     if (styles.bold) node = <strong>{node}</strong>;
     if (styles.italic) node = <em>{node}</em>;
     if (styles.underline) node = <u>{node}</u>;
