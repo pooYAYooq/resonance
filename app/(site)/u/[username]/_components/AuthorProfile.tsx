@@ -137,7 +137,7 @@ export function AuthorProfile({
           {hasSocials ? (
             <nav
               aria-label="Author social links"
-              className="flex flex-wrap gap-x-[16px] gap-y-1 text-[12px] md:text-[11px]"
+              className="flex flex-wrap gap-x-[16px] gap-y-1 type-supporting"
             >
               {SOCIAL_PLATFORMS.map((platform) => {
                 const url = identity.socialProfiles[platform];

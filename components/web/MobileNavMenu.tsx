@@ -71,10 +71,10 @@ export function MobileNavMenu({
           ref={triggerRef}
           variant="ghost"
           size="icon"
-          className="size-11 md:hidden"
+          className="size-[44px] md:hidden"
           aria-label="Open navigation menu"
         >
-          <Menu className="size-5" />
+          <Menu className="size-[20px]" />
         </Button>
       </SheetTrigger>
       <SheetContent
@@ -142,16 +142,15 @@ export function AppNavigation({
   );
   const close = () => onNavigateAction?.();
   const linkClass = cn(
-    "relative flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "relative flex min-h-11 items-center gap-3 rounded-md px-3 py-2 type-control transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
     collapsed && "justify-center px-0",
     workspaceMode && "text-muted-foreground dark:hover:bg-muted/50",
     workspaceMode && !collapsed && "pl-[8.5px]",
-    mobileDrawer && "min-h-12 text-base",
+    mobileDrawer && "min-h-12",
   );
   const sectionClass = cn(
-    "px-3 text-xs font-medium tracking-wide text-muted-foreground",
+    "px-3 type-supporting font-medium tracking-wide text-muted-foreground",
     collapsed && "sr-only",
-    mobileDrawer && "text-sm",
   );
   function navLink({
     href,
@@ -186,7 +185,9 @@ export function AppNavigation({
               aria-hidden="true"
             />
           </span>
-          <span className={cn(collapsed && "sr-only")}>{label}</span>
+          <span className={cn("min-w-0 break-words", collapsed && "sr-only")}>
+            {label}
+          </span>
         </Link>
       </NavigationTooltip>
     );
@@ -215,15 +216,17 @@ export function AppNavigation({
               className="size-11 shrink-0"
             />
             <div className={cn("min-w-0", collapsed && "sr-only")}>
-              <p className="truncate text-sm font-semibold capitalize">
+              <p className="truncate type-card-title capitalize">
                 {user.displayName}
               </p>
               {user.email && (
-                <p className="truncate text-xs text-muted-foreground">
+                <p className="truncate type-supporting text-muted-foreground">
                   {user.email}
                 </p>
               )}
-              <p className="mt-1 text-xs text-muted-foreground">View profile</p>
+              <p className="mt-1 type-supporting text-muted-foreground">
+                View profile
+              </p>
             </div>
           </Link>
         </NavigationTooltip>
@@ -242,11 +245,11 @@ export function AppNavigation({
             className="size-11 shrink-0"
           />
           <div className={cn("min-w-0", collapsed && "sr-only")}>
-            <p className="truncate text-sm font-semibold capitalize">
+            <p className="truncate type-card-title capitalize">
               {user.displayName}
             </p>
             {user.email && (
-              <p className="truncate text-xs text-muted-foreground">
+              <p className="truncate type-supporting text-muted-foreground">
                 {user.email}
               </p>
             )}
@@ -265,8 +268,8 @@ export function AppNavigation({
         className="size-10 shrink-0"
       />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-base font-medium">{user.displayName}</p>
-        <p className="text-sm text-muted-foreground">
+        <p className="truncate type-control">{user.displayName}</p>
+        <p className="type-supporting text-muted-foreground">
           {user.username ? "View profile" : "Set up your profile"}
         </p>
       </div>
@@ -522,7 +525,7 @@ export function AppNavigation({
                 <>
                   <span
                     className={cn(
-                      "text-xs text-muted-foreground",
+                      "type-supporting text-muted-foreground",
                       collapsed && "sr-only",
                     )}
                   >
@@ -545,7 +548,7 @@ export function AppNavigation({
           <div className="-my-2.5 h-px w-full bg-border" aria-hidden="true" />
           <Button
             variant="ghost"
-            className="min-h-12 w-full justify-start gap-3 px-[8.5px] text-base"
+            className="min-h-12 w-full justify-start gap-3 px-[8.5px]"
             onClick={(event) => {
               const returnFocus =
                 returnFocusRef?.current ?? event.currentTarget;
@@ -648,7 +651,14 @@ export function AppNavigation({
                     onClick={() => setTheme(value)}
                   >
                     <Icon className="size-4" aria-hidden="true" />
-                    <span className={cn(collapsed && "sr-only")}>{label}</span>
+                    <span
+                      className={cn(
+                        "min-w-0 break-words",
+                        collapsed && "sr-only",
+                      )}
+                    >
+                      {label}
+                    </span>
                   </Button>
                 </NavigationTooltip>
               ))}

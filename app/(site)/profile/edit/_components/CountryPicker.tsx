@@ -282,7 +282,7 @@ export function CountryPicker({
               {filtered.length === 0 && (
                 <p
                   role="status"
-                  className="px-3 py-2 text-sm text-muted-foreground"
+                  className="px-3 py-2 type-supporting text-muted-foreground"
                 >
                   No countries match your search.
                 </p>

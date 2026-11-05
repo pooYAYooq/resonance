@@ -363,7 +363,7 @@ export function UsernameEditor({
       {usernameConflict && (
         <div
           role="alert"
-          className="flex flex-col gap-2 text-sm text-foreground"
+          className="flex flex-col gap-2 type-supporting text-foreground"
         >
           <p>{CONFLICT_MESSAGE}</p>
           <Button
@@ -393,7 +393,7 @@ export function UsernameEditor({
                 : "You are switching back to one of your usernames. This does not change your 90-day wait."}
             </DialogDescription>
           </DialogHeader>
-          <p className="text-sm">
+          <p className="type-body">
             {savedUsername
               ? `${savedUsername} to ${confirmation?.target}`
               : `Claim ${confirmation?.target} as your username`}

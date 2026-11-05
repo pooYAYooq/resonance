@@ -42,10 +42,10 @@ export function NotificationBell() {
           ref={triggerRef}
           variant="outline"
           size="icon"
-          className="relative bg-transparent dark:bg-transparent"
+          className="relative size-[36px] bg-transparent dark:bg-transparent"
           aria-label={label}
         >
-          <Bell />
+          <Bell className="size-[16px]" />
           {count > 0 && (
             <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-semibold leading-none">
               {count > 99 ? "99+" : count}
@@ -106,7 +106,7 @@ export function NotificationBell() {
                   >
                     <ArrowLeft aria-hidden="true" className="size-6" />
                   </Button>
-                  <SheetTitle className="text-xl font-semibold">
+                  <SheetTitle className="type-section-title">
                     Notifications
                   </SheetTitle>
                 </>

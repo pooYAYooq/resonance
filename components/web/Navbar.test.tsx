@@ -113,7 +113,7 @@ describe("Navbar", () => {
     );
     expect(
       screen.getByRole("heading", { level: 1, name: "RESONANCE" }),
-    ).toHaveClass("text-2xl");
+    ).toHaveClass("text-xl", "md:text-2xl");
   });
 
   it("identifies only the current navigation page", () => {
@@ -359,7 +359,7 @@ describe("Navbar", () => {
       screen.queryByRole("button", { name: /open navigation menu/i }),
     ).toBeNull();
     expect(screen.getByTestId("navbar-loading-menu-placeholder")).toHaveClass(
-      "size-11",
+      "size-[44px]",
       "md:hidden",
     );
     expect(useQueryState).not.toHaveBeenCalled();

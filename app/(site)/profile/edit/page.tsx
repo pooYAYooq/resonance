@@ -109,8 +109,8 @@ export default function EditProfileRoute() {
   if (editorProfile === null) {
     return (
       <div className="py-12 flex flex-col items-center gap-4 text-center">
-        <h1 className="text-2xl font-bold">We could not find your profile</h1>
-        <p className="text-muted-foreground">
+        <h1 className="type-page-title">We could not find your profile</h1>
+        <p className="type-body text-muted-foreground">
           Try signing in again, or return home.
         </p>
         <Button asChild>
@@ -124,7 +124,7 @@ export default function EditProfileRoute() {
     <div className="mx-auto w-full max-w-190 py-8 sm:py-12 flex flex-col gap-8">
       <header className="flex flex-col gap-4 border-b pb-6">
         <Link
-          className="inline-flex w-fit items-center gap-2 rounded-sm py-1 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          className="inline-flex w-fit items-center gap-2 rounded-sm py-1 type-control text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
           href={
             editorProfile.username
               ? buildProfilePath(editorProfile.username)
@@ -136,10 +136,8 @@ export default function EditProfileRoute() {
         </Link>
         <div className="flex items-end justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-2">
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Edit profile
-            </h1>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <h1 className="type-page-title">Edit profile</h1>
+            <p className="type-lead text-muted-foreground">
               Introduce yourself and choose the work you’d like to highlight.
             </p>
           </div>

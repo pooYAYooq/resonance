@@ -168,7 +168,10 @@ export function WelcomeDialog() {
           <X className="size-[15px]" strokeWidth={1.8} />
         </button>
         <div className="relative z-1 px-[44px] py-[38px]">
-          <DialogTitle className="text-[30px] leading-[1.12] font-semibold tracking-[-0.05em]">
+          <DialogTitle
+            data-type="display"
+            className="text-[30px] leading-[1.12] font-semibold tracking-[-0.05em]"
+          >
             Welcome to RESONANCE.
           </DialogTitle>
           <DialogDescription className="mt-[10px] text-[13px] leading-[1.65] text-inherit">

@@ -381,8 +381,8 @@ export function SelectedWorkEditor({
       <div className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-baseline gap-3">
-            <h2 className="text-lg font-semibold">Featured posts</h2>
-            <p className="text-sm text-muted-foreground">
+            <h2 className="type-section-title">Featured posts</h2>
+            <p className="type-supporting text-muted-foreground">
               {state.value.length} of {MAX_SELECTED} selected
             </p>
           </div>
@@ -416,7 +416,7 @@ export function SelectedWorkEditor({
           <DialogHeader className="shrink-0">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <DialogTitle>Choose posts</DialogTitle>
-              <p className="text-sm text-muted-foreground">
+              <p className="type-supporting text-muted-foreground">
                 {state.value.length} of {MAX_SELECTED} selected
               </p>
             </div>
@@ -445,7 +445,7 @@ export function SelectedWorkEditor({
             className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain"
           >
             {results.length === 0 && status === "Exhausted" && (
-              <p className="text-sm text-muted-foreground">
+              <p className="type-supporting text-muted-foreground">
                 {committedSearch.length > 0
                   ? "No published posts with covers match that title."
                   : "No published posts with covers are available to feature."}
@@ -489,7 +489,7 @@ export function SelectedWorkEditor({
               })}
             </ul>
             {status === "LoadingFirstPage" && (
-              <p className="text-sm text-muted-foreground">
+              <p className="type-supporting text-muted-foreground">
                 Loading your posts…
               </p>
             )}
@@ -563,7 +563,7 @@ export function SelectedWorkEditor({
                           className="object-cover"
                         />
                       </span>
-                      <span className="min-w-0 flex-1 break-words text-sm">
+                      <span className="min-w-0 flex-1 break-words type-body">
                         {index + 1}. {title}
                       </span>
                     </div>
@@ -622,7 +622,7 @@ export function SelectedWorkEditor({
           </p>
 
           {state.conflict && (
-            <div role="alert" className="text-sm text-foreground">
+            <div role="alert" className="type-supporting text-foreground">
               <p>
                 Your featured posts changed elsewhere. Load the saved version to
                 replace your changes.

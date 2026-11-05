@@ -42,15 +42,15 @@ export default function SettingsRoute() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-8 py-12">
       <div>
-        <h1 className="text-4xl font-extrabold tracking-tight">Settings</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1 className="type-page-title">Settings</h1>
+        <p className="mt-2 text-muted-foreground type-lead">
           Configure how Resonance looks and manage your account access.
         </p>
       </div>
 
       <Card>
         <CardHeader>
-          <h2 className="text-base font-medium">Appearance</h2>
+          <h2 className="type-section-title">Appearance</h2>
         </CardHeader>
         <CardContent>
           <ThemePreferenceControl />
@@ -59,12 +59,14 @@ export default function SettingsRoute() {
 
       <Card>
         <CardHeader>
-          <h2 className="text-base font-medium">Account</h2>
+          <h2 className="type-section-title">Account</h2>
         </CardHeader>
         <CardContent className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-medium">Signed-in account</p>
-            <p className="text-sm text-muted-foreground">{currentUser.email}</p>
+            <p className="type-control">Signed-in account</p>
+            <p className="type-supporting text-muted-foreground">
+              {currentUser.email}
+            </p>
           </div>
           <Button
             type="button"

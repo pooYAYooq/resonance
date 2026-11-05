@@ -409,8 +409,7 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
 :root {
   /* Interface roles keep a sans fallback even if the webfont variable is
    * missing; the reader and editor keep their existing font tokens. */
-  --font-interface:
-    var(--font-work-sans, ui-sans-serif), system-ui, sans-serif;
+  --font-interface: var(--font-work-sans, ui-sans-serif), system-ui, sans-serif;
 }
 @utility type-page-title {
   font-family: var(--font-interface);
@@ -470,6 +469,40 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
       font-size: 1.875rem;
     }
   }
+}
+
+/* The generated primitives stay unedited, so the Control role claims the text
+ * metrics of the slots that carry interface copy here. Compact sizes (xs, sm
+ * and icon buttons) keep shadcn's dense overlay scale. These rules sit outside
+ * the utility layer deliberately; that is what lets one role replace each
+ * primitive's own `text-sm` default. */
+[data-slot="label"],
+[data-slot="field-label"],
+[data-slot="input"],
+[data-slot="textarea"] {
+  font-family: var(--font-interface);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+[data-slot="label"],
+[data-slot="field-label"] {
+  font-weight: 500;
+}
+[data-slot="input"],
+[data-slot="textarea"] {
+  font-weight: 400;
+}
+[data-slot="button"][data-size="default"],
+[data-slot="button"][data-size="lg"] {
+  font-family: var(--font-interface);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+[data-slot="dialog-title"]:not([data-type="display"]) {
+  font-family: var(--font-interface);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 /* Published reading rhythm. A heading's line box carries its own optical air
@@ -705,8 +738,9 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
   align-items: center;
   padding-inline: 0.625rem;
   color: var(--foreground);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
   text-decoration: none;
 }
 
