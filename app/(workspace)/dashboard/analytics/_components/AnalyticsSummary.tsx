@@ -47,7 +47,7 @@ export function AnalyticsSummary() {
 
   return (
     <section aria-labelledby="analytics-title" className="flex flex-col gap-4">
-      <h2 id="analytics-title" className="text-xl font-semibold">
+      <h2 id="analytics-title" className="type-section-title">
         Analytics
       </h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

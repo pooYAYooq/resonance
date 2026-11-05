@@ -390,7 +390,7 @@ export function ProfileIdentityForm({
             className="size-24 shrink-0 ring-1 ring-border ring-offset-4 ring-offset-background"
           />
           {email && (
-            <p className="break-all text-xs text-muted-foreground">
+            <p className="break-all type-supporting text-muted-foreground">
               Signed in as {email}
             </p>
           )}
@@ -419,7 +419,7 @@ export function ProfileIdentityForm({
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-xs tabular-nums text-muted-foreground"
+                className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 type-supporting tabular-nums text-muted-foreground"
               >
                 {nameCount}/30
               </span>
@@ -628,7 +628,9 @@ export function ProfileIdentityForm({
           <div
             role="alert"
             className={
-              conflict ? "text-sm text-foreground" : "text-sm text-destructive"
+              conflict
+                ? "type-supporting text-foreground"
+                : "type-supporting text-destructive"
             }
           >
             <p>

@@ -65,19 +65,15 @@ export function CommentDestination({
         data-notification-destination={destination}
         className="mx-auto w-full max-w-175 py-6"
       >
-        <h1
-          tabIndex={-1}
-          data-destination-heading
-          className="text-2xl font-semibold"
-        >
+        <h1 tabIndex={-1} data-destination-heading className="type-page-title">
           Post unavailable
         </h1>
-        <p className="mt-3 text-muted-foreground">
+        <p className="mt-3 type-body text-muted-foreground">
           This post may have been removed or is no longer published.
         </p>
         <Link
           href="/blog"
-          className="mt-4 inline-block underline underline-offset-4"
+          className="mt-4 inline-block type-control underline underline-offset-4"
         >
           Discover posts
         </Link>
@@ -93,11 +89,11 @@ export function CommentDestination({
       className="mx-auto w-full max-w-175 space-y-6 py-6"
     >
       <header className="space-y-2 border-b pb-4">
-        <p className="text-sm text-muted-foreground">Conversation on</p>
+        <p className="type-supporting text-muted-foreground">Conversation on</p>
         <h1 className="line-clamp-2 font-serif text-2xl font-semibold">
           {data.post.title}
         </h1>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 type-supporting">
           <span className="text-muted-foreground">
             By {data.post.authorName}
           </span>
@@ -113,7 +109,7 @@ export function CommentDestination({
         <h2
           tabIndex={-1}
           data-destination-heading
-          className="text-sm font-semibold"
+          className="type-section-title"
         >
           Comment
         </h2>
@@ -128,13 +124,13 @@ export function CommentDestination({
       <CommentComposer postId={data.post.id} />
       {data.nearby.length > 0 && (
         <section aria-label="Nearby comments" className="space-y-3">
-          <h2 className="text-lg font-semibold">Nearby comments</h2>
+          <h2 className="type-section-title">Nearby comments</h2>
           {data.nearby.map(renderComment)}
         </section>
       )}
       <Link
         href={`/blog/${data.post.id}#comments`}
-        className="inline-block text-sm underline underline-offset-4"
+        className="inline-block type-control underline underline-offset-4"
       >
         View all comments
       </Link>

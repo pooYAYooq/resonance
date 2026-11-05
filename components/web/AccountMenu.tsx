@@ -84,7 +84,7 @@ export function AccountMenu({
       />
       {presentation === "workspace" && !collapsed && (
         <>
-          <span className="min-w-0 flex-1 truncate text-sm font-medium">
+          <span className="min-w-0 flex-1 truncate type-control">
             {currentUser.displayName}
           </span>
           <ChevronDown
@@ -117,7 +117,7 @@ export function AccountMenu({
           "min-w-56",
           presentation === "workspace"
             ? "w-[290px] max-w-[calc(100vw-24px)]"
-            : "w-56",
+            : "w-56 max-w-[calc(100vw-24px)]",
         )}
         onPointerDownOutside={() => {
           pointerDismissRef.current = true;
@@ -138,11 +138,11 @@ export function AccountMenu({
               className="size-8"
             />
             <div className="flex min-w-0 flex-col">
-              <span className="truncate text-sm font-medium text-foreground">
+              <span className="truncate type-control text-foreground">
                 {currentUser.displayName}
               </span>
               {currentUser.email && (
-                <span className="truncate text-xs text-muted-foreground">
+                <span className="truncate type-supporting text-muted-foreground">
                   {currentUser.email}
                 </span>
               )}

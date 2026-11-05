@@ -83,7 +83,7 @@ export default function DocumentStudio({
             <header className="sticky top-0 z-10 border-b border-border bg-background">
               <div className="mx-auto grid min-h-[76px] w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 md:px-6 lg:px-8">
                 <div className="justify-self-start">{previewBackAction}</div>
-                <p className="text-base font-medium tracking-tight text-foreground">
+                <p className="type-control tracking-tight text-foreground">
                   Preview
                 </p>
                 <div className="flex justify-self-end">{actions}</div>
@@ -104,11 +104,11 @@ export default function DocumentStudio({
                   <PenLine className="size-5" />
                 </div>
                 <div className="flex min-w-0 flex-col">
-                  <p className="truncate text-sm font-semibold tracking-tight text-foreground">
+                  <p className="truncate type-body font-semibold tracking-tight text-foreground">
                     {modeLabel ?? modeLabels[mode]}
                   </p>
                   {description && (
-                    <p className="truncate text-small text-muted-foreground">
+                    <p className="truncate type-supporting text-muted-foreground">
                       {description}
                     </p>
                   )}
@@ -177,11 +177,11 @@ export default function DocumentStudio({
                     <div className="min-w-0">
                       <h2
                         id="post-details-heading"
-                        className="text-xl font-semibold"
+                        className="type-section-title"
                       >
                         Post details
                       </h2>
-                      <span className="mt-1 block max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                      <span className="mt-1 block max-w-2xl type-supporting text-muted-foreground">
                         {detailsSummary ? (
                           <>
                             <span className="group-open:hidden">
@@ -206,7 +206,7 @@ export default function DocumentStudio({
               )}
 
               {!preview && !detailsHidden && (
-                <div className="mt-10 flex items-center gap-3 text-small text-muted-foreground">
+                <div className="mt-10 flex items-center gap-3 type-supporting text-muted-foreground">
                   <span className="h-px flex-1 bg-border" aria-hidden="true" />
                   <span>Review when ready.</span>
                   <span className="h-px flex-1 bg-border" aria-hidden="true" />

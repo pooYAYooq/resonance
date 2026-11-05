@@ -51,16 +51,16 @@ export function CommentCard({
         {authorUsername ? (
           <Link
             href={buildProfilePath(authorUsername)}
-            className="font-semibold text-sm hover:text-primary hover:underline"
+            className="type-control hover:text-primary hover:underline"
           >
             {authorName}
           </Link>
         ) : (
-          <span className="font-semibold text-sm">{authorName}</span>
+          <span className="type-control">{authorName}</span>
         )}
         <CommentTimestamp createdAt={createdAt} />
       </div>
-      <p className="text-sm text-foreground/90 whitespace-pre-wrap">{body}</p>
+      <p className="type-body text-foreground/90 whitespace-pre-wrap">{body}</p>
       <div data-comment-likes className="flex justify-end mt-2">
         <CommentLikeButton
           commentId={commentId}

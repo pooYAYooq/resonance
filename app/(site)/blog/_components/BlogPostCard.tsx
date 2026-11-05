@@ -19,10 +19,6 @@ type BlogPostCardProps = {
   priority?: boolean;
 };
 
-function titleClasses(title: string) {
-  return title.trim().length > 50 ? "text-base" : "text-lg";
-}
-
 export function BlogPostCard({ post, priority = false }: BlogPostCardProps) {
   const postHref = `/blog/${post._id}`;
 
@@ -45,8 +41,7 @@ export function BlogPostCard({ post, priority = false }: BlogPostCardProps) {
         <Link href={postHref}>
           <h3
             className={cn(
-              "line-clamp-2 break-words font-semibold tracking-[-0.02em] hover:underline hover:decoration-primary",
-              titleClasses(post.title),
+              "type-card-title line-clamp-2 break-words hover:underline hover:decoration-primary",
             )}
           >
             {post.title}
@@ -61,7 +56,7 @@ export function BlogPostCard({ post, priority = false }: BlogPostCardProps) {
           dateMode="absolute"
         />
         <PostTags tags={post.tags} filterCanonical />
-        <div className="mt-auto flex items-center justify-between gap-3">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
           <PostEngagement
             postId={post._id}
             postTitle={post.title}

@@ -33,9 +33,9 @@
 - Navbar avatar dropdown (profile / settings / logout); `/create` is auth-gated
 - Login and sign-up use a full-height responsive layout. Below `sm` the form
   drops the card shell and uses the full content width, with Google and GitHub
-  side by side; the desktop card returns at `sm` and above. Login fits a
-  375x553 viewport without scrolling, and sign-up fits 375x667 with its extra
-  field.
+  stacked; the desktop card and two-column social buttons return at `sm` and
+  above. Login fits a 375x553 viewport without scrolling, and sign-up fits
+  375x667 with its extra field.
 - Password fields include an accessible show/hide control. The toggle exposes
   its state with `aria-pressed` and switches its label between Show password
   and Hide password.
@@ -570,7 +570,15 @@
 
 ### UI/UX
 
-- Compact sticky navbar with a 24px wordmark and 10px vertical padding, while
+- Shared interface type roles (page, section, card, lead, body, control,
+  supporting, code) replace per-component sizes across marketing, public,
+  workspace, and authoring chrome. Reader and Review keep the 18px body and
+  document heading scale; the editor keeps its compact scale; notification rows
+  and PR #131 topic typography retain their treatments
+- JetBrainsMono Nerd Font Propo (OFL 1.1) renders inline and block code with
+  Nerd glyphs and contextual ligatures. ASCII columns stay aligned; code wraps
+  below 40rem and scrolls horizontally at wider widths
+- Compact sticky navbar with a 20px mobile wordmark and 24px from `md`, while
   keeping the 44px mobile menu and 32px account avatar comfortable; the menu
   space is reserved during auth loading so the navbar does not shift
 - Landing page sections in `app/(marketing)/_components/`: Hero, Features,

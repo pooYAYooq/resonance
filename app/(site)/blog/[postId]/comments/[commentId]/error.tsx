@@ -12,9 +12,7 @@ export default function CommentDestinationError({
       data-comment-destination-error=""
       className="mx-auto max-w-175 space-y-4 py-6"
     >
-      <h1 className="text-2xl font-semibold">
-        Unable to load this conversation
-      </h1>
+      <h1 className="type-page-title">Unable to load this conversation</h1>
       <p className="text-muted-foreground">Please try again.</p>
       <div className="flex items-center gap-4">
         <Button onClick={reset}>Try again</Button>

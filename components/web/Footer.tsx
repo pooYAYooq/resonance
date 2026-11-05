@@ -30,21 +30,19 @@ export function Footer({
                 <span className="text-2xl font-extrabold tracking-tight text-primary">
                   {SITE_NAME}
                 </span>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="type-body text-muted-foreground">
                   A space for thoughtful writing, sharing ideas, and engaging
                   with a community of curious minds.
                 </p>
               </div>
               <div className="flex flex-col gap-4">
-                <span className="text-sm font-semibold text-foreground">
-                  Explore
-                </span>
+                <span className="type-control text-foreground">Explore</span>
                 <ul className="flex flex-col gap-2.5">
                   {QUICK_LINKS.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                        className="type-control text-muted-foreground hover:text-foreground transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -63,7 +61,7 @@ export function Footer({
           variant === "legacy" ? "py-8" : "py-6"
         }`}
       >
-        <p className="text-xs text-muted-foreground text-center">
+        <p className="type-supporting text-muted-foreground text-center">
           {COPYRIGHT_TEXT(currentYear)}
         </p>
       </div>

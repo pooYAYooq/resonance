@@ -20,7 +20,7 @@ import {
   type MouseEvent,
   type TransitionEvent,
 } from "react";
-import { buttonVariants } from "../ui/button";
+import { Button } from "../ui/button";
 import { ThemeToggle } from "./theme-toggle";
 import { useConvexAuth } from "convex/react";
 import { NotificationBell } from "./NotificationBell";
@@ -135,11 +135,11 @@ export function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 min-h-[65px] w-full border-b border-border bg-background md:min-h-[57px]">
-      <div className="max-w-7xl mx-auto w-full px-4 md:px-6 lg:px-8 flex items-center justify-between py-2.5">
+      <div className="max-w-7xl mx-auto w-full px-3 sm:px-4 md:px-6 lg:px-8 flex items-center justify-between py-2.5">
         {/* Logo */}
         <div className="flex items-center gap-4 md:gap-8">
           <Link href={isAuthenticated ? "/dashboard" : "/"}>
-            <h1 className="text-2xl font-extrabold">RESONANCE</h1>
+            <h1 className="text-xl font-extrabold md:text-2xl">RESONANCE</h1>
           </Link>
 
           {/* Navigation Links */}
@@ -168,12 +168,9 @@ export function Navbar() {
                   >
                     Feed
                   </Link>
-                  <Link
-                    className={buttonVariants({ variant: "default" })}
-                    href="/create"
-                  >
-                    New Post
-                  </Link>
+                  <Button asChild>
+                    <Link href="/create">New Post</Link>
+                  </Button>
                 </>
               ) : (
                 <>
@@ -206,7 +203,7 @@ export function Navbar() {
         </div>
 
         {/* Auth Buttons */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           {!isLoading && isAuthenticated && (
             <>
               <div className="hidden items-center md:flex">
@@ -219,7 +216,7 @@ export function Navbar() {
             <div
               data-testid="navbar-loading-menu-placeholder"
               aria-hidden="true"
-              className="size-11 shrink-0 md:hidden"
+              className="size-[44px] shrink-0 md:hidden"
             />
           ) : (
             <MobileNavMenu isAuthenticated={isAuthenticated} />
@@ -235,18 +232,12 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <Link
-                  className={buttonVariants({ variant: "default" })}
-                  href="/auth/sign-up"
-                >
-                  Sign Up
-                </Link>
-                <Link
-                  className={buttonVariants({ variant: "outline" })}
-                  href="/auth/login"
-                >
-                  Log In
-                </Link>
+                <Button asChild>
+                  <Link href="/auth/sign-up">Sign Up</Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link href="/auth/login">Log In</Link>
+                </Button>
               </>
             )}
             {(!isAuthenticated || isLoading) && <ThemeToggle />}

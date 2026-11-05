@@ -47,7 +47,7 @@ export function CollectionPostCard({
         />
       </PostCardCover>
       <div className="col-start-2 row-start-1 flex min-w-0 flex-col gap-2 self-stretch">
-        <h3 className="text-[15px] font-semibold leading-snug sm:text-base">
+        <h3 className="type-card-title">
           <Link
             href={postHref}
             className="line-clamp-2 break-words hover:underline hover:decoration-primary"
@@ -63,7 +63,7 @@ export function CollectionPostCard({
             authorAvatarUrl={authorAvatarUrl}
             avatarSize="md"
             nameClassName="min-w-0 max-w-[20ch] font-normal text-muted-foreground"
-            className="gap-1 text-xs sm:text-sm"
+            className="gap-1 type-supporting"
           />
           <div className="ml-auto flex shrink-0 items-center gap-2">
             {/* Saved exposes Save; Liked exposes Like. */}

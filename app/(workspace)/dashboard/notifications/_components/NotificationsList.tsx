@@ -405,7 +405,7 @@ export function NotificationsList({
             <article
               key={notification._id}
               aria-label="Deleted notification"
-              className="flex w-[44rem] max-w-full items-center justify-between gap-3 rounded-sm border border-border px-3 py-2 text-sm"
+              className="flex w-[44rem] max-w-full items-center justify-between gap-3 rounded-sm border border-border px-3 py-2 type-supporting"
             >
               <p role="status">Notification deleted</p>
               <Button autoFocus variant="outline" size="sm" onClick={undo}>

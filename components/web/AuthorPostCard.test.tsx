@@ -259,25 +259,21 @@ describe("AuthorPostCard", () => {
     expect(screen.queryByText("Design")).toBeNull();
   });
 
-  it("uses the large title scale for short featured titles at desktop widths", () => {
+  it("uses the card title role for featured titles", () => {
     render(<AuthorPostCard post={post} featured />);
 
     expect(screen.getByRole("heading", { level: 3 })).toHaveClass(
-      "text-[17px]",
-      "lg:text-2xl",
-      "xl:text-3xl",
+      "type-card-title",
       "line-clamp-2",
     );
   });
 
-  it("steps the featured title down for medium and long titles", () => {
+  it("keeps one card title role across featured title lengths", () => {
     const { rerender } = render(
       <AuthorPostCard post={{ ...post, title: "A".repeat(50) }} featured />,
     );
     expect(screen.getByRole("heading", { level: 3 })).toHaveClass(
-      "text-[15px]",
-      "lg:text-2xl",
-      "xl:text-3xl",
+      "type-card-title",
       "line-clamp-2",
     );
 
@@ -285,9 +281,7 @@ describe("AuthorPostCard", () => {
       <AuthorPostCard post={{ ...post, title: "A".repeat(70) }} featured />,
     );
     expect(screen.getByRole("heading", { level: 3 })).toHaveClass(
-      "text-[15px]",
-      "lg:text-xl",
-      "xl:text-2xl",
+      "type-card-title",
       "line-clamp-2",
     );
 
@@ -295,23 +289,21 @@ describe("AuthorPostCard", () => {
       <AuthorPostCard post={{ ...post, title: "A".repeat(100) }} featured />,
     );
     expect(screen.getByRole("heading", { level: 3 })).toHaveClass(
-      "text-[15px]",
-      "lg:text-lg",
-      "xl:text-xl",
+      "type-card-title",
       "line-clamp-2",
     );
   });
 
-  it("steps the tile title down for long titles and clamps both", () => {
+  it("uses the card title role for tiles and clamps both", () => {
     const { rerender } = render(<AuthorPostCard post={post} />);
     expect(screen.getByRole("heading", { level: 3 })).toHaveClass(
-      "text-[17px]",
+      "type-card-title",
       "line-clamp-2",
     );
 
     rerender(<AuthorPostCard post={{ ...post, title: "A".repeat(50) }} />);
     expect(screen.getByRole("heading", { level: 3 })).toHaveClass(
-      "text-[15px]",
+      "type-card-title",
       "line-clamp-2",
     );
   });

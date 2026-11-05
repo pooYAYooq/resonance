@@ -57,13 +57,13 @@ export default async function BlogPost({ searchParams }: BlogPageProps) {
           <div className="absolute -top-100 -right-50 w-20 h-240 bg-foreground/3 rounded-full blur-3xl" />
           <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-foreground/2 rounded-full blur-3xl" />
           <div className="relative z-10">
-            <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium mb-3 sm:mb-4">
+            <p className="type-supporting uppercase tracking-widest text-muted-foreground font-medium mb-3 sm:mb-4">
               Resonance / Blog
             </p>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4 sm:mb-6">
               Stories that echo
             </h1>
-            <p className="text-base sm:text-xl text-muted-foreground max-w-[50ch] leading-relaxed">
+            <p className="type-lead text-muted-foreground max-w-[50ch]">
               <span className="sm:hidden">
                 Ideas, experiments, and conversations from curious minds.
               </span>
@@ -89,13 +89,13 @@ export default async function BlogPost({ searchParams }: BlogPageProps) {
       </StickyBlogFilter>
       <ResultsAnchorScroll modeKey={modeKey} />
       {/* Results stay before the rail in DOM order so mobile readers encounter content first. */}
-      <div className="mt-8 grid items-start gap-8 pb-10 sm:pb-12 xl:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="mt-8 grid grid-cols-1 items-start gap-8 pb-10 sm:pb-12 xl:grid-cols-[minmax(0,1fr)_18rem]">
         <main>
           <div
             id="blog-results"
             className="mb-5 flex scroll-mt-[236px] items-center justify-between gap-4 border-b pb-4 [@media(max-height:500px)_and_(orientation:landscape)]:scroll-mt-[96px] sm:scroll-mt-[168px] md:scroll-mt-[160px]"
           >
-            <h2 className="text-2xl font-semibold">
+            <h2 className="type-section-title">
               {mode.mode === "search"
                 ? `Search results for “${mode.query}”`
                 : mode.mode === "topic"
@@ -105,7 +105,7 @@ export default async function BlogPost({ searchParams }: BlogPageProps) {
             {mode.mode !== "latest" ? (
               <Link
                 href={`${buildDiscoverLatestLink()}#blog-results`}
-                className="shrink-0 whitespace-nowrap text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
+                className="shrink-0 type-control text-foreground underline underline-offset-4 hover:text-primary"
               >
                 All posts
               </Link>

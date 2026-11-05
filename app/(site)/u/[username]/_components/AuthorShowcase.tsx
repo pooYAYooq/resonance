@@ -114,17 +114,14 @@ export function AuthorShowcase({
     >
       {hasWork ? (
         <div className="mt-2 border-t border-border px-[25px] pt-[31px] pb-8 md:px-[42px]">
-          <div className="mb-[23px] flex items-baseline justify-between gap-5">
-            <h2
-              id={headingId}
-              className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.045em] sm:text-[18px] md:text-[21px]"
-            >
+          <div className="mb-[23px] flex flex-wrap items-baseline justify-between gap-5">
+            <h2 id={headingId} className="type-section-title">
               {heading}
             </h2>
             {username !== null ? (
               <Link
                 href={`${buildProfilePath(username)}/posts`}
-                className="flex shrink-0 items-center gap-2 text-[11px] whitespace-nowrap text-foreground underline underline-offset-4 hover:text-primary md:text-[12px]"
+                className="flex shrink-0 items-center gap-2 type-supporting text-foreground underline underline-offset-4 hover:text-primary"
               >
                 View all posts
                 <ArrowRight aria-hidden="true" className="size-[15px]" />

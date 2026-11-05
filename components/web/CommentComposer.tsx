@@ -101,7 +101,7 @@ export function CommentComposer({
           </Button>
         </form>
       ) : (
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <div className="flex items-center gap-2 type-supporting text-muted-foreground">
           <span>Sign in to join the conversation.</span>
           <Button
             variant="link"

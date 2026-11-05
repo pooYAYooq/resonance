@@ -82,18 +82,20 @@ describe("FeedPostCard", () => {
     );
   });
 
-  it("uses the large title scale for short titles", () => {
+  it("uses the card title role for titles", () => {
     render(<FeedPostCard {...base} />);
 
-    expect(screen.getByRole("heading", { level: 2 })).toHaveClass("text-lg");
+    expect(screen.getByRole("heading", { level: 2 })).toHaveClass(
+      "type-card-title",
+    );
   });
 
-  it("clamps long titles and steps down the size", () => {
+  it("clamps long titles without changing the role", () => {
     render(<FeedPostCard {...base} title={"A".repeat(60)} />);
 
     expect(screen.getByRole("heading", { level: 2 })).toHaveClass(
       "line-clamp-2",
-      "text-base",
+      "type-card-title",
     );
   });
 

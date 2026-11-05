@@ -112,7 +112,7 @@ export function CommentSection({ initialTotalCount }: CommentSectionProps) {
     <Card id="comments">
       <CardHeader className="flex flex-row items-center gap-2 border-b border-border">
         <MessageSquare className="size-5" />
-        <h2 className="text-xl font-bold">
+        <h2 className="type-section-title">
           {comments.length < totalCount
             ? `Showing ${comments.length} of ${totalCount} comments`
             : `${totalCount} ${totalCount === 1 ? "comment" : "comments"}`}
@@ -121,9 +121,11 @@ export function CommentSection({ initialTotalCount }: CommentSectionProps) {
       <CardContent>
         <div className="space-y-4 mb-6">
           {isLoading && comments.length === 0 ? (
-            <p className="text-muted-foreground text-sm">Loading comments...</p>
+            <p className="text-muted-foreground type-supporting">
+              Loading comments...
+            </p>
           ) : comments.length === 0 ? (
-            <p className="text-muted-foreground text-sm">
+            <p className="text-muted-foreground type-supporting">
               No comments yet. Be the first to reply.
             </p>
           ) : (

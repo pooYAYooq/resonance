@@ -41,10 +41,10 @@ export function FeaturesSection() {
     <section className="py-16 md:py-24">
       <div className="max-w-7xl mx-auto w-full px-4 md:px-6 lg:px-8">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+          <h2 className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 break-words">
             Everything you need to share your voice
           </h2>
-          <p className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both text-lg text-muted-foreground max-w-[60ch] mx-auto">
+          <p className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both type-lead text-muted-foreground max-w-[60ch] mx-auto">
             A complete platform for writers who want to publish, grow, and
             connect.
           </p>
@@ -70,9 +70,7 @@ export function FeaturesSection() {
                   <CardTitle>{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription className="text-base leading-relaxed">
-                    {feature.description}
-                  </CardDescription>
+                  <CardDescription>{feature.description}</CardDescription>
                 </CardContent>
               </Card>
             );

@@ -7,7 +7,7 @@ type HighlightedCodeProps = {
   language: unknown;
 };
 
-const fallbackClassName = "overflow-x-auto rounded-md bg-muted p-4";
+const fallbackClassName = "overflow-x-auto rounded-md bg-muted p-4 type-code";
 
 export async function HighlightedCode({
   code,
@@ -24,7 +24,7 @@ export async function HighlightedCode({
 
   return (
     <pre className={fallbackClassName}>
-      <code data-language={normalizedLanguage}>
+      <code className="type-code" data-language={normalizedLanguage}>
         {lines
           ? lines.map((line, lineIndex) => (
               <Fragment key={lineIndex}>

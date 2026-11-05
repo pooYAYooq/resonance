@@ -2139,7 +2139,7 @@ function CreateEditor() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p
                 id="publication-cover-required"
-                className="min-w-0 flex-1 text-sm text-muted-foreground"
+                className="min-w-0 flex-1 type-supporting text-muted-foreground"
               >
                 {publicationBlocker === "cover-invalid"
                   ? REVIEW_BLOCKER_MESSAGES[publicationBlocker]
@@ -2418,13 +2418,10 @@ function CreateEditor() {
               )}
             />
             <section aria-labelledby="post-details-media-heading">
-              <h3
-                id="post-details-media-heading"
-                className="text-base font-medium"
-              >
+              <h3 id="post-details-media-heading" className="type-control">
                 Inline media
               </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-1 type-supporting text-muted-foreground">
                 Attached in the writing flow.
               </p>
               <div className="mt-4">
@@ -2556,7 +2553,7 @@ function CreateEditor() {
         id="publication-readiness"
         role="status"
         aria-atomic="true"
-        className={`px-4 pb-4 text-sm text-muted-foreground ${reviewing ? "bg-background" : "bg-muted/50"}`}
+        className={`px-4 pb-4 type-supporting text-muted-foreground ${reviewing ? "bg-background" : "bg-muted/50"}`}
       >
         {isPending
           ? "Saving your changes…"
@@ -2593,7 +2590,7 @@ function UnavailableState({
 }) {
   return (
     <div className="flex max-w-md flex-col items-center gap-4 text-center">
-      <p className="text-lg font-medium">{message}</p>
+      <p className="type-body font-medium">{message}</p>
       <Button type="button" onClick={onRecover}>
         {recoveryLabel}
       </Button>
@@ -2612,21 +2609,24 @@ function TargetTransitionNotice({
 }) {
   if (error) {
     return (
-      <div className="rounded-md border border-border bg-card p-4 text-sm text-destructive">
+      <div className="rounded-md border border-border bg-card p-4 type-supporting text-destructive">
         {error}
       </div>
     );
   }
   if (loading) {
     return (
-      <div className="rounded-md border bg-muted/30 p-4 text-sm" role="status">
+      <div
+        className="rounded-md border bg-muted/30 p-4 type-supporting"
+        role="status"
+      >
         Loading the requested document…
       </div>
     );
   }
   if (!onConfirm) return null;
   return (
-    <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-4 text-sm">
+    <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-4 type-supporting">
       <p>
         You have unsaved changes. Load the requested document and discard this
         session?

@@ -34,15 +34,15 @@ export async function DiscoverTopics({
   if (orderedTopics.length === 0) {
     return (
       <aside aria-labelledby="discover-topics-heading" className="border p-5">
-        <h2 id="discover-topics-heading" className="text-lg font-semibold">
+        <h2 id="discover-topics-heading" className="type-section-title">
           Topics
         </h2>
-        <p className="mt-3 text-sm text-muted-foreground">
+        <p className="mt-3 type-supporting text-muted-foreground">
           No topics available yet.
         </p>
         <Link
           href={`${buildDiscoverLatestLink()}#blog-results`}
-          className="mt-4 inline-block text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          className="mt-4 inline-block type-control text-foreground underline underline-offset-4 hover:text-primary"
         >
           Browse all posts
         </Link>
@@ -52,7 +52,7 @@ export async function DiscoverTopics({
 
   return (
     <aside aria-labelledby="discover-topics-heading" className="border p-5">
-      <h2 id="discover-topics-heading" className="text-lg font-semibold">
+      <h2 id="discover-topics-heading" className="type-section-title">
         Topics
       </h2>
       <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 xl:grid-cols-1">

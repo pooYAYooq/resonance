@@ -93,8 +93,8 @@ function LoginForm() {
   return (
     <>
       <div className="text-center mb-8 short:mb-6">
-        <h1 className="text-3xl font-extrabold tracking-tight">Welcome back</h1>
-        <p className="mt-3 text-muted-foreground text-base">
+        <h1 className="type-page-title">Welcome back</h1>
+        <p className="mt-3 text-muted-foreground type-lead">
           Sign in to continue writing.
         </p>
       </div>
@@ -158,13 +158,13 @@ function LoginForm() {
                 <div className="absolute inset-0 flex items-center">
                   <span className="w-full border-t" />
                 </div>
-                <div className="relative flex justify-center text-xs uppercase">
+                <div className="relative flex justify-center type-supporting uppercase">
                   <span className="bg-card px-2 text-muted-foreground">
                     Or continue with
                   </span>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Button
                   type="button"
                   variant="outline"
@@ -221,7 +221,7 @@ function LoginForm() {
           </form>
         </CardContent>
       </Card>
-      <p className="mt-8 short:mt-6 text-sm text-muted-foreground text-center">
+      <p className="mt-8 short:mt-6 type-supporting text-muted-foreground text-center">
         New to RESONANCE?{" "}
         <Link
           href={buildAuthHref("/auth/sign-up", returnTo)}

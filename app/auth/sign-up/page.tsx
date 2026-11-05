@@ -95,10 +95,8 @@ function SignUpForm() {
   return (
     <>
       <div className="text-center mb-8 short:mb-6">
-        <h1 className="text-3xl font-extrabold tracking-tight">
-          Create your account
-        </h1>
-        <p className="mt-3 text-muted-foreground text-base">
+        <h1 className="type-page-title">Create your account</h1>
+        <p className="mt-3 text-muted-foreground type-lead">
           Join the community of curious minds.
         </p>
       </div>
@@ -183,13 +181,13 @@ function SignUpForm() {
                 <div className="absolute inset-0 flex items-center">
                   <span className="w-full border-t" />
                 </div>
-                <div className="relative flex justify-center text-xs uppercase">
+                <div className="relative flex justify-center type-supporting uppercase">
                   <span className="bg-card px-2 text-muted-foreground">
                     Or sign up with
                   </span>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Button
                   type="button"
                   variant="outline"
@@ -246,7 +244,7 @@ function SignUpForm() {
           </form>
         </CardContent>
       </Card>
-      <p className="mt-8 short:mt-6 text-sm text-muted-foreground text-center">
+      <p className="mt-8 short:mt-6 type-supporting text-muted-foreground text-center">
         Already have an account?{" "}
         <Link
           href={buildAuthHref("/auth/login", returnTo)}

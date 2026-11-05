@@ -42,6 +42,7 @@ resonance/
 ├── app/
 │   ├── layout.tsx              # Root layout. ThemeProvider, ConvexClientProvider, Toaster
 │   ├── globals.css
+│   ├── fonts/                  # JetBrainsMono Nerd Font Propo WOFF2 + OFL text
 │   ├── (workspace)/            # Authenticated author workspace; no global Footer
 │   │   ├── layout.tsx          # WorkspaceShell auth boundary: sidebar at md+, site Navbar below md
 │   │   ├── create/
@@ -374,6 +375,48 @@ resonance/
 ```
 
 ---
+
+## Typography
+
+`app/globals.css` owns two independent scales, and `app/layout.tsx` registers
+the fonts.
+
+The document scale (`--text-h1` to `--text-h6`, `--text-small`, `--text-tiny`)
+belongs to the published reader and Review preview. The reader body stays at
+18px, post headings use Neuton, and the editor keeps its own BlockNote editing
+scale.
+
+Interface surfaces use these named roles:
+
+| Role                 | Size                           | Weight | Line height | Use                                             |
+| -------------------- | ------------------------------ | ------ | ----------- | ----------------------------------------------- |
+| `type-page-title`    | 1.5rem; 1.875rem at 40rem plus | 600    | 1.2         | Ordinary app page headings                      |
+| `type-section-title` | 1.25rem                        | 600    | 1.3         | Section headings and dialog titles              |
+| `type-card-title`    | 1.125rem                       | 600    | 1.3         | Named content in cards and rows                 |
+| `type-lead`          | 1.125rem                       | 400    | 1.5         | Introductory text beneath a page title          |
+| `type-body`          | 1rem                           | 400    | 1.5         | Interface prose, excerpts, table data and input |
+| `type-control`       | 1rem                           | 500    | 1.4         | Buttons, navigation, labels and table headings  |
+| `type-supporting`    | 0.875rem                       | 400    | 1.5         | Metadata, captions and timestamps               |
+| `type-code`          | 0.875rem                       | 400    | 1.5         | Inline and block code                           |
+
+All interface roles other than code use Work Sans and normal tracking except
+the page title, which uses -0.02em. Rem sizes scale with the root text size.
+Scoped `data-slot` overrides in `app/globals.css` apply the control, card and
+dialog-title roles to generated shadcn primitives, so `components/ui/` stays
+regenerable. Inputs and textareas keep 1rem/400 with a 1.4 line height rather
+than the control role's 500/1.4. Apply roles directly at usage sites elsewhere
+and remove conflicting `text-*` or `font-*` utilities when adding one.
+
+Retained exceptions: notification rows (14px message, 12px timestamp and
+badge), PR #131 topic typography (`TagPill`, `PostTags`, `BlogTopicsMenu`),
+dense overlay items (menus, tooltips, country picker options, `xs`/`sm`/icon
+buttons), and expressive display text (wordmarks, marketing headings, author
+names, the welcome dialog and analytics numbers).
+
+The code role uses JetBrainsMono Nerd Font Propo, registered locally with
+`preload: false`; provenance and the OFL license are in `app/fonts/README.md`.
+ASCII advances stay monospaced for column alignment, calt ligatures are enabled,
+and code soft-wraps below 40rem and scrolls horizontally at 40rem and wider.
 
 ## Component Organization
 

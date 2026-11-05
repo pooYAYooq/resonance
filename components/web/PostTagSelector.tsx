@@ -44,11 +44,11 @@ export function PostTagSelector({ value, onChange }: PostTagSelectorProps) {
       <legend className="w-full">
         <span className="flex items-baseline justify-between gap-4">
           <span className="flex flex-col">
-            <span className="text-base font-medium">Tags</span>
+            <span className="type-control">Tags</span>
             <span
               key={limitPulse}
               className={cn(
-                "mt-1 text-sm font-normal",
+                "mt-1 type-supporting font-normal",
                 limitPulse > 0
                   ? "animate-[tag-limit-nudge_500ms_ease-in-out] text-destructive motion-reduce:animate-none"
                   : "text-muted-foreground",
@@ -57,7 +57,7 @@ export function PostTagSelector({ value, onChange }: PostTagSelectorProps) {
               Choose up to {MAX_POST_TAGS}.
             </span>
           </span>
-          <span className="shrink-0 text-sm font-normal tabular-nums text-muted-foreground">
+          <span className="shrink-0 type-supporting tabular-nums text-muted-foreground">
             {value.length} / {MAX_POST_TAGS}
           </span>
         </span>
@@ -69,7 +69,7 @@ export function PostTagSelector({ value, onChange }: PostTagSelectorProps) {
         {POST_TAGS.map((tag) => (
           <label
             key={tag}
-            className="flex cursor-pointer select-none items-center gap-2 rounded-md border border-transparent px-2.5 py-1.5 text-base transition-colors hover:bg-accent has-data-[state=checked]:border-border has-data-[state=checked]:bg-muted"
+            className="flex cursor-pointer select-none items-center gap-2 rounded-md border border-transparent px-2.5 py-1.5 type-body transition-colors hover:bg-accent has-data-[state=checked]:border-border has-data-[state=checked]:bg-muted"
           >
             <Checkbox
               className="data-[state=unchecked]:border-muted-foreground"

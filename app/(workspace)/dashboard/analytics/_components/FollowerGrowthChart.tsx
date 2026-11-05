@@ -113,7 +113,7 @@ export function FollowerGrowthChart({
               })}
             </div>
           </TooltipProvider>
-          <div className="flex justify-between gap-1 px-1 text-xs text-muted-foreground">
+          <div className="flex justify-between gap-1 px-1 type-supporting text-muted-foreground">
             {points
               .filter((_, index) => visualLabelIndices.has(index))
               .map((point) => (
@@ -127,7 +127,7 @@ export function FollowerGrowthChart({
           </div>
         </div>
         {!hasGrowth && (
-          <p className="mt-4 text-sm text-muted-foreground">
+          <p className="mt-4 type-supporting text-muted-foreground">
             No new followers in this period
           </p>
         )}

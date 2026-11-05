@@ -35,6 +35,11 @@ describe("HighlightedCode", () => {
     const code = container.querySelector("pre > code");
     const token = screen.getByTestId("highlight-token");
 
+    expect(container.querySelector("pre")).toHaveClass(
+      "type-code",
+      "overflow-x-auto",
+    );
+    expect(code).toHaveClass("type-code");
     expect(code).toHaveAttribute("data-language", "typescript");
     expect(token).toHaveTextContent("const answer = 42;");
     expect(token).toHaveStyle({

@@ -79,7 +79,7 @@ function MediaThumbnail({ asset }: { asset: MediaAsset }) {
           {Icon ? <Icon className="size-6" /> : null}
         </span>
       )}
-      <span className="absolute left-2 top-2 rounded bg-background/90 px-1.5 py-0.5 text-tiny font-medium text-muted-foreground shadow-sm">
+      <span className="absolute left-2 top-2 rounded bg-background/90 px-1.5 py-0.5 type-supporting font-medium text-muted-foreground shadow-sm">
         {asset.kind === "cover" ? "Cover" : "Inline"}
       </span>
     </div>
@@ -100,7 +100,7 @@ function MediaCard({
     <article className="min-w-0" data-media-status={asset.status}>
       <MediaThumbnail asset={asset} />
       <div className="mt-2 min-w-0">
-        <p className="truncate text-small font-medium">
+        <p className="truncate type-supporting font-medium">
           {asset.fileName ?? mediaTypeLabel(asset)}
         </p>
         {asset.fileName ? (
@@ -108,7 +108,7 @@ function MediaCard({
         ) : null}
         <p
           className={cn(
-            "mt-0.5 flex items-center gap-1.5 text-tiny",
+            "mt-0.5 flex items-center gap-1.5 type-supporting",
             recoverable ? "text-destructive" : "text-muted-foreground",
           )}
         >

@@ -101,7 +101,7 @@ function DeleteAllNotificationsDialogBody({
           {offeredScopes.map((option) => (
             <label
               key={option.value}
-              className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border px-3 py-2 text-sm"
+              className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border px-3 py-2 type-supporting"
             >
               <span className="flex items-center gap-2">
                 <input
@@ -125,7 +125,7 @@ function DeleteAllNotificationsDialogBody({
           ))}
         </div>
         {selectedEmpty && (
-          <p role="status" className="text-sm text-muted-foreground">
+          <p role="status" className="type-supporting text-muted-foreground">
             That group is empty. Choose another scope.
           </p>
         )}

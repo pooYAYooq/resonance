@@ -32,7 +32,7 @@ export function PublishedPreview() {
   return (
     <section aria-labelledby="published-preview-title" className="space-y-4">
       <div className="flex items-center justify-between gap-4">
-        <h2 id="published-preview-title" className="text-xl font-semibold">
+        <h2 id="published-preview-title" className="type-section-title">
           My Posts
         </h2>
         <Button asChild variant="ghost" size="sm">

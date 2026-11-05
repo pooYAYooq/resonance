@@ -100,7 +100,7 @@ export function AuthorProfile({
       <div className="relative flex min-h-[178px] flex-col justify-center overflow-hidden rounded-lg bg-muted px-[25px] py-[30px] md:min-h-[216px] md:px-[42px] md:py-[39px] ">
         <HarmonicWaves />
         {hasKicker ? (
-          <p className="relative z-1 flex flex-wrap items-center gap-x-[9px] gap-y-[5px] text-[10px] tracking-[0.025em] text-foreground opacity-80 md:text-[11px] ">
+          <p className="relative z-1 flex flex-wrap items-center gap-x-[9px] gap-y-[5px] type-supporting tracking-[0.025em] text-foreground opacity-80">
             {countryName !== null ? <span>{countryName}</span> : null}
             {countryName !== null && hasJoined ? (
               <span aria-hidden="true">·</span>
@@ -129,7 +129,7 @@ export function AuthorProfile({
 
         <div className="min-w-0 max-w-[590px] space-y-[13px]">
           {bio ? (
-            <p className="text-[13px] leading-[1.8] whitespace-pre-line text-muted-foreground md:text-[14px]">
+            <p className="type-body whitespace-pre-line text-muted-foreground">
               {bio}
             </p>
           ) : null}
@@ -137,7 +137,7 @@ export function AuthorProfile({
           {hasSocials ? (
             <nav
               aria-label="Author social links"
-              className="flex flex-wrap gap-x-[16px] gap-y-1 text-[12px] md:text-[11px]"
+              className="flex flex-wrap gap-x-[16px] gap-y-1 type-supporting"
             >
               {SOCIAL_PLATFORMS.map((platform) => {
                 const url = identity.socialProfiles[platform];

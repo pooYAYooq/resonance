@@ -57,7 +57,7 @@ export function SignOutDialog({
           </AlertDialogDescription>
         </AlertDialogHeader>
         {error && (
-          <p role="alert" className="text-sm text-destructive">
+          <p role="alert" className="type-supporting text-destructive">
             {error}
           </p>
         )}

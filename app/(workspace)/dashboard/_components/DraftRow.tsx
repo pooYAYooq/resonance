@@ -20,20 +20,22 @@ export function DraftRow({ draft, onDelete, deleting }: DraftRowProps) {
   return (
     <article className="flex flex-col gap-4 rounded-sm border bg-card p-5 shadow-sm sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0">
-        <h2 className="truncate text-lg font-semibold">
+        <h2 className="truncate type-card-title">
           {draft.title.trim() || "Untitled draft"}
         </h2>
         {draft.sourcePostId && (
-          <p className="mt-1 text-xs text-muted-foreground">Pending update</p>
+          <p className="mt-1 type-supporting text-muted-foreground">
+            Pending update
+          </p>
         )}
-        <p className="mt-2 text-sm text-muted-foreground">{draft.excerpt}</p>
+        <p className="mt-2 type-body text-muted-foreground">{draft.excerpt}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {draft.tags.map((tag) => (
             <TagPill key={tag} tag={tag} />
           ))}
         </div>
         <time
-          className="mt-3 block text-xs text-muted-foreground"
+          className="mt-3 block type-supporting text-muted-foreground"
           dateTime={new Date(draft.updatedAt).toISOString()}
         >
           Updated {new Date(draft.updatedAt).toLocaleDateString()}
