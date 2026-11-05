@@ -81,8 +81,8 @@ Source: Track 1 audit, coordinated with 3A.4 and 3A.5.
 | V1-11 | Dark-mode contrast and focus     | Done   | M        |
 | V1-12 | H3 and Divider content check     | Done   | S        |
 
-Follow colors and light-theme contrast observations remain with V1-21.
-Later engagement acceptance is recorded in
+Follow colours and light-theme contrast were addressed by the merged colour
+system in PR #130. Later engagement acceptance is recorded in
 [accessibility Journey 2](docs/ACCESSIBILITY.md#journey-2-engage). The H3/divider check found
 an empty authored paragraph, not a missing block or stylesheet defect.
 
@@ -191,9 +191,9 @@ Source: `docs/PHASE_3A.md` 3A.5.
 | V1-22 | Shared page-state language                           | Todo        | M        |
 | V1-23 | Responsive and interaction polish                    | Todo        | M        |
 
-- PR 1 colour is implemented and verified on `feat/visual-colour-system`; it is
-  awaiting review and merge. Typography is the next area. The PR includes the
-  V1-11 light-theme contrast fixes and the Follow/Following decision.
+- Colour PR #130 is merged. Typography is implemented in this revision:
+  shared interface roles, the preserved published scale, and the Propo code
+  face. The next V1-21 PR is the surface, spacing, and density system.
 - V1-21 includes Follow/Following colors and the light-theme observations
   from V1-11: primary button text at 3.12:1 and focus border at 2.96:1.
 - V1-22 retains broader page-state work. Malformed editor-target recovery is

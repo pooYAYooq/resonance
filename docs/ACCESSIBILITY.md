@@ -57,6 +57,39 @@ behavioral failure.
 
 ## Results
 
+### Typography system (2026-11-06)
+
+- Revision: typography implementation on `feat/visual-typography-system`,
+  commits `023f13d..bf27118`.
+- Automated: `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm test:ci` (914
+  tests), `pnpm test:component` (1207 tests), `pnpm build`, and
+  `pnpm format:check` passed.
+- Browser: Playwright Chromium on Linux, 375px and 1280px, light and dark, root
+  text at 100% and 200%. Pages: landing, `/blog`, an author profile, a published
+  post, and `/auth/login`.
+- Interface roles measured at their approved sizes: page title 24px below 40rem
+  and 30px at 40rem and above; labels, inputs, and default buttons 16px;
+  navigation and footer links 16px; supporting text 14px. Reader body stayed
+  18px at both widths.
+- Effective-colour contrast for changed headings and supporting text measured
+  6.12:1 to 14.5:1 in both themes.
+- Code font acceptance: the Propo face loaded and rendered representative Nerd
+  glyphs (powerline, dev, Font Awesome, Seti). Every ASCII glyph measured
+  600/1000 em, so ten-glyph strings stayed 80px at 14px; calt ligatures
+  rendered; a copied selection returned the source ASCII; blocking the font
+  request left text visible on the monospace fallback. Reader and Review code
+  use the same `type-code` markup; the sample posts contain no code block, so
+  this was checked with the exact markup in the running app rather than a
+  published code post. The live editor code block was not visually rechecked.
+- 200% text produced no horizontal page overflow: document widths stayed
+  363/375 and 1268/1280. Code blocks wrapped below 40rem and scrolled at 1280;
+  inline code broke long tokens.
+- Blocking the Propo request left code visible in the monospace fallback.
+- Not covered: signed-in dashboard, notification, and editor surfaces were
+  component-tested but not visually rechecked; see `KNOWN_LIMITATIONS.md`.
+- Retest after typography role values, the code font, or layout changes on
+  these surfaces.
+
 ### Feed and Blog cards (2026-10-30)
 
 - Revision: Blog responsive `b3e731f`; feed responsive `3950e3f`; base

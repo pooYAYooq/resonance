@@ -44,7 +44,7 @@ scope and progress live only in `ROADMAP.md`.
 - **Backend:** [Convex](https://convex.dev) — real-time database & serverless functions
 - **Auth:** [Better Auth](https://better-auth.com) via `@convex-dev/better-auth` (runs inside Convex)
 - **UI:** [shadcn/ui](https://ui.shadcn.com), [Tailwind CSS v4](https://tailwindcss.com), [Radix UI](https://radix-ui.com)
-- **Fonts:** Work Sans (product voice and reading text) and Neuton (published headings) via `next/font`
+- **Fonts:** Work Sans (product voice and reading text), Neuton (published headings), and JetBrainsMono Nerd Font Propo (code) via `next/font`
 - **Forms:** React Hook Form + Zod
 - **Testing:** Vitest (edge-runtime for Convex, jsdom for UI components)
 
@@ -126,6 +126,7 @@ pnpm lint && pnpm exec tsc --noEmit && pnpm test:ci && pnpm test:component && pn
 
 ```text
 app/
+  fonts/                      # JetBrainsMono Nerd Font Propo WOFF2, OFL license, provenance
   (workspace)/                # Authenticated workspace: sidebar at md+, site Navbar below md; no Footer
     layout.tsx                # WorkspaceShell auth boundary and responsive navigation chrome
     create/

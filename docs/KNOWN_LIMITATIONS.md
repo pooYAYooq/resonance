@@ -35,7 +35,25 @@ evidence resolves them. The previous detailed delivery history remains in
   rather than browser fault-injected. Draft pagination also had only automated
   coverage because there were insufficient drafts during its acceptance pass.
   Later keyboard matrices in `ACCESSIBILITY.md` supplement that original scope.
-- Follow colors and the light-theme contrast observations remain under V1-21.
+- Follow colours and light-theme contrast were addressed by the merged colour
+  system in PR #130.
+
+## Typography and code font
+
+- Public typography surfaces were checked in Chromium at 375px and 1280px in
+  both themes, including 200% text resizing and contrast. Signed-in dashboard,
+  notification, and editor typography was covered by component tests and
+  computed primitive rules but not visually rechecked in this revision; the
+  maintainer accepted this as a verification gap.
+- Code blocks soft-wrap below 40rem and keep horizontal scrolling at 40rem and
+  wider. The editor's live code block was not rechecked in a signed-in session;
+  its cascade and BlockNote's existing `overflow-x: auto` were verified from
+  the installed stylesheet.
+- The Propo WOFF2 is 1.1 MB and loads only on pages that render code
+  (`preload: false`); a first code view on a slow connection waits on the
+  monospace fallback.
+- Font provenance and the OFL license are in `app/fonts/README.md` and
+  `app/fonts/OFL.txt`.
 
 ## Saved and Liked collections
 

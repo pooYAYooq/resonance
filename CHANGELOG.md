@@ -172,6 +172,12 @@ work is tracked in `ROADMAP.md`.
 
 ### Changed
 
+- The interface now uses one shared type-role scale across marketing, public,
+  workspace, and authoring chrome. Reader and Review keep their 18px body and
+  published heading scale, the editor keeps its compact scale, and notification
+  rows and PR #131 topic typography keep their treatments. Code uses
+  JetBrainsMono Nerd Font Propo; it soft-wraps below 40rem and scrolls at wider
+  widths.
 - Refined the light and dark colour system around neutral surfaces, a restrained
   ember accent, coordinated status colours, and visible focus states. The
   palette is shared across navigation, reader surfaces, authoring,
