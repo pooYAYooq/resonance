@@ -57,20 +57,6 @@ const TILE_DATE = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
-function titleClasses(title: string, featured: boolean) {
-  const length = title.trim().length;
-  if (featured) {
-    if (length > 45) {
-      if (length > 90) return "text-[15px] lg:text-lg xl:text-xl";
-      if (length > 60) return "text-[15px] lg:text-xl xl:text-2xl";
-      return "text-[15px] lg:text-2xl xl:text-3xl";
-    }
-    return "text-[17px] lg:text-2xl xl:text-3xl";
-  }
-  if (length > 45) return "text-[15px]";
-  return "text-[17px]";
-}
-
 export function AuthorPostCard({
   post,
   sizes,
@@ -123,16 +109,11 @@ export function AuthorPostCard({
             featured && "lg:justify-center lg:gap-3 lg:p-5 xl:p-6",
           )}
         >
-          <h3
-            className={cn(
-              "line-clamp-2 break-words leading-[1.45] font-medium tracking-[-0.035em]",
-              titleClasses(post.title, featured),
-            )}
-          >
+          <h3 className={cn("type-card-title line-clamp-2 break-words")}>
             {post.title}
           </h3>
           {featured ? (
-            <div className="hidden flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground lg:flex">
+            <div className="hidden flex-wrap items-center gap-x-4 gap-y-2 type-supporting text-muted-foreground lg:flex">
               <time dateTime={new Date(post.publishedAt).toISOString()}>
                 {FEATURE_DATE.format(post.publishedAt)}
               </time>
@@ -154,7 +135,7 @@ export function AuthorPostCard({
           ) : null}
           <div
             className={cn(
-              "flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground",
+              "flex flex-wrap items-center gap-x-3 gap-y-1 type-supporting text-muted-foreground",
               featured && "lg:hidden",
             )}
           >
@@ -173,7 +154,7 @@ export function AuthorPostCard({
       </Link>
 
       {coverFailed ? (
-        <div className="absolute inset-x-0 top-0 flex aspect-[3/2] flex-col items-center justify-center gap-2 rounded-t-sm bg-muted px-3 text-center text-xs text-muted-foreground">
+        <div className="absolute inset-x-0 top-0 flex aspect-[3/2] flex-col items-center justify-center gap-2 rounded-t-sm bg-muted px-3 text-center type-supporting text-muted-foreground">
           <span>Cover unavailable</span>
           <button
             type="button"
@@ -182,7 +163,7 @@ export function AuthorPostCard({
               setRetryKey((key) => key + 1);
             }}
             aria-label={`Retry cover for ${post.title}`}
-            className="cursor-pointer rounded-md border border-border px-3 py-1 text-xs font-medium text-foreground hover:bg-accent"
+            className="cursor-pointer rounded-md border border-border px-3 py-1 type-supporting font-medium text-foreground hover:bg-accent"
           >
             Retry
           </button>

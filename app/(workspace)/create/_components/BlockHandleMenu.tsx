@@ -148,7 +148,7 @@ export function BlockHandleMenu({
         <div aria-label="Block menu" className="flex flex-col gap-2.5">
           {supportsBackground && (
             <div className="flex flex-col gap-1.5">
-              <div className="px-0.5 text-xs font-medium text-muted-foreground">
+              <div className="px-0.5 type-supporting font-medium text-muted-foreground">
                 Background
               </div>
               <div className="grid grid-cols-5 gap-1.5">
@@ -174,7 +174,7 @@ export function BlockHandleMenu({
           )}
           {supportsTextColor && (
             <div className="flex flex-col gap-1.5">
-              <div className="px-0.5 text-xs font-medium text-muted-foreground">
+              <div className="px-0.5 type-supporting font-medium text-muted-foreground">
                 Text
               </div>
               <div className="grid grid-cols-5 gap-1.5">

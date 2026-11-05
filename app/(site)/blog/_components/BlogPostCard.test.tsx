@@ -115,11 +115,11 @@ describe("BlogPostCard", () => {
     );
   });
 
-  it("steps down long titles and clamps them", () => {
+  it("clamps long titles without changing the role", () => {
     render(<BlogPostCard post={{ ...post, title: "A".repeat(60) }} />);
 
     expect(screen.getByRole("heading", { level: 3 })).toHaveClass(
-      "text-base",
+      "type-card-title",
       "line-clamp-2",
     );
   });

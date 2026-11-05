@@ -392,7 +392,7 @@ describe("AuthorShowcase", () => {
     ).toBeNull();
   });
 
-  it("keeps the section heading on one line at narrow widths", () => {
+  it("uses the section title role and can wrap at narrow widths", () => {
     render(
       <AuthorShowcase
         userId="author"
@@ -401,14 +401,9 @@ describe("AuthorShowcase", () => {
       />,
     );
 
-    expect(
-      screen.getByRole("heading", { name: "Selected articles" }),
-    ).toHaveClass(
-      "whitespace-nowrap",
-      "text-[15px]",
-      "sm:text-[18px]",
-      "md:text-[21px]",
-    );
+    const heading = screen.getByRole("heading", { name: "Selected articles" });
+    expect(heading).toHaveClass("type-section-title");
+    expect(heading).not.toHaveClass("whitespace-nowrap");
   });
 
   it("uses the responsive gallery grid schedule", () => {

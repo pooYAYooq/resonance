@@ -36,9 +36,9 @@ export function EmptyState({
   return (
     <div className="flex flex-col items-center text-center gap-3 py-8">
       <Icon className="size-12 text-muted-foreground" strokeWidth={1.5} />
-      <p className="text-lg font-semibold">{title}</p>
+      <p className="type-section-title">{title}</p>
       {description ? (
-        <p className="text-sm text-muted-foreground max-w-prose">
+        <p className="type-body text-muted-foreground max-w-prose">
           {description}
         </p>
       ) : null}

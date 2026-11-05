@@ -38,7 +38,7 @@ export function PostEngagement({
       role="group"
       aria-label="Engagement"
       className={cn(
-        "flex flex-wrap items-center gap-4 text-xs text-muted-foreground",
+        "flex flex-wrap items-center gap-4 type-supporting text-muted-foreground",
         className,
       )}
     >

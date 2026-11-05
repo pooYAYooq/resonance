@@ -12,9 +12,9 @@ export function RecentPostsSkeleton() {
     <section className="py-16 md:py-24 bg-muted/5 border-y border-border">
       <div className="max-w-7xl mx-auto w-full px-4 md:px-6 lg:px-8">
         <div className="flex items-end justify-between mb-12">
-          <div className="space-y-4">
-            <Skeleton className="h-10 w-64" />
-            <Skeleton className="h-6 w-96" />
+          <div className="min-w-0 flex-1 space-y-4">
+            <Skeleton className="h-10 w-64 max-w-full" />
+            <Skeleton className="h-6 w-96 max-w-full" />
           </div>
           <Skeleton className="hidden sm:block h-10 w-32" />
         </div>

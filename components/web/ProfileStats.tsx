@@ -37,7 +37,10 @@ export function ProfileStats({
   const followingCount = counts ? counts.followingCount : initialFollowingCount;
 
   return (
-    <div aria-label="Profile stats" className="flex gap-4">
+    <div
+      aria-label="Profile stats"
+      className="flex flex-wrap gap-x-4 gap-y-1 type-supporting"
+    >
       <span>
         {followerCount} {followerCount === 1 ? "Follower" : "Followers"}
       </span>

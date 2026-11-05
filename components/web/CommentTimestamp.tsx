@@ -17,7 +17,7 @@ export function CommentTimestamp({ createdAt }: { createdAt: number }) {
   return (
     <time
       dateTime={date.toISOString()}
-      className="text-xs text-muted-foreground ml-auto"
+      className="type-supporting text-muted-foreground ml-auto"
     >
       {date.toLocaleDateString("en-US", {
         day: "numeric",

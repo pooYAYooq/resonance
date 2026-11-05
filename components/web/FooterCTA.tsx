@@ -32,11 +32,11 @@ export function FooterCTA() {
       <div className="rounded-xs border border-border/50 bg-gradient-to-tr from-muted/5 via-muted/5 to-muted/5 p-6">
         <div className="flex items-center gap-2 mb-3">
           <PenLine className="h-4 w-4 text-primary" />
-          <span className="text-sm font-semibold text-foreground">
+          <span className="type-control text-foreground">
             {isAuthenticated ? "Start Writing" : "Join the Community"}
           </span>
         </div>
-        <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+        <p className="type-supporting text-muted-foreground mb-4">
           {isAuthenticated
             ? "Have something to share? Publish your first post and reach a community of readers."
             : "Sign up to start writing, commenting, and engaging with thoughtful content."}

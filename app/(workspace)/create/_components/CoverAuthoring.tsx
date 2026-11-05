@@ -89,7 +89,7 @@ export default function CoverAuthoring({
         id={helpId}
         role="status"
         aria-atomic="true"
-        className="text-sm text-muted-foreground"
+        className="type-supporting text-muted-foreground"
       >
         {!cover && !failed
           ? "A cover is required to publish. You can save a draft without one."
@@ -100,7 +100,7 @@ export default function CoverAuthoring({
           <p
             id={`${helpId}-error`}
             role="alert"
-            className="rounded-md border border-border bg-card p-3 text-sm text-destructive"
+            className="rounded-md border border-border bg-card p-3 type-supporting text-destructive"
           >
             {REVIEW_BLOCKER_MESSAGES["cover-load-failed"]}
           </p>
@@ -147,7 +147,7 @@ export default function CoverAuthoring({
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             {cover.fileName ? (
-              <p className="truncate text-base">{cover.fileName}</p>
+              <p className="truncate type-body">{cover.fileName}</p>
             ) : null}
             <div className="flex flex-wrap items-center gap-2">
               <Button
@@ -197,7 +197,7 @@ export default function CoverAuthoring({
             <ImageIcon className="size-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-base">No cover selected</p>
+            <p className="type-body">No cover selected</p>
           </div>
           <Button
             ref={primaryActionRef}

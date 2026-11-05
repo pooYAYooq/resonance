@@ -79,10 +79,10 @@ export class CatalogueQueryBoundary extends Component<
             className="size-12 text-destructive"
             strokeWidth={1.5}
           />
-          <h2 className="text-lg font-semibold text-destructive">
+          <h2 className="type-section-title text-destructive">
             Could not load posts
           </h2>
-          <p className="max-w-prose text-sm text-muted-foreground">
+          <p className="max-w-prose type-body text-muted-foreground">
             Something went wrong while loading these published posts. Please try
             again.
           </p>

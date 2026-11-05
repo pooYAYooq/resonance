@@ -96,7 +96,7 @@ export default async function PostIdRoute({ params }: PostIdRouteProps) {
         </h1>
         <Link
           href="/blog"
-          className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          className="mt-6 inline-flex items-center gap-2 type-control text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to all posts
@@ -180,7 +180,7 @@ export default async function PostIdRoute({ params }: PostIdRouteProps) {
         </Suspense>
         <Link
           href="/blog"
-          className="mt-8 inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          className="mt-8 inline-flex items-center gap-2 type-control text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to all posts

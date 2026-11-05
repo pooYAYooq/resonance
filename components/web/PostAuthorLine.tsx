@@ -48,7 +48,7 @@ export function PostAuthorLine({
   return (
     <div
       className={cn(
-        "flex min-w-0 items-center gap-2 text-sm text-muted-foreground",
+        "flex min-w-0 items-center gap-2 type-supporting text-muted-foreground",
         className,
       )}
     >

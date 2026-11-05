@@ -14,7 +14,7 @@ export default function BlogError({ reset }: BlogErrorProps) {
         role="alert"
         className="flex max-w-md flex-col items-center gap-4 border p-8 text-center"
       >
-        <h1 className="text-2xl font-semibold text-destructive">
+        <h1 className="type-page-title text-destructive">
           Could not load the blog
         </h1>
         <p className="text-muted-foreground">

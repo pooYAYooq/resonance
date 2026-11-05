@@ -55,7 +55,7 @@ export default function ReviewSurface({
             className="rounded-xl bg-muted shadow-sm"
           />
           {!coverUrl && (
-            <p className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-muted-foreground">
+            <p className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center type-supporting text-muted-foreground">
               No cover yet. Add one before publishing.
             </p>
           )}
@@ -83,7 +83,7 @@ export default function ReviewSurface({
         {blockerMessage && (
           <p
             role="alert"
-            className="mt-6 rounded-md border border-border bg-card p-4 text-sm text-destructive"
+            className="mt-6 rounded-md border border-border bg-card p-4 type-supporting text-destructive"
           >
             {blockerMessage}
           </p>

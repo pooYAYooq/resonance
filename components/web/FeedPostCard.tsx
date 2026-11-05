@@ -28,10 +28,6 @@ type FeedPostCardProps = {
   now: number;
 };
 
-function titleClasses(title: string) {
-  return title.trim().length > 50 ? "text-base" : "text-lg";
-}
-
 export function FeedPostCard({
   postId,
   title,
@@ -82,15 +78,14 @@ export function FeedPostCard({
         <Link href={postHref}>
           <h2
             className={cn(
-              "line-clamp-2 break-words font-semibold tracking-[-0.02em] hover:underline hover:decoration-primary",
-              titleClasses(title),
+              "type-card-title line-clamp-2 break-words hover:underline hover:decoration-primary",
             )}
           >
             {title}
           </h2>
         </Link>
         <PostTags tags={tags ?? []} />
-        <div className="mt-auto flex items-center justify-between gap-3">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
           <PostEngagement
             postId={postId}
             postTitle={title}

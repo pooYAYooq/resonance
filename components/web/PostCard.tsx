@@ -126,17 +126,17 @@ export function PostCard({
           {profileHref ? (
             <Link
               href={profileHref}
-              className="text-sm font-medium hover:text-primary hover:underline"
+              className="type-supporting hover:text-primary hover:underline"
             >
               {displayName}
             </Link>
           ) : (
-            <span className="text-sm font-medium">{displayName}</span>
+            <span className="type-supporting">{displayName}</span>
           )}
           <span className="text-muted-foreground">·</span>
           <time
             dateTime={new Date(createdAt).toISOString()}
-            className="text-xs text-muted-foreground"
+            className="type-supporting text-muted-foreground"
           >
             {new Date(createdAt).toLocaleDateString("en-US", {
               day: "numeric",
@@ -149,7 +149,7 @@ export function PostCard({
 
       <CardContent className="pt-4 pb-4 flex-1">
         <Link href={postHref}>
-          <h2 className="text-xl mb-3 font-semibold hover:underline hover:decoration-primary">
+          <h2 className="type-card-title mb-3 hover:underline hover:decoration-primary">
             {title}
           </h2>
         </Link>
@@ -163,8 +163,8 @@ export function PostCard({
         <p className="text-muted-foreground line-clamp-3">{excerpt}</p>
       </CardContent>
 
-      <CardFooter className="border-t pt-4 flex items-center justify-between">
-        <span className="flex items-center gap-4 text-xs text-muted-foreground">
+      <CardFooter className="border-t pt-4 flex flex-wrap items-center justify-between">
+        <span className="flex items-center gap-4 type-supporting text-muted-foreground">
           <span className="flex items-center gap-1">
             <MessageSquare className="size-3.5" />
             {commentCount}

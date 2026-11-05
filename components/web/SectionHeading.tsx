@@ -26,10 +26,10 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className="flex items-end justify-between gap-4 mb-6">
-      <h2 className="text-2xl font-bold tracking-tight">
+      <h2 className="type-section-title tracking-tight">
         {title}
         {typeof count === "number" && countLabel ? (
-          <span className="text-sm text-muted-foreground font-normal">
+          <span className="type-supporting text-muted-foreground font-normal">
             {" · "}
             {count} {countLabel}
           </span>
