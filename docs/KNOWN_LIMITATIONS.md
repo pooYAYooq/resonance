@@ -41,14 +41,16 @@ evidence resolves them. The previous detailed delivery history remains in
 ## Typography and code font
 
 - Public typography surfaces were checked in Chromium at 375px and 1280px in
-  both themes, including 200% text resizing and contrast. Signed-in dashboard,
-  notification, and editor typography was covered by component tests and
-  computed primitive rules but not visually rechecked in this revision; the
-  maintainer accepted this as a verification gap.
+  both themes, including 200% text resizing and contrast. The later
+  [surface pass](SURFACES_EVIDENCE.md) also checks signed-in dashboard,
+  notification, and editor surfaces at normal text size. A comprehensive
+  signed-in typography/text-resizing and contrast matrix remains the accepted
+  verification gap; the surface pass does not replace it.
 - Code blocks soft-wrap below 40rem and keep horizontal scrolling at 40rem and
-  wider. The editor's live code block was not rechecked in a signed-in session;
-  its cascade and BlockNote's existing `overflow-x: auto` were verified from
-  the installed stylesheet.
+  wider. The signed-in live editor and Review code surfaces were subsequently
+  checked at 375px and 1280px in both themes during the
+  [surface pass](SURFACES_EVIDENCE.md). That pass does not replace the broader
+  typography/text-resizing acceptance above or claim a published code-post fixture.
 - The Propo WOFF2 is 1.1 MB and loads only on pages that render code
   (`preload: false`); a first code view on a slow connection waits on the
   monospace fallback.

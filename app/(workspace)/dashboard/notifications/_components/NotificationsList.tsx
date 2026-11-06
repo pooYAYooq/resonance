@@ -241,7 +241,7 @@ export function NotificationsList({
     <div
       className={
         header
-          ? "sticky top-0 z-20 -mx-4 flex flex-wrap items-center justify-between gap-2 bg-popover px-4 py-4"
+          ? "surface-chrome border-b sticky top-0 z-20 -mx-4 flex flex-wrap items-center justify-between gap-2 bg-popover px-4 py-4"
           : "mb-4 flex w-[44rem] max-w-full flex-wrap items-center justify-between gap-2"
       }
     >

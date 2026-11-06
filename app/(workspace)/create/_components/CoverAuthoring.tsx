@@ -132,7 +132,7 @@ export default function CoverAuthoring({
           <div
             className={cn(
               POST_COVER_ASPECT,
-              "relative w-full max-w-md overflow-hidden rounded-lg border bg-muted sm:w-80 sm:flex-none",
+              "surface-media relative w-full max-w-md overflow-hidden sm:w-80 sm:flex-none",
             )}
           >
             {cover.url ? (

@@ -245,7 +245,7 @@ convex/
 components/
   ui/                         # shadcn/ui primitives
   web/                        # App-level components
-    AuthCTA.tsx               # Auth-aware CTA button ("Write a post" / "Get Started")
+    AuthCTA.tsx               # Auth-aware CTA button ("Write a Post" / "Get Started")
     FooterCTA.tsx             # Auth-aware CTA card for Footer
     Navbar.tsx                # Top nav with reader/workspace links, notifications, and account hub actions
     MobileNavMenu.tsx         # Mobile drawer and shared AppNavigation for the workspace sidebar
@@ -258,7 +258,7 @@ components/
     CollectionPostCard.tsx    # Saved/Liked card: 3:2 cover, byline after title, tags under cover,
                               # page-specific action, flat mobile row; shared primitives
     CollectionGroupList.tsx   # Session-scoped collapsible collection time groups with chevron, label, and count
-    CoverImage.tsx            # Custom cover image or the blank transparent fallback surface with a subtle bottom border
+    CoverImage.tsx            # Custom cover or muted blank fallback; containing frame owns borders and clipping
     PostCover.tsx             # Uncapped published 16:9 cover frame: shared ratio and single crop seam
     PostArticleHeader.tsx     # Shared reader and noninteractive Review title, attribution, and topics
     PostBody.tsx              # Pure Server Component renderer for structured post bodies

@@ -251,7 +251,7 @@ resonance/
 │       │                          # lib/notification-navigation.ts adds delayed status feedback.
 │       ├── Footer.tsx           # Site-wide footer. Links from lib/constants/footer.ts.
 │       ├── FooterCTA.tsx        # Auth-aware CTA card rendered inside Footer
-│       ├── AuthCTA.tsx          # Auth-aware CTA button ("Write a post" / "Get Started")
+│       ├── AuthCTA.tsx          # Auth-aware CTA button ("Write a Post" / "Get Started")
 │       ├── CommentSection.tsx   # Client: paginated comment list + shared composer
 │       ├── CommentComposer.tsx  # Shared authenticated post-level reply form
 │       ├── CommentDestination.tsx # Server initial comment data + auth-gated live query
@@ -277,8 +277,8 @@ resonance/
 │       ├── CollectionGroupList.tsx # Session-scoped collapsible Today/Yesterday/rolling-window groups;
 │       │                         # left chevron, label, loaded count, and expanded surface.
 │       ├── CoverImage.tsx       # Shared cover: renders the resolved custom URL or a
-│       │                        # blank transparent fallback surface with a subtle
-│       │                        # bottom border. Cards, the reader, and Review agree;
+│       │                        # blank muted fallback; the containing frame owns
+│       │                        # borders and clipping. Cards, the reader, and Review agree;
 │       │                        # published surfaces render through PostCover. Server-component safe.
 │       ├── PostCardCover.tsx    # Shared post-card cover frame: ratio below the card's
 │       │                        # horizontal breakpoint, clipping, and a full-height
@@ -375,6 +375,69 @@ resonance/
 ```
 
 ---
+
+## Surface system
+
+`app/globals.css` owns app surface roles alongside the typography overrides.
+Existing components opt into `surface-*` classes; generated portal content is
+mapped by its `data-slot`. Generated `components/ui/` files stay regenerable.
+The palette, global control radius/shadow tokens, typography, spacing, layouts,
+and responsive breakpoints remain independent of these surface rules.
+
+| Surface                   | Fill and boundary                                                 | Corners               |
+| ------------------------- | ----------------------------------------------------------------- | --------------------- |
+| Permanent panel           | Existing card fill, full theme border, no resting shadow          | 12px                  |
+| Post card                 | Existing card fill, full theme border, no resting shadow          | Shared 8px            |
+| Flat list row             | Existing parent/unread fill, softer divider, no resting shadow    | Existing square shape |
+| Menu/popover              | Overlay fill, full theme border, menu shadow                      | 10px                  |
+| Dialog, including Welcome | Overlay fill, full theme border, dialog shadow                    | 12px                  |
+| Code block                | Muted fill, full theme border, no shadow                          | 8px                   |
+| Reader/Review cover       | Muted fallback, full theme border, no shadow                      | 12px                  |
+| Separate thumbnail        | Muted fallback, full theme border, no shadow                      | 8px                   |
+| Toast/account setup alert | Overlay fill, full theme border, menu shadow                      | 10px                  |
+| Tooltip                   | Existing inverted foreground/background fill; no border or shadow | 10px                  |
+
+Full borders are 1px `--border`. Comment/list dividers use the same token at
+70% opacity. Sticky chrome boundaries and the desktop sidebar edge retain
+full-strength borders. Decorative base rings are replaced on affected surfaces;
+focus outlines and authored interaction rings remain intact. Attached post-card
+covers share the card's outer edge, without another outline or cover/text seam.
+`CoverImage` supplies the muted fallback fill; its containing frame owns borders
+and corner clipping. Missing-cover handling is defensive; publishing still
+requires a cover.
+
+The two resting elevation values are identical in both themes:
+
+- Menu/popover/toast: `0 2px 8px rgb(0 0 0 / 0.08)`.
+- Dialog/exposed notifications-drawer edge: `0 4px 16px rgb(0 0 0 / 0.12)`.
+
+Dialogs and the notifications drawer retain a 10% black backdrop and 4px blur
+where supported. Full-width mobile navigation keeps its existing shape and
+width. The notifications drawer remains full width below 640px and capped at
+48rem above; the desktop sidebar stays at 312px expanded and 54px collapsed.
+The navbar, sidebar, Create/Review toolbars, and notifications header keep
+opaque existing backgrounds and full-strength boundary borders, without
+resting shadows.
+
+Feed/Blog cards stay flat below 768px; Saved/Liked cards stay flat below 640px.
+Management keeps bordered mobile cards and divided wider rows. Auth containers
+stay flat below 640px. Article comments use one outer panel with flat,
+divider-separated comments at every width; padding/gaps, anchors, likes and
+composer behaviour stay unchanged. The separate conversation view retains its
+existing comment cards. Notification unread highlighting remains intact.
+
+Create keeps its seamless muted/50 canvas. Its empty required-cover upload
+target keeps muted/30 fill, a dashed border and 12px corners. Other existing
+inset summaries, controls, status treatments and recovery callouts keep their
+established designs. Code-block roles cover reader, Review and BlockNote;
+syntax, fonts, wrapping and scroll behaviour stay unchanged. Inline code is
+outside the block-surface role.
+
+Landing and Dashboard Overview consume the shared card finish while their
+redesigns remain deferred. Dark ghost buttons have no resting border; disabled
+ghost buttons use muted text without a border or background in both themes.
+Other interaction-state redesign is separate; keyboard focus remains visible.
+Verification and retest triggers live in [surface evidence](SURFACES_EVIDENCE.md).
 
 ## Typography
 
@@ -478,7 +541,7 @@ components/
     │     copyright; link data lives in lib/constants/footer.ts).
     │     FooterCTA is the auth-aware CTA card inside it, and AuthCTA
     │     is the same pattern as a standalone button used on the
-    │     landing and blog heroes: authenticated → "Write a post"
+    │     landing and blog heroes: authenticated → "Write a Post"
     │     (/create), unauthenticated → "Get Started" (/auth/login).
     │
     ├── LikeButton.tsx

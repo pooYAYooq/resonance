@@ -80,7 +80,7 @@ export default function DocumentStudio({
       {isReady ? (
         <>
           {preview ? (
-            <header className="sticky top-0 z-10 border-b border-border bg-background">
+            <header className="surface-chrome sticky top-0 z-10 border-b border-border bg-background">
               <div className="mx-auto grid min-h-[76px] w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 md:px-6 lg:px-8">
                 <div className="justify-self-start">{previewBackAction}</div>
                 <p className="type-control tracking-tight text-foreground">
@@ -95,7 +95,7 @@ export default function DocumentStudio({
               )}
             </header>
           ) : (
-            <header className="sticky top-[var(--workspace-navbar-height,0px)] z-10 flex flex-col gap-3 border-b border-border bg-background px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:top-0 lg:px-8">
+            <header className="surface-chrome sticky top-[var(--workspace-navbar-height,0px)] z-10 flex flex-col gap-3 border-b border-border bg-background px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:top-0 lg:px-8">
               <div className="flex min-w-0 items-center gap-3">
                 <div
                   className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground"

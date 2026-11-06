@@ -33,7 +33,7 @@ export function PostCover({
   return (
     <div
       className={cn(
-        "relative w-full overflow-hidden",
+        "surface-media relative w-full overflow-hidden",
         className,
         POST_COVER_ASPECT,
       )}

@@ -163,7 +163,7 @@ export function FeedContent() {
     <div ref={rootRef} className="flex flex-col gap-4">
       <div
         data-testid="feed-post-list"
-        className="flex flex-col gap-4 max-md:gap-2 max-md:divide-y max-md:divide-foreground/20"
+        className="flex flex-col gap-4 max-md:gap-2 max-md:divide-y surface-divided-list"
       >
         {uniquePosts.map((post) => (
           <FeedPostCard

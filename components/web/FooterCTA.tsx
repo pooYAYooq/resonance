@@ -8,7 +8,7 @@ import { PenLine } from "lucide-react";
 /**
  * Auth-aware CTA card for the Footer.
  *
- * Shows "Write a post" when authenticated, "Get Started" otherwise.
+ * Shows "Write a Post" when authenticated, "Get Started" otherwise.
  * Wrapped in the same gradient card treatment used by the original Footer CTA.
  */
 export function FooterCTA() {
@@ -43,7 +43,7 @@ export function FooterCTA() {
         </p>
         <Button asChild size="sm">
           <Link href={isAuthenticated ? "/create" : "/auth/login"}>
-            {isAuthenticated ? "Write a post" : "Get Started"}
+            {isAuthenticated ? "Write a Post" : "Get Started"}
           </Link>
         </Button>
       </div>

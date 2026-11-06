@@ -109,8 +109,8 @@ export function CommentSection({ initialTotalCount }: CommentSectionProps) {
   const isLoadingMore = status === "LoadingMore";
 
   return (
-    <Card id="comments">
-      <CardHeader className="flex flex-row items-center gap-2 border-b border-border">
+    <Card id="comments" className="surface-panel">
+      <CardHeader className="surface-divider flex flex-row items-center gap-2 border-b border-border">
         <MessageSquare className="size-5" />
         <h2 className="type-section-title">
           {comments.length < totalCount

@@ -3,6 +3,159 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* App-owned surface values leave the settled palette and control tokens intact. */
+:root {
+  --surface-radius-content: 0.5rem;
+  --surface-radius-floating: 0.625rem;
+  --surface-radius-panel: 0.75rem;
+  --surface-border: var(--border);
+  --surface-divider: color-mix(in oklab, var(--border) 70%, transparent);
+  --surface-shadow-menu: 0 2px 8px rgb(0 0 0 / 0.08);
+  --surface-shadow-dialog: 0 4px 16px rgb(0 0 0 / 0.12);
+}
+
+/* Roles sit in the utility layer so existing hover/state utilities still win.
+ * Only the decorative base ring is removed; keyboard focus keeps its outline. */
+@layer utilities {
+  .surface-panel,
+  .surface-card {
+    --tw-ring-shadow: 0 0 #0000;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--surface-radius-panel);
+    box-shadow: none;
+  }
+
+  .surface-panel {
+    background-color: var(--card);
+  }
+
+  .surface-card {
+    border-radius: var(--surface-radius-content);
+  }
+
+  :is(.surface-panel, .surface-card) > [data-slot="card-header"] {
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+
+  :is(.surface-panel, .surface-card) > [data-slot="card-footer"] {
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  .surface-panel:where(#comments) [data-surface-layout="comment"] {
+    border-color: transparent;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .surface-panel:where(#comments)
+    [data-surface-layout="comment"]
+    + [data-surface-layout="comment"] {
+    border-top-color: var(--surface-divider);
+  }
+
+  .surface-divider {
+    border-color: var(--surface-divider);
+  }
+
+  .surface-chrome {
+    border-color: var(--surface-border);
+    box-shadow: none;
+  }
+
+  .surface-code,
+  .surface-media,
+  .surface-thumbnail {
+    border: 1px solid var(--surface-border);
+    border-radius: var(--surface-radius-content);
+    background-color: var(--muted);
+    box-shadow: none;
+  }
+
+  .surface-media {
+    border-radius: var(--surface-radius-panel);
+  }
+
+  .surface-menu,
+  .surface-toast,
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"],
+  [data-slot="popover-content"],
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"] {
+    --tw-ring-shadow: 0 0 #0000;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--surface-radius-floating);
+    background-color: var(--popover);
+    box-shadow: var(--surface-shadow-menu);
+  }
+
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"] {
+    border-radius: var(--surface-radius-panel);
+    box-shadow: var(--surface-shadow-dialog);
+  }
+
+  [data-slot="sheet-content"][data-notification-drawer] {
+    border-color: var(--surface-border);
+    box-shadow: var(--surface-shadow-dialog);
+  }
+
+  @media (width < 40rem) {
+    .surface-panel:where([data-surface-layout="auth"]) {
+      border-width: 0;
+      border-radius: 0;
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    .surface-card:where([data-surface-layout="collection"]) {
+      border-width: 0;
+      border-bottom: 1px solid var(--surface-divider);
+      border-radius: 0;
+      background-color: transparent;
+      box-shadow: none;
+    }
+  }
+
+  @media (width < 48rem) {
+    .surface-divided-list > :not(:last-child) {
+      border-color: var(--surface-divider);
+    }
+
+    .surface-card:where(
+      [data-surface-layout="feed"],
+      [data-surface-layout="blog"]
+    ) {
+      border-width: 0;
+      border-radius: 0;
+      background-color: transparent;
+      box-shadow: none;
+    }
+  }
+
+  @media (width >= 40rem) {
+    .surface-card:where([data-surface-layout="management"]) {
+      border-width: 0;
+      border-bottom: 1px solid var(--surface-divider);
+      border-radius: 0;
+      background-color: transparent;
+    }
+  }
+}
+
+/* Sonner's own stylesheet is unlayered. Keep its existing focus shadow while
+ * assigning the app's resting feedback surface through its public hooks. */
+:where(.toaster) [data-sonner-toast][data-styled="true"] {
+  --border-radius: var(--surface-radius-floating);
+}
+
+:where(.toaster) [data-sonner-toast][data-styled="true"]:not(:focus-visible) {
+  box-shadow: var(--surface-shadow-menu);
+}
+
 /* A restrained ember glow gives the light marketing hero its own character. */
 :root:not(.dark) [data-marketing-hero] {
   background-image:
@@ -137,6 +290,9 @@ html[data-create-scrollbar]::-webkit-scrollbar-track {
 [data-studio-canvas] .bn-block-content[data-content-type="codeBlock"] {
   color: var(--foreground) !important;
   background-color: var(--muted) !important;
+  border: 1px solid var(--surface-border) !important;
+  border-radius: var(--surface-radius-content) !important;
+  box-shadow: none !important;
 }
 
 [data-studio-canvas]
@@ -882,6 +1038,11 @@ pre.type-code code {
     border-color: var(--input) !important;
   }
 
+  button[data-variant="ghost"]:is(:disabled, [aria-disabled="true"]) {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+
   /* Neutral outlined controls share a soft-depth interaction in both themes. */
   :is(
       :is(
@@ -897,11 +1058,10 @@ pre.type-code code {
     background-color: transparent;
   }
 
-  /* Dark neutral buttons use one lower-contrast border across variants. */
+  /* Dark outlined and secondary buttons use a lower-contrast border. */
   .dark
     :is(
       [data-variant="outline"],
-      [data-variant="ghost"],
       [data-variant="secondary"],
       a[class~="group/button"][class~="border-border"]
     ):not([class~="border-destructive"]):not(
@@ -911,6 +1071,10 @@ pre.type-code code {
     ) {
     border-color: var(--neutral-button-border) !important;
     box-shadow: none !important;
+  }
+
+  .dark [data-variant="ghost"]:not(:focus-visible) {
+    border-color: transparent !important;
   }
 
   @media (hover: hover) {

@@ -134,7 +134,7 @@ export function Navbar() {
   }, [pathname, isAuthenticated, isLoading]);
 
   return (
-    <nav className="sticky top-0 z-50 min-h-[65px] w-full border-b border-border bg-background md:min-h-[57px]">
+    <nav className="surface-chrome sticky top-0 z-50 min-h-[65px] w-full border-b border-border bg-background md:min-h-[57px]">
       <div className="max-w-7xl mx-auto w-full px-3 sm:px-4 md:px-6 lg:px-8 flex items-center justify-between py-2.5">
         {/* Logo */}
         <div className="flex items-center gap-4 md:gap-8">
@@ -169,7 +169,7 @@ export function Navbar() {
                     Feed
                   </Link>
                   <Button asChild>
-                    <Link href="/create">New Post</Link>
+                    <Link href="/create">Write a Post</Link>
                   </Button>
                 </>
               ) : (

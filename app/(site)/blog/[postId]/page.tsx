@@ -118,7 +118,6 @@ export default async function PostIdRoute({ params }: PostIdRouteProps) {
         src={post.imageUrl}
         alt={post.title}
         priority
-        className="rounded-xl shadow-sm"
         imageClassName="hover:scale-102 transition-transform duration-800 ease-in-out"
       />
       <PostArticleHeader

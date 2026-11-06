@@ -193,7 +193,10 @@ Source: `docs/PHASE_3A.md` 3A.5.
 
 - Colour PR #130 is merged. Typography is implemented in this revision:
   shared interface roles, the preserved published scale, and the Propo code
-  face. The next V1-21 PR is the surface, spacing, and density system.
+  face. This revision adds the [surface system](docs/ARCHITECTURE.md#surface-system),
+  with [verification evidence](docs/SURFACES_EVIDENCE.md). Spacing and Density
+  remain separate subsequent PRs; interaction states, component application,
+  and final visual-system verification also remain. V1-21 is In progress.
 - V1-21 includes Follow/Following colors and the light-theme observations
   from V1-11: primary button text at 3.12:1 and focus border at 2.96:1.
 - V1-22 retains broader page-state work. Malformed editor-target recovery is

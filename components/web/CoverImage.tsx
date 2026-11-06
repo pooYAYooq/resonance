@@ -12,8 +12,8 @@ type CoverImageProps = {
 /**
  * Renders a custom cover or the blank fallback. Server-component safe: no hooks,
  * no client directive. `className` applies to the custom image only; the
- * fallback is always a static blank surface that loads no image and is never
- * persisted.
+ * fallback is always a static muted surface that loads no image and is never
+ * persisted. The containing frame owns its border and corner clipping.
  */
 export function CoverImage({
   src,
@@ -41,7 +41,7 @@ export function CoverImage({
     <div
       aria-hidden="true"
       data-testid="default-cover"
-      className="absolute inset-0 border-b border-border"
+      className="absolute inset-0 bg-muted"
     />
   );
 }

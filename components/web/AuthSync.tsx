@@ -125,7 +125,7 @@ export function AuthSync({ children }: AuthSyncProps) {
       {status !== "idle" && (
         <div
           role="alert"
-          className="fixed bottom-4 right-4 z-50 flex max-w-sm items-center gap-3 rounded-lg border border-border bg-background p-4 type-supporting text-foreground shadow-lg"
+          className="surface-toast fixed bottom-4 right-4 z-50 flex max-w-sm items-center gap-3 p-4 type-supporting text-foreground"
         >
           <span className="text-destructive">
             We could not finish setting up your account.

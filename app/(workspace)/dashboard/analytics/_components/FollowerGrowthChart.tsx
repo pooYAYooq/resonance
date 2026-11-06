@@ -64,7 +64,7 @@ export function FollowerGrowthChart({
   const hasGrowth = maximumDailyGain > 0;
 
   return (
-    <Card aria-labelledby="follower-growth-title">
+    <Card className="surface-panel" aria-labelledby="follower-growth-title">
       <CardHeader>
         <CardTitle>
           <h3 id="follower-growth-title">Follower growth</h3>

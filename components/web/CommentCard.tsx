@@ -39,6 +39,7 @@ export function CommentCard({
     <div
       id={`comment-${commentId}`}
       tabIndex={-1}
+      data-surface-layout="comment"
       className="scroll-mt-24 border rounded-lg p-4 bg-card"
     >
       <div className="flex items-center gap-2 mb-2">

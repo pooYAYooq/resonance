@@ -48,7 +48,7 @@ export default function SettingsRoute() {
         </p>
       </div>
 
-      <Card>
+      <Card className="surface-panel">
         <CardHeader>
           <h2 className="type-section-title">Appearance</h2>
         </CardHeader>
@@ -57,7 +57,7 @@ export default function SettingsRoute() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="surface-panel">
         <CardHeader>
           <h2 className="type-section-title">Account</h2>
         </CardHeader>

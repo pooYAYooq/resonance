@@ -124,11 +124,11 @@ describe("PublishedSection", () => {
     ).toBeEnabled();
   });
 
-  it("offers New Post and Drafts actions when there are no published posts", () => {
+  it("offers Write a Post and Drafts actions when there are no published posts", () => {
     render(<PublishedSection />);
 
     expect(screen.getByText("No published posts yet")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "New Post" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Write a Post" })).toHaveAttribute(
       "href",
       "/create",
     );
@@ -282,7 +282,7 @@ describe("PublishedSection", () => {
     );
   });
 
-  it("restores focus to New Post after deleting the last row", async () => {
+  it("restores focus to Write a Post after deleting the last row", async () => {
     showPosts();
     let resolve!: () => void;
     deleteMock.mockReturnValue(
@@ -300,7 +300,7 @@ describe("PublishedSection", () => {
     view.rerender(<PublishedSection />);
     await act(async () => resolve());
     await waitFor(() =>
-      expect(screen.getByRole("link", { name: "New Post" })).toHaveFocus(),
+      expect(screen.getByRole("link", { name: "Write a Post" })).toHaveFocus(),
     );
   });
 
@@ -318,7 +318,7 @@ describe("PublishedSection", () => {
     showPosts([]);
     view.rerender(<PublishedSection />);
     await waitFor(() =>
-      expect(screen.getByRole("link", { name: "New Post" })).toHaveFocus(),
+      expect(screen.getByRole("link", { name: "Write a Post" })).toHaveFocus(),
     );
   });
 

@@ -205,6 +205,9 @@
 ### Comments
 
 - Paginated comments ("Load More"), auth required to post
+- Article comments share one bordered section with divider-separated messages;
+  their existing padding, anchors, likes and composer behaviour are preserved.
+  Surface rules are documented in [the architecture](docs/ARCHITECTURE.md#surface-system).
 - Comment cards enriched with author avatars from the `users` table
 
 ### Follows

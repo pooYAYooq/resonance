@@ -503,7 +503,7 @@ describe("Navbar", () => {
     expect(trigger).toHaveFocus();
   });
 
-  it("shows Blog, Feed, New Post, and notifications when authenticated", () => {
+  it("shows Blog, Feed, Write a Post, and notifications when authenticated", () => {
     currentQueryValue = currentUser;
     useConvexAuthState.mockReturnValue({
       isAuthenticated: true,
@@ -515,7 +515,7 @@ describe("Navbar", () => {
       "href",
       "/blog",
     );
-    expect(screen.getByRole("link", { name: "New Post" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Write a Post" })).toHaveAttribute(
       "href",
       "/create",
     );

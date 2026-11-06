@@ -105,7 +105,7 @@ export function PostCard({
       : "";
 
   return (
-    <Card className="rounded-sm pt-0 gap-0 flex flex-col h-full transition-all hover:-translate-y-0.5 hover:shadow-md">
+    <Card className="surface-card rounded-sm pt-0 gap-0 flex flex-col h-full transition-all hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative aspect-[3/2] w-full overflow-hidden">
         <CoverImage
           src={imageUrl}
@@ -115,7 +115,7 @@ export function PostCard({
         />
       </div>
 
-      <CardHeader className="border-b pb-4 pt-4">
+      <CardHeader className="surface-divider border-b pb-4 pt-4">
         <div className="flex items-center gap-2">
           <UserAvatar
             userId={authorId}
@@ -163,7 +163,7 @@ export function PostCard({
         <p className="text-muted-foreground line-clamp-3">{excerpt}</p>
       </CardContent>
 
-      <CardFooter className="border-t pt-4 flex flex-wrap items-center justify-between">
+      <CardFooter className="surface-divider border-t pt-4 flex flex-wrap items-center justify-between">
         <span className="flex items-center gap-4 type-supporting text-muted-foreground">
           <span className="flex items-center gap-1">
             <MessageSquare className="size-3.5" />

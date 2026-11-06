@@ -228,7 +228,7 @@ export function CountryPicker({
             />
           </Button>
           {open && (
-            <div className="absolute top-full left-0 z-50 mt-1 w-full max-w-100 rounded-md border bg-popover text-popover-foreground shadow-md">
+            <div className="surface-menu absolute top-full left-0 z-50 mt-1 w-full max-w-100 text-popover-foreground">
               <div className="border-b p-2">
                 <Input
                   ref={searchRef}

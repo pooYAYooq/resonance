@@ -57,7 +57,7 @@ describe("DraftsPreview", () => {
     render(<DraftsPreview />);
 
     expect(screen.getByText("No drafts yet")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Start writing" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Write a Post" })).toHaveAttribute(
       "href",
       "/create",
     );

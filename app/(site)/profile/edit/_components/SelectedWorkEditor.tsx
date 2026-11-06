@@ -472,7 +472,7 @@ export function SelectedWorkEditor({
                         handlePickerArrow(event, entry.postId)
                       }
                     >
-                      <span className="relative aspect-[3/2] w-16 shrink-0 overflow-hidden rounded bg-muted">
+                      <span className="surface-thumbnail relative aspect-[3/2] w-16 shrink-0 overflow-hidden rounded bg-muted">
                         <CoverImage
                           src={entry.imageUrl}
                           alt=""
@@ -555,7 +555,7 @@ export function SelectedWorkEditor({
                     className="flex min-w-0 flex-col gap-2 rounded-md border p-3"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="relative aspect-[3/2] w-16 shrink-0 overflow-hidden rounded bg-muted">
+                      <span className="surface-thumbnail relative aspect-[3/2] w-16 shrink-0 overflow-hidden rounded bg-muted">
                         <CoverImage
                           src={cards[postId]?.imageUrl}
                           alt=""

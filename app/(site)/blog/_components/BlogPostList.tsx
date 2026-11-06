@@ -92,7 +92,7 @@ export function BlogPostList({ mode }: BlogPostListProps) {
     >
       <div
         data-testid="blog-post-list"
-        className="flex flex-col gap-6 max-md:gap-2 max-md:divide-y max-md:divide-foreground/20"
+        className="flex flex-col gap-6 max-md:gap-2 max-md:divide-y surface-divided-list"
       >
         {results.map((post, index) => (
           <BlogPostCard key={post._id} post={post} priority={index === 0} />

@@ -43,9 +43,10 @@ export function PublishedRow({
   const publishedAt = post.publishedAt ?? post.createdAt;
   return (
     <article
+      data-surface-layout="management"
       aria-label={post.title}
       aria-busy={deleting}
-      className="overflow-hidden rounded-sm border bg-card sm:grid sm:min-w-0 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-start sm:gap-x-4 sm:gap-y-1 sm:overflow-visible sm:rounded-none sm:border-x-0 sm:border-t-0 sm:bg-transparent sm:p-5 sm:transition-colors sm:last:border-b-0 sm:hover:bg-muted sm:focus-within:bg-muted lg:grid-cols-[11rem_minmax(0,1fr)_12rem] lg:items-center"
+      className="surface-card overflow-hidden rounded-sm border bg-card sm:grid sm:min-w-0 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-start sm:gap-x-4 sm:gap-y-1 sm:overflow-visible sm:rounded-none sm:border-x-0 sm:border-t-0 sm:bg-transparent sm:p-5 sm:transition-colors sm:last:border-b-0 sm:hover:bg-muted sm:focus-within:bg-muted lg:grid-cols-[11rem_minmax(0,1fr)_12rem] lg:items-center"
     >
       <h2 className="truncate px-4 pt-4 type-card-title sm:col-start-2 sm:row-start-1 sm:px-0 sm:pt-0">
         <Link
@@ -57,7 +58,7 @@ export function PublishedRow({
         </Link>
       </h2>
       <div className="flex gap-3 px-4 pt-3 pb-4 sm:contents">
-        <div className="relative aspect-video w-1/3 shrink-0 self-start overflow-hidden rounded-sm border bg-muted sm:col-start-1 sm:row-span-2 sm:row-start-1 sm:w-full sm:self-center">
+        <div className="surface-thumbnail relative aspect-video w-1/3 shrink-0 self-start overflow-hidden rounded-sm border bg-muted sm:col-start-1 sm:row-span-2 sm:row-start-1 sm:w-full sm:self-center">
           <CoverImage
             src={post.imageUrl}
             alt=""

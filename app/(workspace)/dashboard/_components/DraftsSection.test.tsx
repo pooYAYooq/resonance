@@ -76,7 +76,7 @@ describe("DraftsSection", () => {
     render(<DraftsSection />);
 
     expect(screen.getByText("No drafts yet")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Create a post" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Write a Post" })).toHaveAttribute(
       "href",
       "/create",
     );
@@ -255,7 +255,7 @@ describe("DraftsSection", () => {
   );
 
   it.each(["before", "after"])(
-    "focuses Create a post when the last row disappears %s deletion resolves",
+    "focuses Write a Post when the last row disappears %s deletion resolves",
     async (timing) => {
       showDrafts();
       let resolve!: () => void;
@@ -277,7 +277,7 @@ describe("DraftsSection", () => {
       view.rerender(<DraftsSection />);
       await waitFor(() =>
         expect(
-          screen.getByRole("link", { name: "Create a post" }),
+          screen.getByRole("link", { name: "Write a Post" }),
         ).toHaveFocus(),
       );
     },

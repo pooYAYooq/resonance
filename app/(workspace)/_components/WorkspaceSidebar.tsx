@@ -80,7 +80,7 @@ export function WorkspaceSidebar() {
         aria-label="Workspace sidebar"
         data-state={collapsed ? "collapsed" : "expanded"}
         className={cn(
-          "hidden shrink-0 border-r bg-background transition-[width] duration-200 ease-in-out motion-reduce:transition-none md:sticky md:top-0 md:flex md:h-dvh md:flex-col",
+          "surface-chrome hidden shrink-0 border-r bg-background transition-[width] duration-200 ease-in-out motion-reduce:transition-none md:sticky md:top-0 md:flex md:h-dvh md:flex-col",
           collapsed ? "w-[54px]" : "w-[312px]",
         )}
       >

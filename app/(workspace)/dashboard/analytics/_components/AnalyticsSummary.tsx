@@ -51,7 +51,7 @@ export function AnalyticsSummary() {
         Analytics
       </h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card>
+        <Card className="surface-panel">
           <CardHeader>
             <CardTitle>Unique Readers</CardTitle>
           </CardHeader>
@@ -59,7 +59,7 @@ export function AnalyticsSummary() {
             {summary.views}
           </CardContent>
         </Card>
-        <Card>
+        <Card className="surface-panel">
           <CardHeader>
             <CardTitle>Likes Received</CardTitle>
           </CardHeader>
@@ -67,7 +67,7 @@ export function AnalyticsSummary() {
             {summary.likes}
           </CardContent>
         </Card>
-        <Card>
+        <Card className="surface-panel">
           <CardHeader>
             <CardTitle>Current Followers</CardTitle>
           </CardHeader>
@@ -75,7 +75,7 @@ export function AnalyticsSummary() {
             {summary.followerCount}
           </CardContent>
         </Card>
-        <Card>
+        <Card className="surface-panel">
           <CardHeader>
             <CardTitle>New Followers (30 days)</CardTitle>
           </CardHeader>
