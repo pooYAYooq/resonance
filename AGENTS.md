@@ -67,7 +67,7 @@ Convex agent skills for common tasks can be installed by running
 
 ## CI order
 
-Before PR: `pnpm lint` → `pnpm exec tsc --noEmit` → `pnpm test:ci` → `pnpm test:component` → `pnpm build`.
+Before PR: `pnpm check:artifacts` → `pnpm test:tooling` → `pnpm lint` → `pnpm exec tsc --noEmit` → `pnpm test:ci` → `pnpm test:component` → `pnpm build`.
 
 ## Documentation
 

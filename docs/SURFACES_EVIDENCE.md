@@ -135,6 +135,27 @@ disabled. Generated primitives, Convex code and the parent-owned tracker were
 not edited. Subsequent documentation-only edits require formatting/link checks;
 product changes invalidate the affected verification and fingerprint.
 
+## PR review corrections
+
+The initial PR check at `fb17aaf3d1af52fe6b4c41adf10cd195e2ab8527`
+failed the tooling contrast tests: their theme reader selected only the first
+`:root` block, which now contains surface tokens. The local verification above
+did not include `pnpm test:tooling`. The reader now combines matching blocks in
+source order, with a regression test for split definitions and overrides.
+`AGENTS.md` and the PR checklist now require tooling tests before lint.
+
+Codex also identified missing mobile Feed/Blog separators. The divided-list
+rule now explicitly sets a 1px bottom border on non-last items below 768px;
+its specificity overrides the mobile card's border reset.
+
+For these corrections, all 17 tooling tests and 36 affected Feed/Blog component
+tests passed. Targeted ESLint, formatting, diff and artifact checks passed.
+The product correction relative to `fb17aaf` has diff SHA-256
+`f7e458b63bd93bc6a9db286b979e1278b5149769d663771f7e5f730a89febb2d`
+(`git diff --binary fb17aaf -- app components`). These corrections have not had
+a new browser pass. Earlier full-suite results describe their recorded
+fingerprint, rather than this correction.
+
 ## Retest triggers
 
 Recheck affected rows after surface-role CSS, generated primitive regeneration,
