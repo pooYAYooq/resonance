@@ -365,7 +365,7 @@ export function AppNavigation({
       )}
       {isAuthenticated && !workspaceMode && (
         <nav aria-label="Create">
-          <NavigationTooltip collapsed={collapsed} label="New Post">
+          <NavigationTooltip collapsed={collapsed} label="Write a Post">
             <Button
               asChild
               className={cn(
@@ -383,7 +383,7 @@ export function AppNavigation({
                   data-icon={collapsed ? undefined : "inline-start"}
                   aria-hidden="true"
                 />
-                <span className={cn(collapsed && "sr-only")}>New Post</span>
+                <span className={cn(collapsed && "sr-only")}>Write a Post</span>
               </Link>
             </Button>
           </NavigationTooltip>
@@ -418,7 +418,7 @@ export function AppNavigation({
         >
           {!workspaceMode && <p className={sectionClass}>Writing</p>}
           {workspaceMode && (
-            <NavigationTooltip collapsed={collapsed} label="New Post">
+            <NavigationTooltip collapsed={collapsed} label="Write a Post">
               <Link
                 className={cn(
                   linkClass,
@@ -437,7 +437,7 @@ export function AppNavigation({
                   )}
                   aria-hidden="true"
                 />
-                <span className={cn(collapsed && "sr-only")}>New Post</span>
+                <span className={cn(collapsed && "sr-only")}>Write a Post</span>
               </Link>
             </NavigationTooltip>
           )}

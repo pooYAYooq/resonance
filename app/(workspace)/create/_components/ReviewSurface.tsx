@@ -49,11 +49,7 @@ export default function ReviewSurface({
         className="relative mx-auto w-full max-w-7xl px-4 pt-6 pb-8 md:px-6 lg:px-8"
       >
         <div className="relative">
-          <PostCover
-            src={coverUrl}
-            alt={proposal.title}
-            className="rounded-xl bg-muted shadow-sm"
-          />
+          <PostCover src={coverUrl} alt={proposal.title} />
           {!coverUrl && (
             <p className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center type-supporting text-muted-foreground">
               No cover yet. Add one before publishing.

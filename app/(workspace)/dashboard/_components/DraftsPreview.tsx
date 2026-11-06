@@ -44,8 +44,8 @@ export function DraftsPreview() {
           title="No drafts yet"
           description="Start writing and unfinished ideas will appear here."
           action={
-            <Button asChild variant="outline">
-              <Link href="/create">Start writing</Link>
+            <Button asChild>
+              <Link href="/create">Write a Post</Link>
             </Button>
           }
         />

@@ -23,7 +23,10 @@ export function BlogPostCard({ post, priority = false }: BlogPostCardProps) {
   const postHref = `/blog/${post._id}`;
 
   return (
-    <Card className="h-full gap-0 overflow-hidden rounded-sm p-0 transition-colors motion-safe:transition-all max-md:rounded-none max-md:bg-transparent max-md:shadow-none max-md:ring-0 md:grid md:grid-cols-[2fr_3fr] md:motion-safe:hover:-translate-y-0.5 md:hover:bg-muted/50">
+    <Card
+      data-surface-layout="blog"
+      className="surface-card h-full gap-0 overflow-hidden rounded-sm p-0 transition-colors motion-safe:transition-all max-md:rounded-none max-md:bg-transparent max-md:shadow-none max-md:ring-0 md:grid md:grid-cols-[2fr_3fr] md:motion-safe:hover:-translate-y-0.5 md:hover:bg-muted/50"
+    >
       <PostCardCover
         testId="blog-card-cover"
         ratio="16/9"

@@ -6,15 +6,16 @@ const css = readFileSync(
   new URL("../app/globals.css", import.meta.url),
   "utf8",
 );
-const theme = (selector) => {
+const theme = (selector, source = css) => {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const block = css.match(new RegExp(`(?:^|\\n)${escaped}\\s*\\{([^}]*)\\}`));
-  assert.ok(block, `Missing theme ${selector}`);
+  const blocks = [
+    ...source.matchAll(new RegExp(`(?:^|\\n)${escaped}\\s*\\{([^}]*)\\}`, "g")),
+  ];
+  assert.ok(blocks.length, `Missing theme ${selector}`);
   return Object.fromEntries(
-    [...block[1].matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [
-      m[1],
-      m[2].trim(),
-    ]),
+    blocks
+      .flatMap((block) => [...block[1].matchAll(/--([\w-]+):\s*([^;]+);/g)])
+      .map((m) => [m[1], m[2].trim()]),
   );
 };
 const luminance = (value) => {
@@ -102,5 +103,21 @@ test("essential boundaries and focus indicators meet UI contrast in both themes"
         `${selector}: ${fg} on ${bg} is below 3:1`,
       );
     }
+  }
+});
+
+test("theme tokens combine repeated blocks in source order", () => {
+  for (const selector of [":root", ".dark"]) {
+    assert.deepEqual(
+      theme(
+        selector,
+        `${selector} { --surface-border: var(--border); }\n${selector} { --foreground: #111111; --background: #ffffff; }\n${selector} { --foreground: #222222; }`,
+      ),
+      {
+        "surface-border": "var(--border)",
+        foreground: "#222222",
+        background: "#ffffff",
+      },
+    );
   }
 });

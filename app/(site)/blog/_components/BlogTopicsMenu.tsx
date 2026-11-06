@@ -118,7 +118,7 @@ export function BlogTopicsMenu({ topics, mode }: BlogTopicsMenuProps) {
         aria-label="Topics"
         hidden={!open}
         data-state={open ? "open" : "closed"}
-        className="absolute left-0 right-0 top-full z-30 mt-2 max-h-[min(70vh,24rem)] overflow-y-auto rounded-sm border bg-background p-4 shadow-lg sm:left-auto sm:right-0 sm:w-96"
+        className="surface-menu absolute left-0 right-0 top-full z-30 mt-2 max-h-[min(70vh,24rem)] overflow-y-auto p-4 sm:left-auto sm:right-0 sm:w-96"
       >
         <ul className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
           <li className="col-span-full border-b pb-2">

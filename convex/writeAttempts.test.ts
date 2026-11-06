@@ -592,6 +592,7 @@ it("rolls back unexpected projection failures without recording a failure", asyn
 });
 
 it("publishes a reserved proposal and applies a versioned published update", async () => {
+  vi.useFakeTimers();
   const t = convexTest(schema, modules);
   register(t);
   const now = Date.now();
@@ -695,6 +696,7 @@ it("publishes a reserved proposal and applies a versioned published update", asy
     status: "published",
     updatedAt: updated.updatedAt,
   });
+  await t.finishAllScheduledFunctions(vi.runAllTimers);
 });
 
 it("returns indeterminate after an expired attempt lacks authoritative evidence", async () => {
@@ -782,6 +784,7 @@ it("returns indeterminate after an expired attempt lacks authoritative evidence"
 });
 
 it("publishes 100 inline images and a cover through the write lifecycle", async () => {
+  vi.useFakeTimers();
   const t = convexTest(schema, modules);
   register(t);
   const now = Date.now();
@@ -883,4 +886,5 @@ it("publishes 100 inline images and a cover through the write lifecycle", async 
     return claims.filter((claim) => claim.consumedAt !== undefined).length;
   });
   expect(consumed).toBe(101);
+  await t.finishAllScheduledFunctions(vi.runAllTimers);
 });

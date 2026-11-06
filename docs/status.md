@@ -8,7 +8,10 @@ a session history.
 
 V1-21 visual system. Colour PR #130 is merged. Typography is implemented in
 this revision: shared interface roles, the preserved published reading scale,
-and the Propo code face. The next V1-21 slice is surface, spacing, and density.
+and the Propo code face. This revision adds the shared
+[surface system](ARCHITECTURE.md#surface-system), with its checks recorded in
+[surface evidence](SURFACES_EVIDENCE.md). Spacing and Density remain separate
+subsequent PRs; V1-21 is still in progress.
 V1-20 is complete: the author gallery, feed, Blog, and Saved/Liked cards share
 the post-card primitives, and the collection matrix from 320 to 1920 is recorded
 in
@@ -19,7 +22,8 @@ after V1-21/V1-23 and before release readiness.
 
 ## Next action
 
-Start the next V1-21 slice: surface, spacing, and density. V1-28 and V1-29 each
+Continue V1-21 with the separate Spacing PR, followed by Density. The comments
+surface retains its existing padding and gaps for that later work. V1-28 and V1-29 each
 need a design session before implementation. V1-28 must settle the dashboard's
 purpose, composition, and data needs, and may change the architecture. V1-29
 uses authored mock visuals, not live posts. The public Blog and signed-in feed

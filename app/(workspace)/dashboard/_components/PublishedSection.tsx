@@ -122,7 +122,7 @@ export function PublishedSection() {
             <div className="flex flex-wrap justify-center gap-2">
               <Button asChild>
                 <Link ref={recoveryLink} href="/create">
-                  New Post
+                  Write a Post
                 </Link>
               </Button>
               <Button asChild variant="outline">
@@ -132,7 +132,7 @@ export function PublishedSection() {
           }
         />
       ) : (
-        <div className="flex flex-col gap-3 sm:gap-0 sm:overflow-hidden sm:rounded-sm sm:border sm:bg-card">
+        <div className="flex flex-col gap-3 sm:gap-0 sm:overflow-hidden sm:rounded-sm sm:border sm:border-(--surface-border) sm:bg-card">
           {results.map((post) => (
             <PublishedRow
               key={post._id}

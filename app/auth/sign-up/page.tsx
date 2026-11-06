@@ -100,7 +100,10 @@ function SignUpForm() {
           Join the community of curious minds.
         </p>
       </div>
-      <Card className="max-sm:overflow-visible max-sm:rounded-none max-sm:bg-transparent max-sm:py-0 max-sm:shadow-none max-sm:ring-0">
+      <Card
+        data-surface-layout="auth"
+        className="surface-panel max-sm:overflow-visible max-sm:rounded-none max-sm:bg-transparent max-sm:py-0 max-sm:shadow-none max-sm:ring-0"
+      >
         <CardContent className="max-sm:px-0">
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <FieldGroup className="gap-5">

@@ -133,7 +133,7 @@ export function WelcomeDialog() {
           }
           document.body.focus();
         }}
-        className="grid min-h-[188px] w-[440px] max-w-full place-items-center gap-0 overflow-hidden rounded-[9px] bg-card p-0 text-center text-card-foreground shadow-[0_18px_60px_#1e2a2422] ring-0 sm:max-w-[440px]   dark:shadow-[0_18px_60px_#00000055]"
+        className="grid min-h-[188px] w-[440px] max-w-full place-items-center gap-0 overflow-hidden p-0 text-center text-card-foreground sm:max-w-[440px]"
       >
         {/* Centred artwork band, faded 30% at each edge, nudged 3px below centre. */}
         <div

@@ -113,15 +113,15 @@ export function DraftsSection() {
           title="No drafts yet"
           description="Save an unfinished post and it will appear here."
           action={
-            <Button asChild variant="outline">
+            <Button asChild>
               <Link ref={recoveryLink} href="/create">
-                Create a post
+                Write a Post
               </Link>
             </Button>
           }
         />
       ) : (
-        <div className="flex flex-col gap-3 sm:gap-0 sm:overflow-hidden sm:rounded-sm sm:border sm:bg-card">
+        <div className="flex flex-col gap-3 sm:gap-0 sm:overflow-hidden sm:rounded-sm sm:border sm:border-(--surface-border) sm:bg-card">
           {results.map((draft) => (
             <DraftManagementRow
               key={draft._id}

@@ -172,6 +172,12 @@ work is tracked in `ROADMAP.md`.
 
 ### Changed
 
+- Standardise existing surfaces in both themes: restrained bordered cards and
+  panels, a shared corner scale, and two shadow levels for floating overlays.
+  Article comments use one divided panel; existing layouts, spacing and
+  typography are preserved. Ghost buttons use the approved borderless and
+  disabled treatments, and writing actions share a consistent label.
+
 - The interface now uses one shared type-role scale across marketing, public,
   workspace, and authoring chrome. Reader and Review keep their 18px body and
   published heading scale, the editor keeps its compact scale, and notification

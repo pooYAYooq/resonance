@@ -45,8 +45,8 @@ export function PublishedPreview() {
           title="No published posts yet"
           description="Publish a draft or start a new post to share your work."
           action={
-            <Button asChild variant="outline">
-              <Link href="/create">Start a post</Link>
+            <Button asChild>
+              <Link href="/create">Write a Post</Link>
             </Button>
           }
         />

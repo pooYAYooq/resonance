@@ -198,7 +198,7 @@ export function NotificationRow({
   const hasDetails = notification.type !== "follow";
 
   const cardClassName = cn(
-    "min-w-0 w-full rounded-sm border border-border p-1 transition-colors hover:bg-muted focus-within:bg-muted",
+    "surface-card min-w-0 w-full rounded-sm border border-border p-1 transition-colors hover:bg-muted focus-within:bg-muted",
     isUnread ? "bg-muted" : "bg-card",
   );
 
@@ -211,7 +211,7 @@ export function NotificationRow({
 
   return (
     <article
-      className="group/notification relative w-[44rem] max-w-full max-sm:border-t max-sm:border-border max-sm:first:border-t-0"
+      className="surface-divider group/notification relative w-[44rem] max-w-full max-sm:border-t max-sm:first:border-t-0"
       onClickCapture={(event) => {
         // Opening an actions menu should leave its explicit read action available.
         if (
@@ -286,7 +286,7 @@ export function NotificationRow({
             className="col-start-2 row-start-2 mt-0.5 flex min-w-0 items-center gap-2 rounded-md text-sm leading-tight text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             aria-label={`Open ${notification.postTitle}`}
           >
-            <span className="relative h-[49.5px] w-[88px] shrink-0 overflow-hidden rounded bg-muted">
+            <span className="surface-thumbnail relative h-[49.5px] w-[88px] shrink-0 overflow-hidden rounded bg-muted">
               <CoverImage
                 src={notification.postImageUrl}
                 alt=""
@@ -574,7 +574,7 @@ export function NotificationRow({
               <Link
                 href={`/blog/${notification.postId}`}
                 aria-label={`Open ${notification.postTitle}`}
-                className="relative aspect-video w-full shrink-0 overflow-hidden rounded bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring max-[425px]:hidden sm:w-48"
+                className="surface-thumbnail relative aspect-video w-full shrink-0 overflow-hidden rounded bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring max-[425px]:hidden sm:w-48"
               >
                 <CoverImage
                   src={notification.postImageUrl}

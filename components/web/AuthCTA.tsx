@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 /**
  * Auth-aware call-to-action button.
  *
- * Shows "Write a post" when authenticated, "Get Started" otherwise.
+ * Shows "Write a Post" when authenticated, "Get Started" otherwise.
  * Used across the landing page hero, CTA section, and blog hero.
  */
 export function AuthCTA({ className }: { className?: string }) {
@@ -26,7 +26,7 @@ export function AuthCTA({ className }: { className?: string }) {
     <div className={cn(className)}>
       {isAuthenticated ? (
         <Button asChild>
-          <Link href="/create">Write a post</Link>
+          <Link href="/create">Write a Post</Link>
         </Button>
       ) : (
         <Button asChild>

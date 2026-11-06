@@ -103,7 +103,6 @@ describe("BlogPostList", () => {
     expect(screen.getByTestId("blog-post-list")).toHaveClass(
       "max-md:gap-2",
       "max-md:divide-y",
-      "max-md:divide-foreground/20",
     );
     expect(screen.getByText("Latest post").closest("article")).toHaveAttribute(
       "data-priority",

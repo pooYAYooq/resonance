@@ -99,7 +99,7 @@ describe("MobileNavMenu", () => {
     );
   });
 
-  it("exposes New Post, Blog, and Feed links for authenticated users", async () => {
+  it("exposes Write a Post, Blog, and Feed links for authenticated users", async () => {
     const user = userEvent.setup();
 
     render(<MobileNavMenu isAuthenticated />);
@@ -107,7 +107,7 @@ describe("MobileNavMenu", () => {
       screen.getByRole("button", { name: "Open navigation menu" }),
     );
 
-    expect(screen.getByRole("link", { name: "New Post" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Write a Post" })).toHaveAttribute(
       "href",
       "/create",
     );
@@ -121,7 +121,7 @@ describe("MobileNavMenu", () => {
     );
   });
 
-  it("places New Post in Writing and Dashboard in Workspace", async () => {
+  it("places Write a Post in Writing and Dashboard in Workspace", async () => {
     const user = userEvent.setup();
     render(<MobileNavMenu isAuthenticated />);
     await user.click(
@@ -131,7 +131,7 @@ describe("MobileNavMenu", () => {
     const workspace = screen.getByRole("navigation", { name: "Workspace" });
     const writing = screen.getByRole("navigation", { name: "Writing" });
     expect(
-      within(writing).getByRole("link", { name: "New Post" }),
+      within(writing).getByRole("link", { name: "Write a Post" }),
     ).toHaveAttribute("href", "/create");
     expect(
       within(workspace).getByRole("link", { name: "Dashboard" }),
@@ -149,7 +149,7 @@ describe("MobileNavMenu", () => {
       screen.getByRole("button", { name: "Open navigation menu" }),
     );
 
-    expect(screen.queryByRole("link", { name: "New Post" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Write a Post" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Feed" })).toBeNull();
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute(
       "href",
@@ -212,7 +212,7 @@ describe("MobileNavMenu", () => {
       screen.getByRole("dialog", { name: "RESONANCE" }),
     ).toBeInTheDocument();
     for (const [name, href] of [
-      ["New Post", "/create"],
+      ["Write a Post", "/create"],
       ["Drafts", "/dashboard/drafts"],
       ["My Posts", "/dashboard/published"],
       ["Analytics", "/dashboard/analytics"],
@@ -223,7 +223,7 @@ describe("MobileNavMenu", () => {
     ]) {
       expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
     }
-    expect(screen.getByRole("link", { name: "New Post" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Write a Post" })).toHaveAttribute(
       "aria-current",
       "page",
     );

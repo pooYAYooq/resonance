@@ -10,7 +10,8 @@ export function DiscoverResultsSkeleton() {
       {[0, 1, 2].map((item) => (
         <div
           key={item}
-          className="overflow-hidden rounded-sm border md:grid md:grid-cols-[2fr_3fr]"
+          data-surface-layout="blog"
+          className="surface-card overflow-hidden bg-card md:grid md:grid-cols-[2fr_3fr]"
         >
           <Skeleton className="aspect-video w-full rounded-none" />
           <div className="flex flex-col gap-3 p-4">

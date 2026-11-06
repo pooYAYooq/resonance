@@ -61,7 +61,7 @@ function MediaThumbnail({ asset }: { asset: MediaAsset }) {
     mediaType === "audio" ? AudioLines : mediaType === "video" ? Film : null;
 
   return (
-    <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md border bg-muted">
+    <div className="surface-thumbnail relative aspect-[3/2] w-full overflow-hidden">
       {asset.url && mediaType === "image" ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img

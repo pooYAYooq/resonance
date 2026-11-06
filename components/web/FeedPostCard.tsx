@@ -48,8 +48,9 @@ export function FeedPostCard({
 
   return (
     <Card
+      data-surface-layout="feed"
       className={cn(
-        "h-full gap-0 overflow-hidden rounded-sm p-0 transition-colors motion-safe:transition-all max-md:rounded-none max-md:bg-transparent max-md:shadow-none max-md:ring-0 md:motion-safe:hover:-translate-y-0.5 md:hover:bg-muted/50",
+        "surface-card gap-0 overflow-hidden rounded-sm p-0 transition-colors motion-safe:transition-all max-md:rounded-none max-md:bg-transparent max-md:shadow-none max-md:ring-0 md:motion-safe:hover:-translate-y-0.5 md:hover:bg-muted/50",
         "lg:grid lg:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]",
       )}
     >

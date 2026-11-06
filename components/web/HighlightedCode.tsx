@@ -7,7 +7,7 @@ type HighlightedCodeProps = {
   language: unknown;
 };
 
-const fallbackClassName = "overflow-x-auto rounded-md bg-muted p-4 type-code";
+const fallbackClassName = "surface-code overflow-x-auto p-4 type-code";
 
 export async function HighlightedCode({
   code,

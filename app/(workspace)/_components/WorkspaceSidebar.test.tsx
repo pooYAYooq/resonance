@@ -61,7 +61,7 @@ describe("WorkspaceSidebar", () => {
     render(<WorkspaceSidebar />);
 
     for (const [name, href] of [
-      ["New Post", "/create"],
+      ["Write a Post", "/create"],
       ["Drafts", "/dashboard/drafts"],
       ["My Posts", "/dashboard/published"],
       ["Analytics", "/dashboard/analytics"],
@@ -86,7 +86,7 @@ describe("WorkspaceSidebar", () => {
       const workspace = screen.getByRole("navigation", { name: "Workspace" });
       const writing = screen.getByRole("navigation", { name: "Writing" });
       expect(
-        within(writing).getByRole("link", { name: "New Post" }),
+        within(writing).getByRole("link", { name: "Write a Post" }),
       ).toHaveAttribute("href", "/create");
       expect(
         within(workspace).getByRole("link", { name: "Dashboard" }),
