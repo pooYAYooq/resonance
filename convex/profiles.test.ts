@@ -3,7 +3,7 @@
 import { register } from "@convex-dev/better-auth/test";
 import { register as registerRateLimiter } from "@convex-dev/rate-limiter/test";
 import { convexTest } from "convex-test";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { api, components } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import schema from "./schema";
@@ -11,6 +11,10 @@ import { storeTestImage } from "./testUtils/storage";
 
 const modules = import.meta.glob("./**/*.ts");
 const AUTH_CREATED_AT = 1_700_000_000_000;
+
+// Capture scheduled jobs before mutations enqueue them.
+beforeEach(() => vi.useFakeTimers());
+afterEach(() => vi.useRealTimers());
 
 async function createAuthIdentity(
   t: ReturnType<typeof convexTest>,
@@ -438,14 +442,9 @@ async function seedPosts(
   return ids;
 }
 
-/** Drains scheduled work with scoped fake timers so teardown has no pending job. */
+/** Complete scheduled work while the test still owns its database. */
 async function drainScheduled(t: ReturnType<typeof convexTest>) {
-  vi.useFakeTimers();
-  try {
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-  } finally {
-    vi.useRealTimers();
-  }
+  await t.finishAllScheduledFunctions(vi.runAllTimers);
 }
 
 async function seedAuthor(

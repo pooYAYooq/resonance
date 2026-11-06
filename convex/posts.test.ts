@@ -2803,6 +2803,7 @@ describe("atomic discovery lifecycle", () => {
   });
 
   it("creates source, compact, Search, and topic projections atomically on publication", async () => {
+    vi.useFakeTimers();
     const t = convexTest(schema, modules);
     const identity = await createPostTestUser(
       t,
@@ -2859,9 +2860,11 @@ describe("atomic discovery lifecycle", () => {
       { tag: "Design", publishedCount: 1 },
       { tag: "Technology", publishedCount: 1 },
     ]);
+    await t.finishAllScheduledFunctions(vi.runAllTimers);
   });
 
   it("replaces all published projections and topic rows on update", async () => {
+    vi.useFakeTimers();
     const t = convexTest(schema, modules);
     const identity = await createPostTestUser(
       t,
@@ -2950,6 +2953,7 @@ describe("atomic discovery lifecycle", () => {
       { tag: "Design", publishedCount: 1 },
       { tag: "Technology", publishedCount: 0 },
     ]);
+    await t.finishAllScheduledFunctions(vi.runAllTimers);
   });
 
   it("repairs both projections after an authenticated profile rename", async () => {

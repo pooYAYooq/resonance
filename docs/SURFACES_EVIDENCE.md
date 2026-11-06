@@ -158,6 +158,17 @@ fingerprint, rather than this correction.
 
 ## Retest triggers
 
+The next CI run at `a2f1dc53c0ced1363ebae0ddf12a78b04d945a9a` passed
+tooling checks but failed with a Vitest worker shutdown error after all 914
+edge tests passed. Logs showed scheduled deletion jobs from profile tests
+continuing into later tests and teardown. Those tests enabled fake timers
+after scheduling real timers. The correction enables fake timers before test
+mutations and drains jobs before restoring real timers. Publication tests in
+`writeAttempts.test.ts` and `posts.test.ts` also now drain their scheduled work.
+The corrected full edge suite passed all 914 tests without the scheduled-job
+transaction errors or unhandled teardown errors. Typecheck, targeted ESLint
+and formatting passed. Remote CI verification remains pending a push.
+
 Recheck affected rows after surface-role CSS, generated primitive regeneration,
 theme-token ownership, portal/overlay mounting, responsive card breakpoints,
 media/fallback ownership, comment grouping or interaction-state changes.
