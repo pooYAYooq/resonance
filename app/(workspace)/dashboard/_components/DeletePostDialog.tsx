@@ -40,7 +40,7 @@ export function DeletePostDialog({
       }}
     >
       <AlertDialogContent
-        className="max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] overflow-y-auto"
+        className="max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] gap-dialog-stack overflow-y-auto p-dialog"
         onEscapeKeyDown={(event) => {
           if (pending) event.preventDefault();
         }}
@@ -49,7 +49,7 @@ export function DeletePostDialog({
           onRestoreFocus();
         }}
       >
-        <AlertDialogHeader>
+        <AlertDialogHeader className="gap-stack-tight">
           <AlertDialogTitle>
             {kind === "pending-update"
               ? "Delete pending draft?"
@@ -70,7 +70,7 @@ export function DeletePostDialog({
             {error}
           </p>
         )}
-        <AlertDialogFooter>
+        <AlertDialogFooter className="gap-actions">
           <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
           <AlertDialogAction
             variant="outline"

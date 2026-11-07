@@ -30,8 +30,11 @@ export function PublishedPreview() {
   }
 
   return (
-    <section aria-labelledby="published-preview-title" className="space-y-4">
-      <div className="flex items-center justify-between gap-4">
+    <section
+      aria-labelledby="published-preview-title"
+      className="space-y-stack"
+    >
+      <div className="flex items-center justify-between gap-stack">
         <h2 id="published-preview-title" className="type-section-title">
           My Posts
         </h2>
@@ -51,7 +54,7 @@ export function PublishedPreview() {
           }
         />
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-stack md:grid-cols-3">
           {results.map((post) => (
             <PostCard
               key={post._id}
@@ -70,7 +73,7 @@ export function PublishedPreview() {
               authorAvatarUrl={post.authorAvatarUrl}
               tags={post.tags}
               authorActions={
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-inline">
                   <Button asChild variant="outline" size="sm">
                     <Link href={`/create?editPostId=${post._id}`}>Edit</Link>
                   </Button>

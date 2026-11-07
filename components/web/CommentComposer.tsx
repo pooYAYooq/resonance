@@ -71,12 +71,15 @@ export function CommentComposer({
   return (
     <>
       {isAuthenticated ? (
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="spacing-form flex flex-col gap-form"
+        >
           <Controller
             name="body"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field className="gap-y-3">
+              <Field data-spacing-field>
                 <FieldLabel>Reply</FieldLabel>
                 <Textarea
                   aria-invalid={fieldState.invalid}
@@ -101,7 +104,7 @@ export function CommentComposer({
           </Button>
         </form>
       ) : (
-        <div className="flex items-center gap-2 type-supporting text-muted-foreground">
+        <div className="flex items-center gap-inline type-supporting text-muted-foreground">
           <span>Sign in to join the conversation.</span>
           <Button
             variant="link"

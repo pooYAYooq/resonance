@@ -57,6 +57,16 @@ evidence resolves them. The previous detailed delivery history remains in
 - Font provenance and the OFL license are in `app/fonts/README.md` and
   `app/fonts/OFL.txt`.
 
+## Spacing
+
+- The spacing matrix covers the listed surfaces at 375px and 1280px in both
+  themes. The Welcome dialog's authored 44/38/10px composition was opened and
+  closed without overflow but not measured; the username two-description and
+  country help/error states are component-tested but not reachable in the
+  current profile form; a browser sample with body headings, lists, media and
+  code, the Review entry check, and detailed account/topic menu inspection
+  remain. See [spacing evidence](SPACING_EVIDENCE.md).
+
 ## Saved and Liked collections
 
 - Time-group counts reflect only the posts loaded so far. Loading another page

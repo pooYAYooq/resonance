@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export default function DashboardFeedRoute() {
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
-      <header className="flex flex-col gap-2">
+    <section className="mx-auto flex w-full max-w-6xl flex-col gap-subsection px-page-gutter py-page-block sm:px-page-gutter-md sm:py-page-block-md lg:px-page-gutter-lg lg:py-page-block-lg">
+      <header className="flex flex-col gap-stack-tight">
         <h1 className="type-page-title">Feed</h1>
         <p className="type-supporting text-muted-foreground">
           The latest posts from authors you follow.

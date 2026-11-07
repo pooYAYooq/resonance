@@ -8,6 +8,13 @@ Notification results below are historical, revision-specific checks. The current
 drawer, rows, read semantics, and focused destinations have their own
 [verification record](NOTIFICATIONS_EVIDENCE.md#current-revision-summary).
 
+The spacing revision's current Blog/card/author, Dashboard/marketing and
+form/dialog/comment geometry checks and remaining acceptance live in
+[spacing evidence](SPACING_EVIDENCE.md).
+Earlier geometry measurements below remain evidence for their recorded
+revisions; changed spacing does not inherit those measurements as current
+results.
+
 ## Required bar
 
 - Keyboard traversal reaches and operates all controls; no unintended traps;

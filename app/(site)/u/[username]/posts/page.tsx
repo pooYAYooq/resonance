@@ -85,8 +85,8 @@ export default async function CatalogueRoute({ params }: CatalogueRouteProps) {
   const profileUsername = identity.username;
 
   return (
-    <div className="py-10 md:py-12">
-      <header className="flex flex-wrap items-center gap-x-[15px] gap-y-[18px] px-[25px] pb-[27px] md:px-[42px]">
+    <div className="py-page-block-md md:py-page-block-lg">
+      <header className="flex flex-wrap items-center gap-x-stack gap-y-stack px-panel pb-section md:px-section">
         <UserAvatar
           userId={identity.userId}
           name={displayName}
@@ -98,7 +98,7 @@ export default async function CatalogueRoute({ params }: CatalogueRouteProps) {
             {displayName}
           </h1>
           {profileUsername !== null ? (
-            <p className="mt-[6px] type-supporting text-muted-foreground">
+            <p className="mt-stack-tight type-supporting text-muted-foreground">
               @{profileUsername}
             </p>
           ) : null}

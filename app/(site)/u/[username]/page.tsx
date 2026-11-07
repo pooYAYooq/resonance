@@ -90,7 +90,7 @@ export default async function ProfileRoute({ params }: ProfileRouteProps) {
   return (
     <div
       data-notification-destination={`/u/${username}`}
-      className="py-10 md:py-12"
+      className="py-page-block-md md:py-page-block-lg"
     >
       <AuthorProfile
         initialIdentity={identity}

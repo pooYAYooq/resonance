@@ -98,7 +98,7 @@ function AuthorPostList({ userId, username }: AuthorCatalogueProps) {
       tabIndex={-1}
       role="region"
       aria-label={contextLabel}
-      className="px-[25px] focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ring md:px-[42px]"
+      className="px-panel focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ring md:px-section"
     >
       {status === "LoadingFirstPage" ? (
         <div className="flex justify-center py-12">
@@ -110,7 +110,7 @@ function AuthorPostList({ userId, username }: AuthorCatalogueProps) {
       ) : null}
 
       {isEmpty ? null : (
-        <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="grid grid-cols-1 gap-subsection sm:grid-cols-2 lg:grid-cols-3">
           {results.map((post) => (
             <li key={post.postId} className="min-w-0">
               <AuthorPostCard post={post} sizes={CATALOGUE_IMAGE_SIZES} />
@@ -139,7 +139,7 @@ function AuthorPostList({ userId, username }: AuthorCatalogueProps) {
       ) : null}
 
       {status === "CanLoadMore" || status === "LoadingMore" ? (
-        <div className="mt-[30px] text-center">
+        <div className="mt-section text-center">
           <Button
             type="button"
             variant="outline"

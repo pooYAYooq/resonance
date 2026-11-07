@@ -38,10 +38,10 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section className="py-16 md:py-24">
-      <div className="max-w-7xl mx-auto w-full px-4 md:px-6 lg:px-8">
+    <section className="py-16">
+      <div className="max-w-7xl mx-auto w-full px-page-gutter md:px-page-gutter-md lg:px-page-gutter-lg">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 break-words">
+          <h2 className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both text-3xl sm:text-4xl font-extrabold tracking-tight mb-stack break-words">
             Everything you need to share your voice
           </h2>
           <p className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both type-lead text-muted-foreground max-w-[60ch] mx-auto">
@@ -50,7 +50,7 @@ export function FeaturesSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-subsection">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             const delayClass =
@@ -62,7 +62,7 @@ export function FeaturesSection() {
                 className={`surface-panel animate-in fade-in-0 slide-in-from-bottom-4 duration-700 ${delayClass} fill-mode-both transition-all hover:shadow-lg hover:border-input`}
               >
                 <CardHeader>
-                  <div className="flex items-center gap-3 mb-2">
+                  <div className="flex items-center gap-3 mb-stack-tight">
                     <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-muted text-foreground">
                       <Icon className="h-5 w-5" />
                     </div>

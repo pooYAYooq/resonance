@@ -380,8 +380,8 @@ export function ProfileIdentityForm({
   const socialError = fieldErrors.socialProfiles;
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
-      <FieldGroup className="gap-y-6">
+    <form className="spacing-form" onSubmit={handleSubmit} noValidate>
+      <FieldGroup data-spacing-group>
         <div className="flex flex-col items-start gap-3">
           <UserAvatar
             userId={userId}
@@ -398,8 +398,11 @@ export function ProfileIdentityForm({
 
         <Separator />
 
-        <FieldGroup className="gap-y-4">
-          <Field data-invalid={nameError.invalid || undefined}>
+        <FieldGroup data-spacing-group>
+          <Field
+            data-invalid={nameError.invalid || undefined}
+            data-spacing-field
+          >
             <FieldLabel htmlFor={`${BASE}-display-name`}>
               Display name
             </FieldLabel>
@@ -427,7 +430,7 @@ export function ProfileIdentityForm({
             <span id={`${BASE}-display-name-count`} className="sr-only">
               {nameCount} of 30 characters
             </span>
-            <div className="min-h-5">
+            <div className="min-h-5" data-spacing-error-reserve>
               {nameError.error && (
                 <FieldError id={`${BASE}-display-name-error`}>
                   {nameError.error}
@@ -436,7 +439,10 @@ export function ProfileIdentityForm({
             </div>
           </Field>
 
-          <Field data-invalid={bioError.invalid || undefined}>
+          <Field
+            data-invalid={bioError.invalid || undefined}
+            data-spacing-field
+          >
             <FieldLabel htmlFor={`${BASE}-bio`}>Bio</FieldLabel>
             <Textarea
               id={`${BASE}-bio`}
@@ -448,10 +454,10 @@ export function ProfileIdentityForm({
               placeholder="What do you create? What interests you?"
               rows={8}
             />
-            <FieldDescription id={`${BASE}-bio-count`}>
+            <FieldDescription id={`${BASE}-bio-count`} data-spacing-help>
               {bioCount} / {MAX_PROFILE_BIO_CODE_POINTS} characters
             </FieldDescription>
-            <div className="min-h-5">
+            <div className="min-h-5" data-spacing-error-reserve>
               {bioError.error && (
                 <FieldError id={`${BASE}-bio-error`}>
                   {bioError.error}
@@ -482,7 +488,7 @@ export function ProfileIdentityForm({
                 ref={addSocialRef}
                 type="button"
                 variant="outline"
-                className="mt-2 w-fit"
+                className="w-fit"
                 disabled={
                   pending ||
                   SOCIAL_PLATFORMS.every(
@@ -522,12 +528,12 @@ export function ProfileIdentityForm({
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-          <div className="min-h-5">
+          <div className="min-h-5" data-spacing-error-reserve>
             {socialError && (
               <FieldError id={`${BASE}-social-error`}>{socialError}</FieldError>
             )}
           </div>
-          <FieldGroup className="gap-3">
+          <FieldGroup data-spacing-group>
             {SOCIAL_PLATFORMS.filter(
               (platform) =>
                 visibleSocials.includes(platform) ||
@@ -542,10 +548,14 @@ export function ProfileIdentityForm({
                   data-invalid={
                     Boolean(validationError || socialError) || undefined
                   }
-                  className="gap-1.5 data-[invalid=true]:text-foreground"
+                  data-spacing-field
+                  className="data-[invalid=true]:text-foreground"
                 >
                   <div className="w-full max-w-3xl">
-                    <div className="flex items-center gap-2">
+                    <div
+                      className="flex items-center gap-inline"
+                      data-spacing-control-row
+                    >
                       <HugeiconsIcon
                         icon={SOCIAL_ICONS[platform]}
                         size={18}
@@ -607,7 +617,7 @@ export function ProfileIdentityForm({
                         Remove
                       </Button>
                     </div>
-                    <div className="min-h-5">
+                    <div className="min-h-5" data-spacing-error-reserve>
                       {validationError && (
                         <FieldError id={`${inputId}-error`}>
                           {validationError}

@@ -40,7 +40,7 @@ export function BlogPostCard({ post, priority = false }: BlogPostCardProps) {
           className="object-cover"
         />
       </PostCardCover>
-      <div className="flex flex-col gap-3 p-4">
+      <div className="flex flex-col gap-card-stack p-card">
         <Link href={postHref}>
           <h3
             className={cn(

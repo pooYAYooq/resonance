@@ -105,7 +105,7 @@ export function PostCard({
       : "";
 
   return (
-    <Card className="surface-card rounded-sm pt-0 gap-0 flex flex-col h-full transition-all hover:-translate-y-0.5 hover:shadow-md">
+    <Card className="surface-card rounded-sm pt-0 pb-card gap-0 flex flex-col h-full transition-all hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative aspect-[3/2] w-full overflow-hidden">
         <CoverImage
           src={imageUrl}
@@ -115,8 +115,8 @@ export function PostCard({
         />
       </div>
 
-      <CardHeader className="surface-divider border-b pb-4 pt-4">
-        <div className="flex items-center gap-2">
+      <CardHeader className="surface-divider border-b [.border-b]:pb-card pb-card pt-card px-card">
+        <div className="flex items-center gap-inline">
           <UserAvatar
             userId={authorId}
             name={displayName}
@@ -147,14 +147,14 @@ export function PostCard({
         </div>
       </CardHeader>
 
-      <CardContent className="pt-4 pb-4 flex-1">
+      <CardContent className="pt-card pb-card px-card flex-1">
         <Link href={postHref}>
-          <h2 className="type-card-title mb-3 hover:underline hover:decoration-primary">
+          <h2 className="type-card-title mb-card-stack hover:underline hover:decoration-primary">
             {title}
           </h2>
         </Link>
         {(tags ?? []).length > 0 && (
-          <div className="mb-3 flex flex-wrap gap-2">
+          <div className="mb-card-stack flex flex-wrap gap-inline">
             {(tags ?? []).map((tag) => (
               <TagPill key={tag} tag={tag} />
             ))}
@@ -163,16 +163,16 @@ export function PostCard({
         <p className="text-muted-foreground line-clamp-3">{excerpt}</p>
       </CardContent>
 
-      <CardFooter className="surface-divider border-t pt-4 flex flex-wrap items-center justify-between">
-        <span className="flex items-center gap-4 type-supporting text-muted-foreground">
-          <span className="flex items-center gap-1">
+      <CardFooter className="surface-divider border-t [.border-t]:pt-card pt-card px-card flex flex-wrap items-center justify-between">
+        <span className="flex items-center gap-stack type-supporting text-muted-foreground">
+          <span className="flex items-center gap-inline-tight">
             <MessageSquare className="size-3.5" />
             {commentCount}
           </span>
           <LikeButton postId={postId} isLiked={isLiked} likeCount={likeCount} />
           <BookmarkButton postId={postId} isBookmarked={isBookmarked} />
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-inline">
           {authorActions}
           <Link
             className={cn(

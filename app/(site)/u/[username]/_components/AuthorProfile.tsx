@@ -97,10 +97,10 @@ export function AuthorProfile({
 
   return (
     <div className="flex min-w-0 flex-col">
-      <div className="relative flex min-h-[178px] flex-col justify-center overflow-hidden rounded-lg bg-muted px-[25px] py-[30px] md:min-h-[216px] md:px-[42px] md:py-[39px] ">
+      <div className="relative flex min-h-[178px] flex-col justify-center overflow-hidden rounded-lg bg-muted px-panel py-section md:min-h-[216px] md:px-section md:py-section ">
         <HarmonicWaves />
         {hasKicker ? (
-          <p className="relative z-1 flex flex-wrap items-center gap-x-[9px] gap-y-[5px] type-supporting tracking-[0.025em] text-foreground opacity-80">
+          <p className="relative z-1 flex flex-wrap items-center gap-x-inline gap-y-inline-tight type-supporting tracking-[0.025em] text-foreground opacity-80">
             {countryName !== null ? <span>{countryName}</span> : null}
             {countryName !== null && hasJoined ? (
               <span aria-hidden="true">·</span>
@@ -114,12 +114,12 @@ export function AuthorProfile({
             ) : null}
           </p>
         ) : null}
-        <h1 className="relative z-1 mt-[14px] max-w-[270px] text-[clamp(35px,5.5vw,65px)] leading-[1.03] font-semibold tracking-[-0.075em] text-foreground [overflow-wrap:anywhere] md:max-w-[580px] ">
+        <h1 className="relative z-1 mt-stack max-w-[270px] text-[clamp(35px,5.5vw,65px)] leading-[1.03] font-semibold tracking-[-0.075em] text-foreground [overflow-wrap:anywhere] md:max-w-[580px] ">
           {displayName}
         </h1>
       </div>
 
-      <div className="grid grid-cols-[58px_minmax(0,1fr)] items-start gap-x-[15px] gap-y-[18px] px-[25px] pt-[27px] pb-[30px] md:grid-cols-[78px_minmax(0,1fr)_auto] md:gap-[23px] md:px-[42px] md:pt-[28px] md:pb-[35px]">
+      <div className="grid grid-cols-[58px_minmax(0,1fr)] items-start gap-x-stack gap-y-stack px-panel pt-section pb-section md:grid-cols-[78px_minmax(0,1fr)_auto] md:gap-subsection md:px-section md:pt-section md:pb-section">
         <UserAvatar
           userId={identity.userId}
           name={displayName}
@@ -127,7 +127,7 @@ export function AuthorProfile({
           className="size-[58px] ring-4 ring-background md:size-[78px]"
         />
 
-        <div className="min-w-0 max-w-[590px] space-y-[13px]">
+        <div className="min-w-0 max-w-[590px] flex flex-col gap-stack">
           {bio ? (
             <p className="type-body whitespace-pre-line text-muted-foreground">
               {bio}
@@ -137,7 +137,7 @@ export function AuthorProfile({
           {hasSocials ? (
             <nav
               aria-label="Author social links"
-              className="flex flex-wrap gap-x-[16px] gap-y-1 type-supporting"
+              className="flex flex-wrap gap-x-stack gap-y-1 type-supporting"
             >
               {SOCIAL_PLATFORMS.map((platform) => {
                 const url = identity.socialProfiles[platform];
@@ -157,7 +157,7 @@ export function AuthorProfile({
             </nav>
           ) : null}
 
-          <div className="pt-[7px]">
+          <div className="pt-stack-tight">
             <ProfileStats
               profileUserId={identity.userId}
               initialFollowerCount={identity.followerCount}

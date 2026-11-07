@@ -17,7 +17,7 @@ export function FooterCTA() {
   if (isLoading) {
     return (
       <div className="md:max-w-xs w-full">
-        <div className="rounded-xs border border-border/50 bg-gradient-to-tr from-muted/5 via-muted/5 to-muted/5 p-6">
+        <div className="rounded-xs border border-border/50 bg-gradient-to-tr from-muted/5 via-muted/5 to-muted/5 p-panel">
           <div className="h-4 w-24 bg-muted/50 rounded-md animate-pulse mb-3" />
           <div className="h-3 w-full bg-muted/50 rounded-md animate-pulse mb-2" />
           <div className="h-3 w-5/6 bg-muted/50 rounded-md animate-pulse mb-4" />
@@ -29,14 +29,14 @@ export function FooterCTA() {
 
   return (
     <div className="md:max-w-xs w-full">
-      <div className="rounded-xs border border-border/50 bg-gradient-to-tr from-muted/5 via-muted/5 to-muted/5 p-6">
-        <div className="flex items-center gap-2 mb-3">
+      <div className="rounded-xs border border-border/50 bg-gradient-to-tr from-muted/5 via-muted/5 to-muted/5 p-panel">
+        <div className="flex items-center gap-inline mb-card-stack">
           <PenLine className="h-4 w-4 text-primary" />
           <span className="type-control text-foreground">
             {isAuthenticated ? "Start Writing" : "Join the Community"}
           </span>
         </div>
-        <p className="type-supporting text-muted-foreground mb-4">
+        <p className="type-supporting text-muted-foreground mb-stack">
           {isAuthenticated
             ? "Have something to share? Publish your first post and reach a community of readers."
             : "Sign up to start writing, commenting, and engaging with thoughtful content."}

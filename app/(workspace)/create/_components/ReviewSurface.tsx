@@ -27,10 +27,8 @@ type ReviewSurfaceProps = {
 /**
  * A frozen preview. It renders only the values handed to it, so the page can
  * pass the reviewed snapshot rather than live form state. Actions live in the
- * studio header. The cover hint matches the studio frame (808px inside the
- * `px-4 sm:px-6 lg:px-10` padding), and the prose holds the published 700px
- * measure centred inside that frame — the same 54px gutters the editor gives
- * its canvas.
+ * studio header. The outer page uses the shared 16/24/32px gutters with a
+ * `max-w-7xl` frame; the prose keeps the published 700px measure.
  */
 export default function ReviewSurface({
   mode,
@@ -46,7 +44,7 @@ export default function ReviewSurface({
       <article
         data-testid="review-surface"
         data-review-mode={mode}
-        className="relative mx-auto w-full max-w-7xl px-4 pt-6 pb-8 md:px-6 lg:px-8"
+        className="relative mx-auto w-full max-w-7xl px-page-gutter pt-6 pb-8 md:px-page-gutter-md lg:px-page-gutter-lg"
       >
         <div className="relative">
           <PostCover src={coverUrl} alt={proposal.title} />

@@ -313,9 +313,9 @@ export function UsernameEditor({
   const errorId = `${inputId}-error`;
 
   return (
-    <Field data-invalid={Boolean(errorText) || undefined}>
+    <Field data-invalid={Boolean(errorText) || undefined} data-spacing-field>
       <FieldLabel htmlFor={inputId}>Username</FieldLabel>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-inline">
         <Input
           id={inputId}
           value={draft}
@@ -340,7 +340,8 @@ export function UsernameEditor({
       </div>
       <FieldDescription
         id={helpId}
-        className="flex items-center gap-1.5 text-left"
+        data-spacing-help
+        className="flex items-center gap-inline-tight text-left"
       >
         {StatusIcon && (
           <StatusIcon
@@ -354,16 +355,18 @@ export function UsernameEditor({
         <span>{status ? status.text : defaultDescription}</span>
       </FieldDescription>
       {showAllowanceDate && (
-        <FieldDescription>{allowanceWaitText}</FieldDescription>
+        <FieldDescription data-spacing-help>
+          {allowanceWaitText}
+        </FieldDescription>
       )}
-      <div className="min-h-5">
+      <div className="min-h-5" data-spacing-error-reserve>
         {errorText && <FieldError id={errorId}>{errorText}</FieldError>}
       </div>
 
       {usernameConflict && (
         <div
           role="alert"
-          className="flex flex-col gap-2 type-supporting text-foreground"
+          className="flex flex-col gap-stack-tight type-supporting text-foreground"
         >
           <p>{CONFLICT_MESSAGE}</p>
           <Button
@@ -384,7 +387,7 @@ export function UsernameEditor({
           if (!open) setConfirmation(null);
         }}
       >
-        <DialogContent>
+        <DialogContent className="gap-dialog-stack p-dialog">
           <DialogHeader>
             <DialogTitle>Change your username?</DialogTitle>
             <DialogDescription>
@@ -398,7 +401,7 @@ export function UsernameEditor({
               ? `${savedUsername} to ${confirmation?.target}`
               : `Claim ${confirmation?.target} as your username`}
           </p>
-          <DialogFooter>
+          <DialogFooter className="gap-actions">
             <Button
               type="button"
               variant="outline"

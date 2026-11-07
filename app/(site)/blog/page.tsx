@@ -51,9 +51,9 @@ export default async function BlogPost({ searchParams }: BlogPageProps) {
     <div className="container mx-auto">
       <div
         data-testid="blog-hero"
-        className="-mx-4 pt-0 pb-8 sm:pb-10 md:mx-0 md:pt-8 lg:pt-12"
+        className="-mx-4 pt-0 pb-section sm:pb-12 md:mx-0 md:pt-8 lg:pt-12"
       >
-        <div className="relative border border-border/50 bg-linear-to-br from-muted/20 via-muted/10 to-muted/5 p-6 sm:p-10 lg:p-16 overflow-hidden">
+        <div className="relative border border-border/50 bg-linear-to-br from-muted/20 via-muted/10 to-muted/5 p-6 sm:p-12 lg:p-16 overflow-hidden">
           <div className="absolute -top-100 -right-50 w-20 h-240 bg-foreground/3 rounded-full blur-3xl" />
           <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-foreground/2 rounded-full blur-3xl" />
           <div className="relative z-10">
@@ -89,11 +89,11 @@ export default async function BlogPost({ searchParams }: BlogPageProps) {
       </StickyBlogFilter>
       <ResultsAnchorScroll modeKey={modeKey} />
       {/* Results stay before the rail in DOM order so mobile readers encounter content first. */}
-      <div className="mt-8 grid grid-cols-1 items-start gap-8 pb-10 sm:pb-12 xl:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="mt-section grid grid-cols-1 items-start gap-section pb-12 sm:pb-12 xl:grid-cols-[minmax(0,1fr)_18rem]">
         <main>
           <div
             id="blog-results"
-            className="mb-5 flex scroll-mt-[236px] items-center justify-between gap-4 border-b pb-4 [@media(max-height:500px)_and_(orientation:landscape)]:scroll-mt-[96px] sm:scroll-mt-[168px] md:scroll-mt-[160px]"
+            className="mb-subsection flex scroll-mt-[236px] items-center justify-between gap-stack border-b pb-stack [@media(max-height:500px)_and_(orientation:landscape)]:scroll-mt-[96px] sm:scroll-mt-[168px] md:scroll-mt-[160px]"
           >
             <h2 className="type-section-title">
               {mode.mode === "search"

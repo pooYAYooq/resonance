@@ -376,6 +376,19 @@ resonance/
 
 ---
 
+## Spacing system
+
+`app/globals.css` defines application spacing roles and Tailwind aliases;
+`lib/utils.ts` registers their names for class-conflict resolution. Consumers
+choose role utilities at their existing responsive breakpoints. Page shells,
+shared section headings, cards, author pages, marketing, Dashboard, forms,
+standard dialogs and comments adopt them without changing component structure,
+content-width constraints, reader/editor rhythm or control/list density.
+Participating forms use the scoped `spacing-form` and `data-spacing-*` hooks;
+generated `Field`/`FieldGroup` defaults remain untouched.
+[Spacing](SPACING.md) owns the role values, current adoption and exceptions;
+[spacing evidence](SPACING_EVIDENCE.md) owns verification and remaining acceptance.
+
 ## Surface system
 
 `app/globals.css` owns app surface roles alongside the typography overrides.

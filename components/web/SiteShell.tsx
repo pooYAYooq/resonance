@@ -12,7 +12,7 @@ export function SiteShell({
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="w-full flex-1 max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <main className="w-full flex-1 max-w-7xl mx-auto px-page-gutter md:px-page-gutter-md lg:px-page-gutter-lg">
         {children}
       </main>
       <Footer variant={footer} />

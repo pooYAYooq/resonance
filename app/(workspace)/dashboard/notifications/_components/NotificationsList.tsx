@@ -322,7 +322,7 @@ export function NotificationsList({
 
   if (isLoading || !isAuthenticated) {
     return (
-      <div className={header ? "" : "space-y-2"}>
+      <div className={header ? "space-y-stack" : "space-y-2"}>
         {header ? toolbar : null}
         <div className="py-12 flex justify-center">
           <Loader2 className="animate-spin size-8 text-muted-foreground" />
@@ -333,7 +333,7 @@ export function NotificationsList({
 
   if (listLoading && results.length === 0) {
     return (
-      <div className={header ? "" : "space-y-2"}>
+      <div className={header ? "space-y-stack" : "space-y-2"}>
         {header ? toolbar : null}
         <div className="py-12 flex justify-center">
           <Loader2 className="animate-spin size-8 text-muted-foreground" />
@@ -344,7 +344,7 @@ export function NotificationsList({
 
   if (!listLoading && visible.length === 0 && status !== "CanLoadMore") {
     return (
-      <div className={header ? "" : "space-y-2"}>
+      <div className={header ? "space-y-stack" : "space-y-2"}>
         {toolbar}
         <div
           ref={rootRef}
@@ -369,7 +369,7 @@ export function NotificationsList({
 
   if (!listLoading && visible.length === 0 && status === "CanLoadMore") {
     return (
-      <div className={header ? "" : "space-y-2"}>
+      <div className={header ? "space-y-stack" : "space-y-2"}>
         {toolbar}
         <div
           ref={rootRef}
@@ -387,7 +387,7 @@ export function NotificationsList({
   }
 
   return (
-    <div className={header ? "" : "space-y-2"}>
+    <div className={header ? "space-y-stack" : "space-y-2"}>
       {toolbar}
 
       <div

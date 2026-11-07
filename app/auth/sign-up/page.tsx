@@ -105,15 +105,15 @@ function SignUpForm() {
         className="surface-panel max-sm:overflow-visible max-sm:rounded-none max-sm:bg-transparent max-sm:py-0 max-sm:shadow-none max-sm:ring-0"
       >
         <CardContent className="max-sm:px-0">
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <FieldGroup className="gap-5">
+          <form className="spacing-form" onSubmit={form.handleSubmit(onSubmit)}>
+            <FieldGroup data-spacing-group>
               <Controller
                 name="name"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field
                     data-invalid={fieldState.invalid ? "true" : undefined}
-                    className="gap-y-3"
+                    data-spacing-field
                   >
                     <FieldLabel htmlFor="signup-name">Full Name</FieldLabel>
                     <Input
@@ -134,7 +134,7 @@ function SignUpForm() {
                 render={({ field, fieldState }) => (
                   <Field
                     data-invalid={fieldState.invalid ? "true" : undefined}
-                    className="gap-y-3"
+                    data-spacing-field
                   >
                     <FieldLabel htmlFor="signup-email">Email</FieldLabel>
                     <Input
@@ -155,7 +155,7 @@ function SignUpForm() {
                 render={({ field, fieldState }) => (
                   <Field
                     data-invalid={fieldState.invalid ? "true" : undefined}
-                    className="gap-y-3"
+                    data-spacing-field
                   >
                     <FieldLabel htmlFor="signup-password">Password</FieldLabel>
                     <PasswordInput
@@ -180,7 +180,7 @@ function SignUpForm() {
                   <span>Sign Up</span>
                 )}
               </Button>
-              <div className="relative my-2">
+              <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <span className="w-full border-t" />
                 </div>
@@ -190,11 +190,11 @@ function SignUpForm() {
                   </span>
                 </div>
               </div>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-actions sm:grid-cols-2">
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full gap-2"
+                  className="w-full gap-inline"
                   onClick={() =>
                     authClient.signIn.social({
                       provider: "google",
@@ -225,7 +225,7 @@ function SignUpForm() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full gap-2"
+                  className="w-full gap-inline"
                   onClick={() =>
                     authClient.signIn.social({
                       provider: "github",
