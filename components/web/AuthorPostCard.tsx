@@ -105,8 +105,9 @@ export function AuthorPostCard({
 
         <div
           className={cn(
-            "flex flex-1 flex-col gap-2 p-3.5",
-            featured && "lg:justify-center lg:gap-3 lg:p-5 xl:p-6",
+            "flex flex-1 flex-col gap-stack-tight p-card",
+            featured &&
+              "lg:justify-center lg:gap-card-stack lg:p-panel xl:p-panel",
           )}
         >
           <h3 className={cn("type-card-title line-clamp-2 break-words")}>
@@ -119,7 +120,7 @@ export function AuthorPostCard({
               </time>
               <span
                 aria-label={`${post.likeCount} likes`}
-                className="flex items-center gap-[6px]"
+                className="flex items-center gap-inline-tight"
               >
                 <Heart aria-hidden="true" className="size-4" />
                 {post.likeCount}
@@ -144,7 +145,7 @@ export function AuthorPostCard({
             </time>
             <span
               aria-label={`${post.likeCount} likes`}
-              className="flex items-center gap-[6px]"
+              className="flex items-center gap-inline-tight"
             >
               <Heart aria-hidden="true" className="size-[13px]" />
               {post.likeCount}

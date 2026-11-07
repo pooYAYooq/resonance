@@ -25,7 +25,7 @@ export function SectionHeading({
   action,
 }: SectionHeadingProps) {
   return (
-    <div className="flex items-end justify-between gap-4 mb-6">
+    <div className="flex items-end justify-between gap-stack mb-subsection">
       <h2 className="type-section-title tracking-tight">
         {title}
         {typeof count === "number" && countLabel ? (

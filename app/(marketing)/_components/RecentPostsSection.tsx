@@ -27,8 +27,8 @@ export async function RecentPostsSection() {
   const posts = postsResult.page;
 
   return (
-    <section className="py-16 md:py-24 bg-muted/5 border-y border-border">
-      <div className="max-w-7xl mx-auto w-full px-4 md:px-6 lg:px-8">
+    <section className="py-16 bg-muted/5 border-y border-border">
+      <div className="max-w-7xl mx-auto w-full px-page-gutter md:px-page-gutter-md lg:px-page-gutter-lg">
         <SectionHeading
           title="Fresh from the community"
           action={
@@ -44,7 +44,7 @@ export async function RecentPostsSection() {
           }
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-subsection">
           {posts.map((post) => (
             <PostCard
               key={post._id}
@@ -66,7 +66,7 @@ export async function RecentPostsSection() {
           ))}
         </div>
 
-        <div className="mt-8 text-center sm:hidden">
+        <div className="mt-section text-center sm:hidden">
           <Link
             href="/blog"
             className={cn(buttonVariants({ variant: "outline" }))}

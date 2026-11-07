@@ -378,7 +378,7 @@ export function SelectedWorkEditor({
         setPickerOpen(open);
       }}
     >
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-form">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-baseline gap-3">
             <h2 className="type-section-title">Featured posts</h2>
@@ -406,7 +406,7 @@ export function SelectedWorkEditor({
           ref={pickerDialogRef}
           showCloseButton={false}
           aria-describedby={undefined}
-          className="flex h-[85dvh] max-h-[640px] flex-col overflow-hidden sm:max-w-2xl"
+          className="spacing-form flex h-[85dvh] max-h-[640px] flex-col gap-dialog-stack overflow-hidden p-dialog sm:max-w-2xl"
           onInteractOutside={(event) => event.preventDefault()}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
@@ -421,7 +421,7 @@ export function SelectedWorkEditor({
               </p>
             </div>
           </DialogHeader>
-          <Field className="shrink-0">
+          <Field className="shrink-0" data-spacing-field>
             <Input
               ref={pickerSearchRef}
               id="selected-work-search"
@@ -442,7 +442,7 @@ export function SelectedWorkEditor({
           <div
             role="region"
             aria-label="Published post picker"
-            className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain"
+            className="flex min-h-0 flex-1 flex-col gap-stack-tight overflow-y-auto overscroll-contain"
           >
             {results.length === 0 && status === "Exhausted" && (
               <p className="type-supporting text-muted-foreground">
@@ -451,7 +451,7 @@ export function SelectedWorkEditor({
                   : "No published posts with covers are available to feature."}
               </p>
             )}
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-stack-tight">
               {results.map((entry) => {
                 const selected = state.value.includes(entry.postId);
                 return (
@@ -531,7 +531,7 @@ export function SelectedWorkEditor({
             )}
           </div>
 
-          <DialogFooter className="shrink-0">
+          <DialogFooter className="shrink-0 gap-actions">
             <Button
               ref={pickerDoneRef}
               type="button"
@@ -544,15 +544,15 @@ export function SelectedWorkEditor({
           </DialogFooter>
         </DialogContent>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-card-stack">
           {state.value.length > 0 && (
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-stack-tight">
               {state.value.map((postId, index) => {
                 const title = cards[postId]?.title ?? "Post";
                 return (
                   <li
                     key={postId}
-                    className="flex min-w-0 flex-col gap-2 rounded-md border p-3"
+                    className="flex min-w-0 flex-col gap-stack-tight rounded-md border p-3"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <span className="surface-thumbnail relative aspect-[3/2] w-16 shrink-0 overflow-hidden rounded bg-muted">

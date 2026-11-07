@@ -121,8 +121,8 @@ export default function EditProfileRoute() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-190 py-8 sm:py-12 flex flex-col gap-8">
-      <header className="flex flex-col gap-4 border-b pb-6">
+    <div className="mx-auto w-full max-w-190 py-page-block-md sm:py-page-block-lg flex flex-col gap-section">
+      <header className="flex flex-col gap-stack border-b pb-subsection">
         <Link
           className="inline-flex w-fit items-center gap-2 rounded-sm py-1 type-control text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
           href={
@@ -134,8 +134,8 @@ export default function EditProfileRoute() {
           <ArrowLeft className="size-4" aria-hidden="true" />
           {editorProfile.username ? "Back to profile" : "Back to settings"}
         </Link>
-        <div className="flex items-end justify-between gap-4">
-          <div className="flex min-w-0 flex-col gap-2">
+        <div className="flex items-end justify-between gap-stack">
+          <div className="flex min-w-0 flex-col gap-stack-tight">
             <h1 className="type-page-title">Edit profile</h1>
             <p className="type-lead text-muted-foreground">
               Introduce yourself and choose the work you’d like to highlight.
@@ -162,8 +162,11 @@ export default function EditProfileRoute() {
         </div>
       </header>
 
-      <div className="flex flex-col gap-10">
-        <section aria-label="Username settings" className="min-w-0">
+      <div className="flex flex-col gap-section">
+        <section
+          aria-label="Username settings"
+          className="min-w-0 spacing-form"
+        >
           <UsernameEditor
             key={editorProfile.userId}
             userId={editorProfile.userId}
@@ -192,7 +195,10 @@ export default function EditProfileRoute() {
           />
         </section>
 
-        <section aria-label="Featured posts" className="min-w-0 border-t pt-8">
+        <section
+          aria-label="Featured posts"
+          className="min-w-0 border-t pt-section"
+        >
           <SelectedWorkEditor
             key={`${editorProfile.userId}-selection`}
             selectedPostIds={editorProfile.selectedPostIds}

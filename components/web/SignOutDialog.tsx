@@ -42,6 +42,7 @@ export function SignOutDialog({
       }}
     >
       <AlertDialogContent
+        className="gap-dialog-stack p-dialog"
         onEscapeKeyDown={(event) => {
           if (pending) event.preventDefault();
         }}
@@ -50,7 +51,7 @@ export function SignOutDialog({
           onRestoreFocus?.();
         }}
       >
-        <AlertDialogHeader>
+        <AlertDialogHeader className="gap-stack-tight">
           <AlertDialogTitle>Sign out?</AlertDialogTitle>
           <AlertDialogDescription>
             You can sign back in at any time.
@@ -61,7 +62,7 @@ export function SignOutDialog({
             {error}
           </p>
         )}
-        <AlertDialogFooter>
+        <AlertDialogFooter className="gap-actions">
           <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
           <AlertDialogAction
             variant="secondary"

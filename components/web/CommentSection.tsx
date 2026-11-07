@@ -119,7 +119,7 @@ export function CommentSection({ initialTotalCount }: CommentSectionProps) {
         </h2>
       </CardHeader>
       <CardContent>
-        <div className="space-y-4 mb-6">
+        <div className="space-y-stack mb-subsection">
           {isLoading && comments.length === 0 ? (
             <p className="text-muted-foreground type-supporting">
               Loading comments...
@@ -147,7 +147,7 @@ export function CommentSection({ initialTotalCount }: CommentSectionProps) {
         </div>
 
         {canLoadMore && (
-          <div className="mb-6">
+          <div className="mb-subsection">
             <Button
               variant="outline"
               onClick={() => loadMore(20)}

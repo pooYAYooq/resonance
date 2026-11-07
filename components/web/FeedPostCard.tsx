@@ -66,7 +66,7 @@ export function FeedPostCard({
           className="object-cover"
         />
       </PostCardCover>
-      <div className="flex flex-col gap-3 p-4">
+      <div className="flex flex-col gap-card-stack p-card">
         <PostAuthorLine
           authorId={authorId}
           authorName={authorName}

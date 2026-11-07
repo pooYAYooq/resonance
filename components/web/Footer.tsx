@@ -24,9 +24,9 @@ export function Footer({
     <footer className="w-full bg-background">
       {variant !== "compact" && (
         <div className="border-t border-border w-full">
-          <div className="max-w-7xl mx-auto w-full px-4 md:px-6 lg:px-8 py-12 md:py-16">
-            <div className="flex flex-col md:flex-row justify-between gap-10 md:gap-16">
-              <div className="flex flex-col gap-4 md:max-w-sm">
+          <div className="max-w-7xl mx-auto w-full px-page-gutter md:px-page-gutter-md lg:px-page-gutter-lg py-12 md:py-16">
+            <div className="flex flex-col md:flex-row justify-between gap-section md:gap-16">
+              <div className="flex flex-col gap-stack md:max-w-sm">
                 <span className="text-2xl font-extrabold tracking-tight text-primary">
                   {SITE_NAME}
                 </span>
@@ -35,9 +35,9 @@ export function Footer({
                   with a community of curious minds.
                 </p>
               </div>
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-stack">
                 <span className="type-control text-foreground">Explore</span>
-                <ul className="flex flex-col gap-2.5">
+                <ul className="flex flex-col gap-stack-tight">
                   {QUICK_LINKS.map((link) => (
                     <li key={link.href}>
                       <Link
@@ -57,8 +57,8 @@ export function Footer({
       )}
       <div className="border-t border-border w-full" />
       <div
-        className={`max-w-7xl mx-auto w-full px-4 md:px-6 lg:px-8 ${
-          variant === "legacy" ? "py-8" : "py-6"
+        className={`max-w-7xl mx-auto w-full px-page-gutter md:px-page-gutter-md lg:px-page-gutter-lg ${
+          variant === "legacy" ? "py-section" : "py-subsection"
         }`}
       >
         <p className="type-supporting text-muted-foreground text-center">

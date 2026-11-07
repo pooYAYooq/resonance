@@ -170,9 +170,9 @@ export function CountryPicker({
   }
 
   return (
-    <Field data-invalid={invalid || undefined}>
+    <Field data-invalid={invalid || undefined} data-spacing-field>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-inline">
         <div
           ref={pickerRef}
           className="relative min-w-0 flex-1"
@@ -293,11 +293,11 @@ export function CountryPicker({
       </div>
 
       {description && (
-        <FieldDescription id={`${id}-description`}>
+        <FieldDescription id={`${id}-description`} data-spacing-help>
           {description}
         </FieldDescription>
       )}
-      <div className="min-h-5">
+      <div className="min-h-5" data-spacing-error-reserve>
         {error && <FieldError id={errorId}>{error}</FieldError>}
       </div>
     </Field>

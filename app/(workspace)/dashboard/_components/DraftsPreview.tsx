@@ -29,8 +29,8 @@ export function DraftsPreview() {
   }
 
   return (
-    <section aria-labelledby="drafts-preview-title" className="space-y-4">
-      <div className="flex items-center justify-between gap-4">
+    <section aria-labelledby="drafts-preview-title" className="space-y-stack">
+      <div className="flex items-center justify-between gap-stack">
         <h2 id="drafts-preview-title" className="type-section-title">
           Continue Writing
         </h2>

@@ -172,6 +172,11 @@ work is tracked in `ROADMAP.md`.
 
 ### Changed
 
+- Application spacing now uses one role scale across page shells, Blog and
+  content cards, author pages, marketing, Dashboard, forms, standard dialogs
+  and comments. Reader and editor rhythm, row/control density, the authored
+  Welcome dialog, and generated controls stay protected; see `docs/SPACING.md`.
+
 - Standardise existing surfaces in both themes: restrained bordered cards and
   panels, a shared corner scale, and two shadow levels for floating overlays.
   Article comments use one divided panel; existing layouts, spacing and

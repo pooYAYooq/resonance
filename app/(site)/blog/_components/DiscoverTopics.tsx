@@ -33,7 +33,10 @@ export async function DiscoverTopics({
 
   if (orderedTopics.length === 0) {
     return (
-      <aside aria-labelledby="discover-topics-heading" className="border p-5">
+      <aside
+        aria-labelledby="discover-topics-heading"
+        className="border p-panel"
+      >
         <h2 id="discover-topics-heading" className="type-section-title">
           Topics
         </h2>
@@ -51,11 +54,11 @@ export async function DiscoverTopics({
   }
 
   return (
-    <aside aria-labelledby="discover-topics-heading" className="border p-5">
+    <aside aria-labelledby="discover-topics-heading" className="border p-panel">
       <h2 id="discover-topics-heading" className="type-section-title">
         Topics
       </h2>
-      <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 xl:grid-cols-1">
+      <ul className="mt-stack grid grid-cols-2 gap-x-subsection gap-y-3 xl:grid-cols-1">
         {orderedTopics.map(({ tag, publishedCount }) => (
           <li key={tag} className="flex items-center justify-between gap-3">
             <Link

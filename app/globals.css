@@ -3,6 +3,63 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Application spacing roles. Keep the 4px Tailwind base and protected reader,
+ * editor, control and row geometry independent. See docs/SPACING.md. */
+:root {
+  --space-page-gutter: 1rem;
+  --space-page-gutter-md: 1.5rem;
+  --space-page-gutter-lg: 2rem;
+  --space-page-block: 1.5rem;
+  --space-page-block-md: 2rem;
+  --space-page-block-lg: 3rem;
+  --space-section: 2rem;
+  --space-subsection: 1.5rem;
+  --space-stack: 1rem;
+  --space-stack-tight: 0.5rem;
+  --space-inline: 0.5rem;
+  --space-inline-tight: 0.25rem;
+  --space-card: 1rem;
+  --space-card-stack: 0.75rem;
+  --space-panel: 1.5rem;
+  --space-form: 1.5rem;
+  --space-field: 0.5rem;
+  --space-field-support: 0.25rem;
+  --space-actions: 0.75rem;
+  --space-dialog: 1.5rem;
+  --space-dialog-stack: 1rem;
+  --space-menu: 0.25rem;
+}
+
+/* Scoped application form spacing. Generated Field/FieldGroup defaults stay
+ * untouched; participating forms opt in with these markers. See docs/SPACING.md. */
+.spacing-form [data-spacing-group] {
+  row-gap: var(--space-form);
+}
+
+.spacing-form [data-spacing-group] [data-spacing-group] {
+  row-gap: var(--space-form);
+}
+
+.spacing-form [data-spacing-field] {
+  row-gap: var(--space-field);
+}
+
+.spacing-form [data-spacing-field] > [data-spacing-help],
+.spacing-form [data-spacing-field] > [data-spacing-error-reserve] {
+  margin-block: 0;
+}
+
+.spacing-form
+  [data-spacing-field]
+  > :is([data-spacing-help], [data-spacing-error-reserve])
+  + :is([data-spacing-help], [data-spacing-error-reserve]) {
+  margin-block-start: calc(var(--space-field-support) - var(--space-field));
+}
+
+.spacing-form [data-spacing-control-row] + [data-spacing-error-reserve] {
+  margin-block-start: var(--space-field);
+}
+
 /* App-owned surface values leave the settled palette and control tokens intact. */
 :root {
   --surface-radius-content: 0.5rem;
@@ -741,6 +798,28 @@ pre.type-code code {
 }
 
 @theme inline {
+  --spacing-page-gutter: var(--space-page-gutter);
+  --spacing-page-gutter-md: var(--space-page-gutter-md);
+  --spacing-page-gutter-lg: var(--space-page-gutter-lg);
+  --spacing-page-block: var(--space-page-block);
+  --spacing-page-block-md: var(--space-page-block-md);
+  --spacing-page-block-lg: var(--space-page-block-lg);
+  --spacing-section: var(--space-section);
+  --spacing-subsection: var(--space-subsection);
+  --spacing-stack: var(--space-stack);
+  --spacing-stack-tight: var(--space-stack-tight);
+  --spacing-inline: var(--space-inline);
+  --spacing-inline-tight: var(--space-inline-tight);
+  --spacing-card: var(--space-card);
+  --spacing-card-stack: var(--space-card-stack);
+  --spacing-panel: var(--space-panel);
+  --spacing-form: var(--space-form);
+  --spacing-field: var(--space-field);
+  --spacing-field-support: var(--space-field-support);
+  --spacing-actions: var(--space-actions);
+  --spacing-dialog: var(--space-dialog);
+  --spacing-dialog-stack: var(--space-dialog-stack);
+  --spacing-menu: var(--space-menu);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

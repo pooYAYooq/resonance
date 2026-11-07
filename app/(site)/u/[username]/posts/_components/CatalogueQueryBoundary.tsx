@@ -72,7 +72,7 @@ export class CatalogueQueryBoundary extends Component<
       return (
         <div
           role="alert"
-          className="flex flex-col items-center gap-3 px-[25px] py-12 text-center md:px-[42px]"
+          className="flex flex-col items-center gap-3 px-panel py-12 text-center md:px-section"
         >
           <TriangleAlert
             aria-hidden="true"

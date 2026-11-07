@@ -113,8 +113,8 @@ export function AuthorShowcase({
       className="focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ring"
     >
       {hasWork ? (
-        <div className="mt-2 border-t border-border px-[25px] pt-[31px] pb-8 md:px-[42px]">
-          <div className="mb-[23px] flex flex-wrap items-baseline justify-between gap-5">
+        <div className="mt-2 border-t border-border px-panel pt-section pb-section md:px-section">
+          <div className="mb-subsection flex flex-wrap items-baseline justify-between gap-stack">
             <h2 id={headingId} className="type-section-title">
               {heading}
             </h2>
@@ -129,7 +129,7 @@ export function AuthorShowcase({
             ) : null}
           </div>
 
-          <ol className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid grid-cols-1 gap-subsection md:grid-cols-2 lg:grid-cols-3">
             {visible.map((post, index) => (
               <li
                 key={post.postId}
@@ -144,7 +144,7 @@ export function AuthorShowcase({
           </ol>
 
           {showReveal ? (
-            <div className="mt-[30px] text-center">
+            <div className="mt-section text-center">
               {/*
                 Keyed by the visible count so the focused control is replaced
                 when the list grows; the focus-restore hook then moves focus
