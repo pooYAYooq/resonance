@@ -183,6 +183,16 @@ down test passes. PK reported the revised mobile behavior worked as expected on
 the phone. Native touch drag remains unavailable; the menu actions are the
 chosen mobile reordering path.
 
+## Review fix: block panel height, 2026-11-08
+
+Codex found that the expanded block-actions panel could exceed a short
+landscape viewport while the modal locked background scrolling, leaving lower
+actions unreachable. The panel now uses the Radix available-height variable as
+its maximum height with vertical overflow. At 812 x 375 with touch, the panel
+measured 375px high with a 373px client height and 554px scroll height; Delete
+block remained reachable after scrolling 181px and measured 44px high. No page
+errors were raised.
+
 ## Final checks, 2026-11-08
 
 On the current uncommitted `feat/visual-density` revision, the individual

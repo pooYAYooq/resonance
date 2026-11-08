@@ -197,7 +197,7 @@ export function BlockHandleMenu({
           onInteractionChange?.("popover", false);
           editor.focus?.();
         }}
-        className="density-editor-swatch-popover w-60 max-w-[calc(100vw-2rem)] p-3"
+        className="density-editor-swatch-popover max-h-[var(--radix-popover-content-available-height)] w-60 max-w-[calc(100vw-2rem)] overflow-y-auto p-3"
       >
         <div aria-label="Block menu" className="flex flex-col gap-2.5">
           {choosing ? (
