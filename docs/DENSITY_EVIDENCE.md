@@ -193,15 +193,26 @@ measured 375px high with a 373px client height and 554px scroll height; Delete
 block remained reachable after scrolling 181px and measured 44px high. No page
 errors were raised.
 
+## Review fixes: move boundaries and unmount, 2026-11-08
+
+Codex found that sibling-only move eligibility disagreed with BlockNote's
+native movement across nesting boundaries, and that an unmounted side menu could
+stay frozen. Move eligibility now derives from `getPrevBlock`, `getNextBlock`
+and `getParentBlock`, so a block can still move into a preceding block's
+children and back out. Tests cover a top-level block moving up into a parent's
+children and a nested block moving down through the menu. The authoring side
+menu now unfreezes the extension during unmount, with a regression test for
+the hidden-and-frozen state.
+
 ## Final checks, 2026-11-08
 
 On the current uncommitted `feat/visual-density` revision, the individual
 checks passed: `pnpm check:artifacts`, `pnpm test:tooling` (17 tests),
 `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm test:ci` (915 tests),
-`pnpm test:component` (119 files, 1214 tests on the isolated rerun),
+`pnpm test:component` (119 files, 1216 tests on the isolated rerun),
 `pnpm build`, and `pnpm format:check`. Two combined runs hit 5-second timeouts
 in the create page exit-save tests under machine load; each timed-out test
-passed in isolation and the isolated component run passed all 1214. Treat the
+passed in isolation and the isolated component run passed all 1216. Treat the
 default-timeout suite as load-sensitive until the CI result confirms it.
 
 ## Preserved geometry, 2026-11-08

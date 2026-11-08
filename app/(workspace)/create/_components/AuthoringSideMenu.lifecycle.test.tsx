@@ -45,4 +45,10 @@ describe("authoring side-menu pointer ownership", () => {
     act(() => vi.advanceTimersByTime(250));
     expect(mocks.sideMenu.unfreezeMenu).toHaveBeenCalled();
   });
+
+  it("releases the freeze when the side menu unmounts", () => {
+    const { unmount } = render(<AuthoringSideMenu />);
+    unmount();
+    expect(mocks.sideMenu.unfreezeMenu).toHaveBeenCalled();
+  });
 });

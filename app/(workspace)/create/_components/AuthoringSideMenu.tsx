@@ -31,19 +31,19 @@ const HEADING_SIDE_MENU_OFFSET: Record<number, number> = {
   6: 13.5, // 0.875rem x 1.5
 };
 
-export function getBlockSiblings(
-  blocks: Block[],
-  id: string,
-): Block[] | undefined {
-  if (blocks.some((candidate) => candidate.id === id)) return blocks;
-  for (const candidate of blocks) {
-    const nested = getBlockSiblings(
-      Array.isArray(candidate.children) ? (candidate.children as Block[]) : [],
-      id,
-    );
-    if (nested) return nested;
-  }
-  return undefined;
+export function getMoveEligibility(
+  editor: {
+    getNextBlock: (blockId: string) => unknown;
+    getParentBlock: (blockId: string) => unknown;
+    getPrevBlock: (blockId: string) => unknown;
+  },
+  blockId: string,
+) {
+  const hasParent = Boolean(editor.getParentBlock(blockId));
+  return {
+    canMoveDown: Boolean(editor.getNextBlock(blockId)) || hasParent,
+    canMoveUp: Boolean(editor.getPrevBlock(blockId)) || hasParent,
+  };
 }
 
 export function AuthoringDragHandle({
@@ -62,21 +62,19 @@ export function AuthoringDragHandle({
 
   if (!block) return null;
 
-  const siblings = Array.isArray(editor.document)
-    ? getBlockSiblings(editor.document, block.id)
-    : undefined;
-  const index = siblings
-    ? siblings.findIndex((candidate) => candidate.id === block.id)
-    : -1;
+  const moveEligibility =
+    typeof editor.getPrevBlock === "function" &&
+    typeof editor.getNextBlock === "function" &&
+    typeof editor.getParentBlock === "function"
+      ? getMoveEligibility(editor, block.id)
+      : { canMoveDown: false, canMoveUp: false };
 
   return (
     <BlockHandleMenu
       editor={editor as unknown as BlockHandleEditor}
       block={block as unknown as Block}
-      canMoveDown={Boolean(
-        siblings && index >= 0 && index < siblings.length - 1,
-      )}
-      canMoveUp={index > 0}
+      canMoveDown={moveEligibility.canMoveDown}
+      canMoveUp={moveEligibility.canMoveUp}
       sideMenu={sideMenu}
       onInteractionChange={onInteractionChange}
       blockChoices={
@@ -121,6 +119,12 @@ export function AuthoringSideMenu() {
     )
       sideMenu.freezeMenu();
     else sideMenu.unfreezeMenu();
+  }, [sideMenu]);
+
+  useEffect(() => {
+    return () => {
+      sideMenu.unfreezeMenu();
+    };
   }, [sideMenu]);
 
   useEffect(() => {

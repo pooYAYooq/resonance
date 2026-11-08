@@ -1,7 +1,7 @@
 import { BlockNoteEditor } from "@blocknote/core";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { getBlockSiblings } from "./AuthoringSideMenu";
+import { getMoveEligibility } from "./AuthoringSideMenu";
 import { BlockHandleMenu } from "./BlockHandleMenu";
 import { editorSchema } from "./PostBodyEditor";
 
@@ -156,7 +156,34 @@ describe("block drag handle menu", () => {
     expect(sideMenu.unfreezeMenu).toHaveBeenCalled();
   });
 
-  it("finds nested siblings and moves a nested block", () => {
+  it("derives movement eligibility across nesting boundaries", () => {
+    const editor = BlockNoteEditor.create({
+      schema: editorSchema,
+      initialContent: [
+        {
+          type: "bulletListItem",
+          content: "Parent",
+          children: [{ type: "bulletListItem", content: "Child" }],
+        },
+        { type: "bulletListItem", content: "After" },
+      ],
+    });
+    const after = editor.document[1];
+    expect(getMoveEligibility(editor as never, after.id)).toEqual({
+      canMoveDown: false,
+      canMoveUp: true,
+    });
+
+    editor.moveBlocksUp(after.id);
+
+    const moved = editor.document[0].children[1];
+    expect(getMoveEligibility(editor as never, moved.id)).toEqual({
+      canMoveDown: true,
+      canMoveUp: true,
+    });
+  });
+
+  it("moves a nested block down from the menu", () => {
     const editor = BlockNoteEditor.create({
       schema: editorSchema,
       initialContent: [
@@ -170,15 +197,7 @@ describe("block drag handle menu", () => {
         },
       ],
     });
-    const parent = editor.document[0];
-    const nested = parent.children[0];
-    const siblings = getBlockSiblings(
-      editor.document as never,
-      nested.id,
-    ) as (typeof parent)[];
-    expect(siblings.map((candidate) => candidate.id)).toEqual(
-      parent.children.map((candidate) => candidate.id),
-    );
+    const nested = editor.document[0].children[0];
 
     const sideMenu = sideMenuStub();
     render(
