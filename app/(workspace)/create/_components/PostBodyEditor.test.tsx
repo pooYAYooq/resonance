@@ -6,6 +6,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { getDefaultReactSlashMenuItems } from "@blocknote/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -116,6 +117,24 @@ function buildFullEditor() {
 }
 
 describe("PostBodyEditor configuration", () => {
+  it("groups formatting controls so related actions remain discoverable", () => {
+    const editor = BlockNoteEditor.create({
+      schema: editorSchema,
+      initialContent: [{ type: "paragraph", content: "Selected text" }],
+    });
+    render(
+      <BlockNoteView editor={editor} formattingToolbar={false}>
+        <BodyFormattingToolbar />
+      </BlockNoteView>,
+    );
+
+    const styles = screen.getByRole("group", { name: "Text styles" });
+    expect(within(styles).getByRole("button", { name: "Bold" })).toBeVisible();
+    expect(
+      within(styles).getByRole("button", { name: "Italic" }),
+    ).toBeVisible();
+    expect(screen.getByRole("group", { name: "Alignment" })).toBeVisible();
+  });
   it("shows only H2 through H6 in the native block-type dropdown", async () => {
     const editor = BlockNoteEditor.create({
       schema: editorSchema,

@@ -18,6 +18,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Loader2, UserPlus, UserCheck } from "lucide-react";
 import { toast } from "sonner";
@@ -98,6 +99,10 @@ export function FollowButton({
 
   return (
     <Button
+      className={cn(
+        "density-target",
+        presentation === "icon" && "density-icon-standard",
+      )}
       variant={
         presentation !== "default"
           ? "ghost"

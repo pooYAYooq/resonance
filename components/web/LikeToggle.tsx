@@ -102,7 +102,8 @@ export function LikeToggle({
       onClick={handleClick}
       disabled={isLoading}
       className={cn(
-        "disabled:opacity-100",
+        "disabled:opacity-100 density-target",
+        presentation === "icon" && "density-icon-standard",
         presentation === "collection" && "min-h-10",
       )}
       aria-disabled={isPending || isLoading}

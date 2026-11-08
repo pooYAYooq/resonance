@@ -42,7 +42,7 @@ export function NotificationBell() {
           ref={triggerRef}
           variant="outline"
           size="icon"
-          className="relative size-[36px] bg-transparent dark:bg-transparent"
+          className="density-navbar-bell relative size-[36px] bg-transparent dark:bg-transparent"
           aria-label={label}
         >
           <Bell className="size-[16px]" />
@@ -101,6 +101,7 @@ export function NotificationBell() {
                   <Button
                     variant="ghost"
                     size="icon-sm"
+                    className="density-target density-icon-standard"
                     aria-label="Close notifications"
                     onClick={() => setOpen(false)}
                   >

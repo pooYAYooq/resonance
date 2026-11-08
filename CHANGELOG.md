@@ -172,6 +172,14 @@ work is tracked in `ROADMAP.md`.
 
 ### Changed
 
+- Control density now follows the spacing roles: standard 36px desktop
+  controls, compact 32px workspace actions, and 44px touch targets below 768px
+  or with a coarse pointer. Text controls take their width from content while
+  icon-only controls keep a square minimum. Management rows use 16px vertical
+  and 20px horizontal desktop padding. On touch, the block menu provides Move
+  up and Move down for reordering, and the authoring header scrolls away below
+  `sm` so only the workspace navbar stays sticky; see `docs/DENSITY.md`.
+
 - Application spacing now uses one role scale across page shells, Blog and
   content cards, author pages, marketing, Dashboard, forms, standard dialogs
   and comments. Reader and editor rhythm, row/control density, the authored

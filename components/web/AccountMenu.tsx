@@ -70,6 +70,7 @@ export function AccountMenu({
       aria-label={triggerLabel}
       className={cn(
         "rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        presentation === "navbar" && "density-navbar-account",
         presentation === "workspace" &&
           "group/account-trigger flex min-h-11 w-full items-center gap-3 rounded-md px-2 text-left hover:bg-muted",
         presentation === "workspace" && !collapsed && "pl-[2.5px]",
@@ -114,7 +115,7 @@ export function AccountMenu({
         sideOffset={presentation === "workspace" ? 20 : 4}
         collisionPadding={presentation === "workspace" ? 12 : 0}
         className={cn(
-          "min-w-56",
+          "density-menu min-w-56",
           presentation === "workspace"
             ? "w-[290px] max-w-[calc(100vw-24px)]"
             : "w-56 max-w-[calc(100vw-24px)]",

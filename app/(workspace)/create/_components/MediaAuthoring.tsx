@@ -39,7 +39,7 @@ const STATUS_LABELS: Record<Exclude<MediaStatus, "failed">, string> = {
 };
 
 const ACTION_BUTTON_CLASS =
-  "cursor-pointer hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent";
+  "density-target cursor-pointer hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent";
 
 function statusLabel(asset: MediaAsset) {
   return asset.status === "failed"

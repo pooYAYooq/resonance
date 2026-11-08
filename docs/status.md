@@ -11,10 +11,10 @@ V1-21 visual system. Colour PR #130 is merged. Typography and the shared
 revision, with their checks recorded in [surface evidence](SURFACES_EVIDENCE.md).
 Spacing is implemented in this revision: named roles across page shells, Blog
 and content cards, author pages, marketing, Dashboard, forms, standard dialogs
-and comments, with reader/editor rhythm and row density preserved.
+and comments, with reader/editor rhythm preserved.
 [Spacing](SPACING.md) and [spacing evidence](SPACING_EVIDENCE.md) own the roles
-and verification. Density remains the next separate PR; V1-21 is still in
-progress.
+and verification. [Density](DENSITY.md) is implemented and verified in this revision;
+its PR handoff is pending. V1-21 is still in progress.
 V1-20 is complete: the author gallery, feed, Blog, and Saved/Liked cards share
 the post-card primitives, and the collection matrix from 320 to 1920 is recorded
 in
@@ -25,11 +25,14 @@ after V1-21/V1-23 and before release readiness.
 
 ## Next action
 
-Continue V1-21 with Density. Spacing is implemented in this revision; its PR
-state is tracked on GitHub. The shared comment composer and surrounding section
-spacing use the role scale, while individual comment-row padding, internal gaps
-and control heights remain preserved as density exceptions, recorded in
-[spacing evidence](SPACING_EVIDENCE.md). V1-28 and V1-29 each need a design
+Prepare the density PR handoff. The block menu's Move up/down actions and the
+static mobile authoring header are verified, and the full command suite passes;
+the remaining step is PK's final review of the latest mobile changes and the
+Git/PR approvals. Other UI/UX issues PK finds are outside this PR. The shared
+comment composer and surrounding section spacing use the role scale;
+comment-row spacing remains deliberate, as recorded in
+[spacing evidence](SPACING_EVIDENCE.md).
+V1-28 and V1-29 each need a design
 session before implementation. V1-28 must settle the dashboard's
 purpose, composition, and data needs, and may change the architecture. V1-29
 uses authored mock visuals, not live posts. The public Blog and signed-in feed

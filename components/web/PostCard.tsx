@@ -177,7 +177,7 @@ export function PostCard({
           <Link
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "hover:text-foreground",
+              "density-target hover:text-foreground",
             )}
             href={postHref}
           >

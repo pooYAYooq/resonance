@@ -163,7 +163,7 @@ export function WelcomeDialog() {
           type="button"
           aria-label="Close welcome"
           onClick={close}
-          className="absolute top-[9px] right-[9px] grid size-[30px] cursor-pointer place-items-center rounded-[7px] text-card-foreground opacity-65 hover:bg-[#00000010] hover:opacity-100 focus-visible:opacity-100 dark:hover:bg-[#ffffff14]"
+          className="absolute top-[9px] right-[9px] z-2 grid size-[30px] cursor-pointer place-items-center rounded-[7px] text-card-foreground opacity-65 after:absolute after:-inset-[7px] hover:bg-[#00000010] hover:opacity-100 focus-visible:opacity-100 dark:hover:bg-[#ffffff14]"
         >
           <X className="size-[15px]" strokeWidth={1.8} />
         </button>

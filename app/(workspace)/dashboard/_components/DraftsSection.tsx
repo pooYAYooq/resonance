@@ -113,7 +113,7 @@ export function DraftsSection() {
           title="No drafts yet"
           description="Save an unfinished post and it will appear here."
           action={
-            <Button asChild>
+            <Button asChild className="density-target">
               <Link ref={recoveryLink} href="/create">
                 Write a Post
               </Link>
@@ -154,6 +154,7 @@ export function DraftsSection() {
         <div className="flex justify-center">
           <Button
             variant="outline"
+            className="density-target"
             onClick={() => loadMore(12)}
             disabled={listLoading}
           >

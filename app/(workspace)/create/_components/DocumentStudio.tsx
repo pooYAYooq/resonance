@@ -95,7 +95,7 @@ export default function DocumentStudio({
               )}
             </header>
           ) : (
-            <header className="surface-chrome sticky top-[var(--workspace-navbar-height,0px)] z-10 flex flex-col gap-3 border-b border-border bg-background px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:top-0 lg:px-8">
+            <header className="surface-chrome sticky top-[var(--workspace-navbar-height,0px)] z-10 flex flex-col gap-3 border-b border-border bg-background px-4 py-3 max-sm:static sm:flex-row sm:items-center sm:justify-between sm:px-6 md:top-0 lg:px-8">
               <div className="flex min-w-0 items-center gap-3">
                 <div
                   className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground"

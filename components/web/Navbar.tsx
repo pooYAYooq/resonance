@@ -138,7 +138,10 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto w-full px-3 sm:px-4 md:px-6 lg:px-8 flex items-center justify-between py-2.5">
         {/* Logo */}
         <div className="flex items-center gap-4 md:gap-8">
-          <Link href={isAuthenticated ? "/dashboard" : "/"}>
+          <Link
+            className="density-navbar-action"
+            href={isAuthenticated ? "/dashboard" : "/"}
+          >
             <h1 className="text-xl font-extrabold md:text-2xl">RESONANCE</h1>
           </Link>
 
@@ -168,7 +171,7 @@ export function Navbar() {
                   >
                     Feed
                   </Link>
-                  <Button asChild>
+                  <Button asChild className="density-navbar-action">
                     <Link href="/create">Write a Post</Link>
                   </Button>
                 </>
@@ -232,10 +235,14 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <Button asChild>
+                <Button asChild className="density-navbar-action">
                   <Link href="/auth/sign-up">Sign Up</Link>
                 </Button>
-                <Button asChild variant="outline">
+                <Button
+                  asChild
+                  variant="outline"
+                  className="density-navbar-action"
+                >
                   <Link href="/auth/login">Log In</Link>
                 </Button>
               </>

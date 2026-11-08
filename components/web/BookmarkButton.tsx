@@ -92,6 +92,8 @@ export function BookmarkButton({
             : size
       }
       className={cn(
+        "density-target",
+        presentation === "icon" && "density-icon-standard",
         presentation === "reader" && "min-w-24",
         presentation === "collection" && "min-h-10",
       )}

@@ -81,7 +81,7 @@ export function SavedSection() {
           title="No saved posts yet"
           description="Save posts to revisit later and they'll appear here."
           action={
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" className="density-target">
               <Link href="/blog">Explore Blog</Link>
             </Button>
           }
@@ -104,6 +104,7 @@ export function SavedSection() {
         <div className="flex justify-center">
           <Button
             variant="outline"
+            className="density-target"
             onClick={() => loadMore(12)}
             disabled={listLoading}
           >

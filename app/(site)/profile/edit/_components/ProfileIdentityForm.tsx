@@ -380,7 +380,11 @@ export function ProfileIdentityForm({
   const socialError = fieldErrors.socialProfiles;
 
   return (
-    <form className="spacing-form" onSubmit={handleSubmit} noValidate>
+    <form
+      className="spacing-form density-form-controls"
+      onSubmit={handleSubmit}
+      noValidate
+    >
       <FieldGroup data-spacing-group>
         <div className="flex flex-col items-start gap-3">
           <UserAvatar
@@ -488,7 +492,7 @@ export function ProfileIdentityForm({
                 ref={addSocialRef}
                 type="button"
                 variant="outline"
-                className="w-fit"
+                className="density-target w-fit"
                 disabled={
                   pending ||
                   SOCIAL_PLATFORMS.every(
@@ -503,6 +507,7 @@ export function ProfileIdentityForm({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent
+              className="density-menu"
               onCloseAutoFocus={(event) => {
                 const platform = menuFocusTarget.current;
                 if (platform) {

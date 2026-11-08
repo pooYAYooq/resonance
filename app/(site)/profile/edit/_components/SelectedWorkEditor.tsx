@@ -378,7 +378,7 @@ export function SelectedWorkEditor({
         setPickerOpen(open);
       }}
     >
-      <div className="flex flex-col gap-form">
+      <div className="density-form-controls flex flex-col gap-form">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-baseline gap-3">
             <h2 className="type-section-title">Featured posts</h2>
@@ -391,7 +391,7 @@ export function SelectedWorkEditor({
               ref={pickerTriggerRef}
               type="button"
               variant="outline"
-              className="cursor-pointer"
+              className="density-target cursor-pointer"
             >
               <Plus data-icon="inline-start" />
               {atCapacity
@@ -406,7 +406,7 @@ export function SelectedWorkEditor({
           ref={pickerDialogRef}
           showCloseButton={false}
           aria-describedby={undefined}
-          className="spacing-form flex h-[85dvh] max-h-[640px] flex-col gap-dialog-stack overflow-hidden p-dialog sm:max-w-2xl"
+          className="spacing-form density-form-controls flex h-[85dvh] max-h-[640px] flex-col gap-dialog-stack overflow-hidden p-dialog sm:max-w-2xl"
           onInteractOutside={(event) => event.preventDefault()}
           onCloseAutoFocus={(event) => {
             event.preventDefault();

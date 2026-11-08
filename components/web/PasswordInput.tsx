@@ -29,7 +29,7 @@ function PasswordInput({
         disabled={disabled}
         {...props}
         type={isVisible ? "text" : "password"}
-        className={cn("pr-10", className)}
+        className={cn("pr-12", className)}
       />
       <button
         type="button"
@@ -38,7 +38,7 @@ function PasswordInput({
         aria-label={isVisible ? "Hide password" : "Show password"}
         aria-pressed={isVisible}
         onClick={() => setIsVisible((visible) => !visible)}
-        className="absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-r-md text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+        className="density-target density-icon-standard absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-r-md text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
       >
         {isVisible ? (
           <EyeOff className="size-4" aria-hidden="true" />

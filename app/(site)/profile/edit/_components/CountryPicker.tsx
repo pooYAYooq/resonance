@@ -262,7 +262,7 @@ export function CountryPicker({
                     role="option"
                     aria-selected={country.code === value}
                     className={cn(
-                      "flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm",
+                      "density-target flex min-h-9 cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm",
                       index === activeIndex &&
                         "bg-accent text-accent-foreground",
                     )}

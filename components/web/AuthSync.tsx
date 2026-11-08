@@ -134,7 +134,7 @@ export function AuthSync({ children }: AuthSyncProps) {
             type="button"
             onClick={retry}
             disabled={status === "retrying"}
-            className="shrink-0 rounded-md border border-border px-3 py-1 font-medium disabled:opacity-60"
+            className="relative shrink-0 rounded-md border border-border px-3 py-1 font-medium after:absolute after:-inset-y-2 after:inset-x-0 disabled:opacity-60"
           >
             {status === "retrying" ? "Retrying…" : "Try again"}
           </button>

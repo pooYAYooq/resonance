@@ -40,7 +40,7 @@ export function DeletePostDialog({
       }}
     >
       <AlertDialogContent
-        className="max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] gap-dialog-stack overflow-y-auto p-dialog"
+        className="density-form-controls max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] gap-dialog-stack overflow-y-auto p-dialog"
         onEscapeKeyDown={(event) => {
           if (pending) event.preventDefault();
         }}

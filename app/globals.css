@@ -3,6 +3,140 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Opt in application-owned controls without changing generated primitives.
+ * Text targets only raise their height: an explicit min-width below a label's
+ * min-content would stop flex rows from wrapping and let the label overflow.
+ * Icon-only controls use the square treatment, where min-width is safe. */
+.density-target {
+  min-height: 2.25rem;
+}
+
+.density-icon-standard {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+}
+
+/* Icon controls that stay compact on desktop and become square for touch. */
+.density-icon-touch {
+  min-height: 2.25rem;
+}
+
+/* Enlarge navbar hit areas without increasing its established height. */
+.density-navbar-account,
+.density-navbar-bell,
+.density-navbar-action {
+  position: relative;
+}
+
+.density-navbar-account::after,
+.density-navbar-bell::after,
+.density-navbar-action::after {
+  position: absolute;
+  content: "";
+}
+
+.density-navbar-account::after {
+  inset: -2px;
+}
+
+.density-navbar-bell::after {
+  inset: 0;
+}
+
+.density-navbar-action::after {
+  inset: 0;
+}
+
+.density-form-controls
+  :is(
+    [data-slot="button"],
+    [data-slot="input"],
+    [data-slot="alert-dialog-action"],
+    [data-slot="alert-dialog-cancel"],
+    select
+  ),
+.density-menu
+  :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]) {
+  min-height: 2.25rem;
+}
+
+.density-form-controls
+  :is([data-slot="dialog-close"], [data-slot="sheet-close"]) {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+}
+
+@media (width < 48rem), (pointer: coarse) {
+  .density-target,
+  .density-form-controls
+    :is(
+      [data-slot="button"],
+      [data-slot="input"],
+      [data-slot="alert-dialog-action"],
+      [data-slot="alert-dialog-cancel"],
+      select
+    ),
+  .density-menu
+    :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]) {
+    min-height: 2.75rem;
+  }
+
+  .density-icon-standard,
+  .density-icon-touch,
+  .density-form-controls
+    :is([data-slot="dialog-close"], [data-slot="sheet-close"]) {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .bn-formatting-toolbar {
+    max-width: calc(100vw - 1rem);
+    flex-wrap: wrap;
+  }
+
+  .bn-formatting-toolbar [data-density-toolbar-group] {
+    max-width: 100%;
+  }
+
+  .bn-formatting-toolbar [data-density-toolbar-group] > button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .bn-formatting-toolbar
+    [data-density-toolbar-group]
+    > button[data-test="colors"] {
+    min-width: unset;
+    min-height: unset;
+  }
+
+  .density-editor-swatch-popover {
+    width: 16.75rem;
+  }
+
+  .density-navbar-account::after {
+    inset: -6px;
+  }
+
+  .density-navbar-bell::after {
+    inset: -5px;
+  }
+
+  .density-navbar-action::after {
+    inset-block: -7px;
+  }
+
+  .site-nav-link::before {
+    position: absolute;
+    inset: -4px 0;
+    content: "";
+  }
+}
+
+.bn-formatting-toolbar [data-density-toolbar-group]:empty {
+  display: none;
+}
+
 /* Application spacing roles. Keep the 4px Tailwind base and protected reader,
  * editor, control and row geometry independent. See docs/SPACING.md. */
 :root {
@@ -899,6 +1033,41 @@ pre.type-code code {
 
 .bn-side-menu [draggable="true"]:active {
   cursor: grabbing !important;
+}
+
+.authoring-menu-add {
+  display: none;
+}
+
+@media (width < 48rem) {
+  [data-studio-canvas] .bn-editor {
+    padding-inline-start: 1.75rem;
+  }
+}
+
+/* Touch layouts carry one square handle and move Add block into the panel.
+ * This includes coarse pointers at desktop widths, where 32px controls would
+ * otherwise miss the touch minimum. */
+@media (width < 48rem), (pointer: coarse) {
+  .authoring-add-button {
+    display: none;
+  }
+
+  .authoring-menu-add {
+    display: inline-flex;
+  }
+
+  .bn-shadcn .bn-side-menu {
+    flex-direction: row;
+    height: 2.75rem;
+    /* BlockNote positions a 30px menu against the first line. */
+    transform: translateY(-7px);
+  }
+
+  .bn-side-menu button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
 }
 
 .bn-suggestion-menu

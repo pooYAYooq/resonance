@@ -99,7 +99,7 @@ export function FeedPostCard({
             href={postHref}
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "shrink-0",
+              "density-target shrink-0",
             )}
           >
             Read

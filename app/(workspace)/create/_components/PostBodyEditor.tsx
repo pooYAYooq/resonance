@@ -14,6 +14,7 @@ import {
   blockTypeSelectItems,
   FormattingToolbar,
   FormattingToolbarController,
+  getFormattingToolbarItems,
   useBlockNoteEditor,
   useCreateBlockNote,
 } from "@blocknote/react";
@@ -106,7 +107,71 @@ export function BodyFormattingToolbar() {
       return [];
     return [{ ...item, props: { level: level as number } }];
   });
-  return <FormattingToolbar blockTypeSelectItems={items} />;
+  const controls = getFormattingToolbarItems(items);
+  const styleKeys = new Set([
+    "boldStyleButton",
+    "italicStyleButton",
+    "underlineStyleButton",
+    "strikeStyleButton",
+  ]);
+  const alignmentKeys = new Set([
+    "textAlignLeftButton",
+    "textAlignCenterButton",
+    "textAlignRightButton",
+  ]);
+  const actionKeys = new Set([
+    "colorStyleButton",
+    "nestBlockButton",
+    "unnestBlockButton",
+    "createLinkButton",
+    "addCommentButton",
+    "addTiptapCommentButton",
+  ]);
+  const groups = [
+    {
+      label: "Block type and file actions",
+      controls: controls.filter(
+        (control) =>
+          !styleKeys.has(String(control.key)) &&
+          !alignmentKeys.has(String(control.key)) &&
+          !actionKeys.has(String(control.key)),
+      ),
+    },
+    {
+      label: "Text styles",
+      controls: controls.filter((control) =>
+        styleKeys.has(String(control.key)),
+      ),
+    },
+    {
+      label: "Alignment",
+      controls: controls.filter((control) =>
+        alignmentKeys.has(String(control.key)),
+      ),
+    },
+    {
+      label: "More formatting",
+      controls: controls.filter((control) =>
+        actionKeys.has(String(control.key)),
+      ),
+    },
+  ];
+
+  return (
+    <FormattingToolbar blockTypeSelectItems={items}>
+      {groups.map((group) => (
+        <div
+          key={group.label}
+          role="group"
+          aria-label={group.label}
+          data-density-toolbar-group
+          className="flex flex-wrap items-center gap-1"
+        >
+          {group.controls}
+        </div>
+      ))}
+    </FormattingToolbar>
+  );
 }
 
 /**
@@ -156,7 +221,7 @@ export function HistoryControls({ resetKey = 0 }: { resetKey?: number }) {
                 type="button"
                 variant="ghost"
                 size="icon-sm"
-                className="w-12"
+                className="density-target w-12"
                 aria-label="Undo"
                 disabled={!canUndo}
                 onClick={() => {
@@ -180,7 +245,7 @@ export function HistoryControls({ resetKey = 0 }: { resetKey?: number }) {
                 type="button"
                 variant="ghost"
                 size="icon-sm"
-                className="w-12"
+                className="density-target w-12"
                 aria-label="Redo"
                 disabled={!canRedo}
                 onClick={() => {

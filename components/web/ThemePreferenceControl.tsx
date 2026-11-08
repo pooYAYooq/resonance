@@ -11,7 +11,7 @@ export function ThemePreferenceControl() {
       <Label htmlFor="appearance">Appearance</Label>
       <select
         id="appearance"
-        className="border-input bg-background ring-offset-background focus-visible:ring-ring h-10 w-full rounded-md border px-3 py-2 type-control outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+        className="density-target border-input bg-background ring-offset-background focus-visible:ring-ring h-10 w-full rounded-md border px-3 py-2 type-control outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         value={theme ?? "system"}
         onChange={(event) => setTheme(event.target.value)}
       >

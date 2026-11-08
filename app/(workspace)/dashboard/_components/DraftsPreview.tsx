@@ -34,7 +34,7 @@ export function DraftsPreview() {
         <h2 id="drafts-preview-title" className="type-section-title">
           Continue Writing
         </h2>
-        <Button asChild variant="ghost" size="sm">
+        <Button asChild variant="ghost" size="sm" className="density-target">
           <Link href="/dashboard/drafts">View all drafts</Link>
         </Button>
       </div>
@@ -44,7 +44,7 @@ export function DraftsPreview() {
           title="No drafts yet"
           description="Start writing and unfinished ideas will appear here."
           action={
-            <Button asChild>
+            <Button asChild className="density-target">
               <Link href="/create">Write a Post</Link>
             </Button>
           }
