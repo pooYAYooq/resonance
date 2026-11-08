@@ -2148,6 +2148,7 @@ function CreateEditor() {
               <Button
                 type="button"
                 variant="outline"
+                className="density-target"
                 onClick={() => {
                   if (isPending) return;
                   focusCoverOnEditRef.current = true;
@@ -2478,6 +2479,7 @@ function CreateEditor() {
                 ref={abandonButtonRef}
                 type="button"
                 variant="ghost"
+                className="density-target"
                 disabled={abandonBlocked}
                 onClick={requestEditorAbandon}
               >
@@ -2489,6 +2491,7 @@ function CreateEditor() {
                 <Button
                   type="button"
                   variant="outline"
+                  className="density-target"
                   disabled={
                     isPending ||
                     Boolean(sessionState.pendingTarget) ||
@@ -2515,7 +2518,7 @@ function CreateEditor() {
                 <Button
                   ref={reviewEntryRef}
                   type="button"
-                  className="aria-disabled:pointer-events-none"
+                  className="density-target aria-disabled:pointer-events-none"
                   aria-disabled={
                     isPending ||
                     Boolean(sessionState.pendingTarget) ||
@@ -2532,7 +2535,7 @@ function CreateEditor() {
                 <Button
                   ref={reviewEntryRef}
                   type="button"
-                  className="aria-disabled:pointer-events-none"
+                  className="density-target aria-disabled:pointer-events-none"
                   aria-disabled={
                     isPending ||
                     Boolean(sessionState.pendingTarget) ||
@@ -2591,7 +2594,7 @@ function UnavailableState({
   return (
     <div className="flex max-w-md flex-col items-center gap-4 text-center">
       <p className="type-body font-medium">{message}</p>
-      <Button type="button" onClick={onRecover}>
+      <Button type="button" className="density-target" onClick={onRecover}>
         {recoveryLabel}
       </Button>
     </div>
@@ -2634,7 +2637,7 @@ function TargetTransitionNotice({
       <Button
         type="button"
         variant="outline"
-        className="border-destructive text-destructive hover:text-destructive"
+        className="density-target border-destructive text-destructive hover:text-destructive"
         onClick={onConfirm}
       >
         Load requested document

@@ -238,7 +238,7 @@ export function NotificationRow({
             <Link
               href={profileHref}
               aria-label={`Open ${displayName}'s profile`}
-              className="shrink-0 self-start rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="density-target density-icon-standard inline-flex shrink-0 self-start items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <UserAvatar
                 userId={notification.actorId}
@@ -357,7 +357,7 @@ export function NotificationRow({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="size-8 rounded-full"
+                  className="density-target density-icon-standard size-8 rounded-full"
                   aria-label={`Actions for notification from ${displayName}`}
                 >
                   <MoreHorizontal aria-hidden="true" className="size-5" />
@@ -370,12 +370,16 @@ export function NotificationRow({
               >
                 <DropdownMenuGroup>
                   {isUnread && (
-                    <DropdownMenuItem onSelect={handleActivate}>
+                    <DropdownMenuItem
+                      className="density-target min-h-9"
+                      onSelect={handleActivate}
+                    >
                       <Check aria-hidden="true" />
                       Mark as read
                     </DropdownMenuItem>
                   )}
                   <DropdownMenuItem
+                    className="density-target min-h-9"
                     variant="destructive"
                     onSelect={() => {
                       handleActivate();
@@ -395,7 +399,7 @@ export function NotificationRow({
         data-testid="notification-desktop"
         className={cn(cardClassName, "hidden sm:block")}
       >
-        <div className="relative flex min-w-0 items-center gap-3">
+        <div className="density-target relative flex min-w-0 items-center gap-3">
           {hasDetails && (
             <button
               type="button"
@@ -412,7 +416,7 @@ export function NotificationRow({
             <Link
               href={profileHref}
               aria-label={`Open ${displayName}'s profile`}
-              className="relative z-10"
+              className="density-target density-icon-standard relative z-10 inline-flex items-center justify-center"
             >
               <UserAvatar
                 userId={notification.actorId}
@@ -475,7 +479,14 @@ export function NotificationRow({
               >
                 {formatShortRelativeTime(notification.createdAt, now)}
               </time>
-              <span className="inline-flex size-4 shrink-0 items-center justify-center">
+              <span
+                className={cn(
+                  "inline-flex shrink-0 items-center justify-center",
+                  notification.type === "follow"
+                    ? "density-target density-icon-standard"
+                    : "size-4",
+                )}
+              >
                 {notification.type === "follow" ? (
                   <button
                     type="button"
@@ -484,7 +495,7 @@ export function NotificationRow({
                     disabled={!isUnread}
                     aria-hidden={!isUnread}
                     className={cn(
-                      "pointer-events-auto relative z-10 inline-flex size-4 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                      "density-target density-icon-standard pointer-events-auto relative z-10 inline-flex size-4 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                       !isUnread && "invisible",
                     )}
                   >
@@ -527,7 +538,7 @@ export function NotificationRow({
             size="icon-sm"
             aria-label="Delete notification"
             title="Delete notification"
-            className="relative z-10 cursor-pointer text-muted-foreground transition-opacity hover:text-destructive focus-visible:text-destructive [@media(hover:hover)]:pointer-events-none [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/notification:pointer-events-auto [@media(hover:hover)]:group-hover/notification:opacity-100 [@media(hover:hover)]:focus-visible:pointer-events-auto [@media(hover:hover)]:focus-visible:opacity-100"
+            className="density-target density-icon-standard relative z-10 cursor-pointer text-muted-foreground transition-opacity hover:text-destructive focus-visible:text-destructive [@media(hover:hover)]:pointer-events-none [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/notification:pointer-events-auto [@media(hover:hover)]:group-hover/notification:opacity-100 [@media(hover:hover)]:focus-visible:pointer-events-auto [@media(hover:hover)]:focus-visible:opacity-100"
             onClick={() => onDelete?.(notification._id)}
           >
             <Trash2 aria-hidden="true" />

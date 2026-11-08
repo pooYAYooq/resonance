@@ -387,7 +387,7 @@ export function UsernameEditor({
           if (!open) setConfirmation(null);
         }}
       >
-        <DialogContent className="gap-dialog-stack p-dialog">
+        <DialogContent className="density-form-controls gap-dialog-stack p-dialog">
           <DialogHeader>
             <DialogTitle>Change your username?</DialogTitle>
             <DialogDescription>

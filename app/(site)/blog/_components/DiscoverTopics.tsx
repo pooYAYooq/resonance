@@ -80,13 +80,15 @@ export async function DiscoverTopics({
                 <Link
                   href={`${buildDiscoverLatestLink()}#blog-results`}
                   aria-label="Clear topic"
-                  className="flex size-6 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="density-target density-icon-standard flex size-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
-                  <X
-                    aria-hidden="true"
-                    className="size-3.5"
-                    strokeWidth={2.5}
-                  />
+                  <span className="flex size-6 items-center justify-center rounded-full bg-muted">
+                    <X
+                      aria-hidden="true"
+                      className="size-3.5"
+                      strokeWidth={2.5}
+                    />
+                  </span>
                 </Link>
               ) : null}
             </span>

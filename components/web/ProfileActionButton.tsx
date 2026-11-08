@@ -63,7 +63,7 @@ export function ProfileActionButton({
         href="/profile/edit"
         className={buttonVariants({
           variant: "outline",
-          className: "space-x-2",
+          className: "density-target space-x-2",
         })}
       >
         <Settings className="size-4" />

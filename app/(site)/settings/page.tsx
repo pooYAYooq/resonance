@@ -71,6 +71,7 @@ export default function SettingsRoute() {
           <Button
             type="button"
             variant="outline"
+            className="density-target"
             onClick={() => {
               if (exit) exit.requestSignOut(() => signOutUser(router));
               else void signOutUser(router);

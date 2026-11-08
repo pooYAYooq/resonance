@@ -80,7 +80,7 @@ export function MobileNavMenu({
       <SheetContent
         side="right"
         aria-describedby={undefined}
-        className="data-[side=right]:w-full data-[side=right]:sm:max-w-none gap-0"
+        className="density-form-controls data-[side=right]:w-full data-[side=right]:sm:max-w-none gap-0"
       >
         <SheetHeader className="h-14 justify-center pr-16">
           <SheetTitle className="text-xl font-extrabold">

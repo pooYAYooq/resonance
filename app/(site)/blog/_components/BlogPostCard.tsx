@@ -74,7 +74,7 @@ export function BlogPostCard({ post, priority = false }: BlogPostCardProps) {
             href={postHref}
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "shrink-0",
+              "density-target shrink-0",
             )}
           >
             Read

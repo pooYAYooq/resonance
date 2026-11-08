@@ -252,6 +252,7 @@ export function NotificationsList({
           <Button
             variant="ghost"
             size="sm"
+            className="density-target min-h-9"
             disabled={expandable.length === 0}
             onClick={handleToggleAll}
           >
@@ -268,7 +269,11 @@ export function NotificationsList({
           variant="ghost"
           size="icon-sm"
           aria-label={expansionLabel}
-          className={header ? "hidden sm:inline-flex" : "hidden"}
+          className={
+            header
+              ? "density-target density-icon-standard hidden sm:inline-flex"
+              : "hidden"
+          }
           disabled={expandable.length === 0}
           onClick={handleToggleAll}
         >
@@ -279,7 +284,7 @@ export function NotificationsList({
             <Button
               variant="ghost"
               size="icon-sm"
-              className="rounded-full"
+              className="density-target density-icon-standard rounded-full"
               aria-label="More notification actions"
             >
               <MoreVertical aria-hidden="true" className="size-6" />
@@ -291,6 +296,7 @@ export function NotificationsList({
           >
             <DropdownMenuGroup>
               <DropdownMenuItem
+                className="density-target min-h-9"
                 disabled={unreadCount === 0 || markAllPending}
                 onSelect={handleMarkAllRead}
               >
@@ -298,6 +304,7 @@ export function NotificationsList({
                 Mark all as read
               </DropdownMenuItem>
               <DropdownMenuItem
+                className="density-target min-h-9"
                 variant="destructive"
                 disabled={counts.total === 0}
                 onSelect={() => setDeleteAllOpen(true)}
@@ -357,7 +364,7 @@ export function NotificationsList({
             icon={Bell}
             title="No notifications yet"
             action={
-              <Button asChild variant="outline">
+              <Button asChild variant="outline" className="density-target">
                 <Link href="/blog">Blog</Link>
               </Button>
             }
@@ -378,7 +385,11 @@ export function NotificationsList({
           tabIndex={-1}
           className="flex justify-center py-4 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          <Button variant="outline" onClick={() => loadMore(12)}>
+          <Button
+            variant="outline"
+            className="density-target"
+            onClick={() => loadMore(12)}
+          >
             Load more
           </Button>
         </div>
@@ -408,7 +419,13 @@ export function NotificationsList({
               className="flex w-[44rem] max-w-full items-center justify-between gap-3 rounded-sm border border-border px-3 py-2 type-supporting"
             >
               <p role="status">Notification deleted</p>
-              <Button autoFocus variant="outline" size="sm" onClick={undo}>
+              <Button
+                autoFocus
+                variant="outline"
+                size="sm"
+                className="density-target min-h-9"
+                onClick={undo}
+              >
                 Undo
               </Button>
             </article>
@@ -426,6 +443,7 @@ export function NotificationsList({
           <div className="flex justify-center py-4">
             <Button
               variant="outline"
+              className="density-target"
               onClick={() => loadMore(12)}
               disabled={listLoading}
             >

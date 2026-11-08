@@ -106,7 +106,7 @@ export function DiscoverSearch({ query }: DiscoverSearchProps) {
               type="button"
               aria-label="Clear search"
               onClick={clearSearch}
-              className="flex size-9 items-center justify-center rounded-none text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="density-target density-icon-standard flex size-9 items-center justify-center rounded-none text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <span className="flex size-6 items-center justify-center rounded-full bg-muted">
                 <X aria-hidden="true" className="size-3.5" strokeWidth={2.5} />

@@ -69,7 +69,10 @@ export async function RecentPostsSection() {
         <div className="mt-section text-center sm:hidden">
           <Link
             href="/blog"
-            className={cn(buttonVariants({ variant: "outline" }))}
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "density-target",
+            )}
           >
             View All Posts
           </Link>

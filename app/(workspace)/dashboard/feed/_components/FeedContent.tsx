@@ -150,7 +150,7 @@ export function FeedContent() {
           description="Follow authors to see their latest posts here."
           // Feed is retention; Blog is the recovery path for authors/topics.
           action={
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" className="density-target">
               <Link href="/blog">Blog</Link>
             </Button>
           }
@@ -192,6 +192,7 @@ export function FeedContent() {
           <Button
             ref={loadMoreRef}
             variant="outline"
+            className="density-target"
             aria-disabled={!page}
             onFocus={() => {
               if (!loadMoreRef.current) return;

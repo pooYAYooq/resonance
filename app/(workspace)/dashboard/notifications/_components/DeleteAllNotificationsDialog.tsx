@@ -90,7 +90,7 @@ function DeleteAllNotificationsDialogBody({
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] gap-dialog-stack overflow-y-auto p-dialog">
+      <AlertDialogContent className="density-form-controls max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] gap-dialog-stack overflow-y-auto p-dialog">
         <AlertDialogHeader className="gap-stack-tight">
           <AlertDialogTitle>Delete all notifications?</AlertDialogTitle>
           <AlertDialogDescription>
@@ -101,7 +101,7 @@ function DeleteAllNotificationsDialogBody({
           {offeredScopes.map((option) => (
             <label
               key={option.value}
-              className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border px-3 py-2 type-supporting"
+              className="density-target flex min-h-9 cursor-pointer items-center justify-between gap-3 rounded-lg border border-border px-3 py-2 type-supporting"
             >
               <span className="flex items-center gap-2">
                 <input

@@ -118,7 +118,7 @@ export function AuthoringExitDialog({
       }}
     >
       <AlertDialogContent
-        className="max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] gap-dialog-stack overflow-y-auto p-dialog data-[size=default]:sm:max-w-2xl"
+        className="density-form-controls max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] gap-dialog-stack overflow-y-auto p-dialog data-[size=default]:sm:max-w-2xl"
         onEscapeKeyDown={(event) => {
           if (pending) event.preventDefault();
         }}

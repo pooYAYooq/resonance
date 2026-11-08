@@ -198,9 +198,9 @@ Source: `docs/PHASE_3A.md` 3A.5.
   content cards, author pages, marketing, Dashboard, forms, standard dialogs
   and comments, preserving reader/editor rhythm and row density; see
   [Spacing](docs/SPACING.md) and [spacing evidence](docs/SPACING_EVIDENCE.md).
-  Density remains the next separate PR; interaction states, component
-  application, and final visual-system verification also remain. V1-21 is
-  In progress.
+  [Density](docs/DENSITY.md) is implemented and verified in this revision; its
+  PR handoff is pending. Broader interaction states and final visual-system
+  verification remain. V1-21 is In progress.
 - V1-21 includes Follow/Following colors and the light-theme observations
   from V1-11: primary button text at 3.12:1 and focus border at 2.96:1.
 - V1-22 retains broader page-state work. Malformed editor-target recovery is

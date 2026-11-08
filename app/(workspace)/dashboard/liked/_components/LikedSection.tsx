@@ -76,7 +76,7 @@ export function LikedSection() {
           title="No liked posts yet"
           description="Like posts that resonate with you and they'll appear here."
           action={
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" className="density-target">
               <Link href="/blog">Explore Blog</Link>
             </Button>
           }
@@ -99,6 +99,7 @@ export function LikedSection() {
         <div className="flex justify-center">
           <Button
             variant="outline"
+            className="density-target"
             onClick={() => loadMore(12)}
             disabled={listLoading}
           >

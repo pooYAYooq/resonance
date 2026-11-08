@@ -1,15 +1,18 @@
 "use client";
 
 import type { Block } from "@blocknote/core";
-import { SideMenuExtension } from "@blocknote/core/extensions";
+import { SideMenuExtension, SuggestionMenu } from "@blocknote/core/extensions";
 import {
-  AddBlockButton,
   SideMenu,
   SideMenuController,
+  getDefaultReactSlashMenuItems,
   useBlockNoteEditor,
   useExtension,
   useExtensionState,
 } from "@blocknote/react";
+import { useCallback, useEffect, useRef } from "react";
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { BlockHandleMenu, type BlockHandleEditor } from "./BlockHandleMenu";
 
 /**
@@ -28,7 +31,28 @@ const HEADING_SIDE_MENU_OFFSET: Record<number, number> = {
   6: 13.5, // 0.875rem x 1.5
 };
 
-export function AuthoringDragHandle() {
+export function getBlockSiblings(
+  blocks: Block[],
+  id: string,
+): Block[] | undefined {
+  if (blocks.some((candidate) => candidate.id === id)) return blocks;
+  for (const candidate of blocks) {
+    const nested = getBlockSiblings(
+      Array.isArray(candidate.children) ? (candidate.children as Block[]) : [],
+      id,
+    );
+    if (nested) return nested;
+  }
+  return undefined;
+}
+
+export function AuthoringDragHandle({
+  onInteractionChange,
+  onChooseBlock,
+}: {
+  onInteractionChange?: (kind: "popover" | "drag", active: boolean) => void;
+  onChooseBlock?: (action: () => void) => void;
+}) {
   const editor = useBlockNoteEditor();
   const sideMenu = useExtension(SideMenuExtension, { editor });
   const block = useExtensionState(SideMenuExtension, {
@@ -38,21 +62,146 @@ export function AuthoringDragHandle() {
 
   if (!block) return null;
 
+  const siblings = Array.isArray(editor.document)
+    ? getBlockSiblings(editor.document, block.id)
+    : undefined;
+  const index = siblings
+    ? siblings.findIndex((candidate) => candidate.id === block.id)
+    : -1;
+
   return (
     <BlockHandleMenu
       editor={editor as unknown as BlockHandleEditor}
       block={block as unknown as Block}
+      canMoveDown={Boolean(
+        siblings && index >= 0 && index < siblings.length - 1,
+      )}
+      canMoveUp={index > 0}
       sideMenu={sideMenu}
+      onInteractionChange={onInteractionChange}
+      blockChoices={
+        onChooseBlock ? getDefaultReactSlashMenuItems(editor) : undefined
+      }
+      onChooseBlock={onChooseBlock}
     />
   );
 }
 
 export function AuthoringSideMenu() {
+  const editor = useBlockNoteEditor();
+  const interaction = useRef({ popover: false, drag: false, press: false });
+  const pointerInside = useRef(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sideMenu = useExtension(SideMenuExtension, { editor });
+  const suggestionMenu = useExtension(SuggestionMenu, { editor });
+  const block = useExtensionState(SideMenuExtension, {
+    editor,
+    selector: (state) => state?.block,
+  });
+  const addBlock = () => {
+    const target = block && editor.getBlock(block.id);
+    if (!target) return;
+    const empty = Array.isArray(target.content) && target.content.length === 0;
+    const next = empty
+      ? target
+      : editor.insertBlocks([{ type: "paragraph" }], target, "after")[0];
+    if (!next) return;
+    editor.setTextCursorPosition(next);
+    suggestionMenu.openSuggestionMenu("/");
+  };
+  const syncMenu = useCallback(() => {
+    if (!menuRef.current?.isConnected) return;
+    if (
+      pointerInside.current ||
+      interaction.current.popover ||
+      interaction.current.drag ||
+      interaction.current.press ||
+      menuRef.current?.contains(document.activeElement)
+    )
+      sideMenu.freezeMenu();
+    else sideMenu.unfreezeMenu();
+  }, [sideMenu]);
+
+  useEffect(() => {
+    const release = () => {
+      if (!interaction.current.press) return;
+      if (pressTimer.current) clearTimeout(pressTimer.current);
+      pressTimer.current = setTimeout(() => {
+        interaction.current.press = false;
+        syncMenu();
+      }, 200);
+    };
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    return () => {
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+      if (pressTimer.current) clearTimeout(pressTimer.current);
+    };
+  }, [syncMenu]);
+
   return (
-    <SideMenu>
-      <AddBlockButton />
-      <AuthoringDragHandle />
-    </SideMenu>
+    <div
+      ref={menuRef}
+      onPointerDownCapture={() => {
+        if (pressTimer.current) clearTimeout(pressTimer.current);
+        interaction.current.press = true;
+        syncMenu();
+      }}
+      onPointerEnter={() => {
+        pointerInside.current = true;
+        syncMenu();
+      }}
+      onPointerLeave={() => {
+        pointerInside.current = false;
+        // Touch pointerleave can precede the click that opens the popover.
+        setTimeout(syncMenu, 0);
+      }}
+      onFocus={() => syncMenu()}
+      onBlur={() => {
+        setTimeout(syncMenu, 0);
+      }}
+    >
+      <SideMenu>
+        {block && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Add block"
+            className="authoring-add-button"
+            onClick={addBlock}
+          >
+            <Plus className="size-4" aria-hidden="true" />
+          </Button>
+        )}
+        <AuthoringDragHandle
+          onChooseBlock={(action) => {
+            const target = block && editor.getBlock(block.id);
+            if (!target) return;
+            const empty =
+              Array.isArray(target.content) && target.content.length === 0;
+            const next = empty
+              ? target
+              : editor.insertBlocks(
+                  [{ type: "paragraph" }],
+                  target,
+                  "after",
+                )[0];
+            if (!next) return;
+            editor.setTextCursorPosition(next);
+            action();
+            editor.focus();
+          }}
+          onInteractionChange={(kind, active) => {
+            interaction.current[kind] = active;
+            if (active) syncMenu();
+            else setTimeout(syncMenu, 0);
+          }}
+        />
+      </SideMenu>
+    </div>
   );
 }
 
@@ -63,6 +212,23 @@ export function AuthoringSideMenu() {
  */
 export function AuthoringSideMenuController() {
   const editor = useBlockNoteEditor();
+  useEffect(() => {
+    const element = editor.domElement;
+    if (!element) return;
+    const revealOnTouch = (event: PointerEvent) => {
+      if (event.pointerType !== "touch" || !(event.target instanceof Element))
+        return;
+      event.target.dispatchEvent(
+        new MouseEvent("mousemove", {
+          bubbles: true,
+          clientX: event.clientX,
+          clientY: event.clientY,
+        }),
+      );
+    };
+    element.addEventListener("pointerup", revealOnTouch);
+    return () => element.removeEventListener("pointerup", revealOnTouch);
+  }, [editor]);
   const block = useExtensionState(SideMenuExtension, {
     editor,
     selector: (state) => state?.block,

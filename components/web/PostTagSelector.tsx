@@ -69,7 +69,7 @@ export function PostTagSelector({ value, onChange }: PostTagSelectorProps) {
         {POST_TAGS.map((tag) => (
           <label
             key={tag}
-            className="flex cursor-pointer select-none items-center gap-2 rounded-md border border-transparent px-2.5 py-1.5 type-body transition-colors hover:bg-accent has-data-[state=checked]:border-border has-data-[state=checked]:bg-muted"
+            className="density-target flex cursor-pointer select-none items-center gap-2 rounded-md border border-transparent px-2.5 py-1.5 type-body transition-colors hover:bg-accent has-data-[state=checked]:border-border has-data-[state=checked]:bg-muted"
           >
             <Checkbox
               className="data-[state=unchecked]:border-muted-foreground"

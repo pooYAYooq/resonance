@@ -107,6 +107,7 @@ export function BlogPostList({ mode }: BlogPostListProps) {
         {status === "CanLoadMore" || status === "LoadingMore" ? (
           <Button
             variant="outline"
+            className="density-target"
             onClick={() => {
               if (status === "LoadingMore") return;
               loadMore(12);

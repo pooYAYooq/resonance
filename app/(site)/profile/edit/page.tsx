@@ -124,7 +124,7 @@ export default function EditProfileRoute() {
     <div className="mx-auto w-full max-w-190 py-page-block-md sm:py-page-block-lg flex flex-col gap-section">
       <header className="flex flex-col gap-stack border-b pb-subsection">
         <Link
-          className="inline-flex w-fit items-center gap-2 rounded-sm py-1 type-control text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          className="density-target inline-flex min-h-9 w-fit items-center gap-2 rounded-sm py-1 type-control text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
           href={
             editorProfile.username
               ? buildProfilePath(editorProfile.username)
@@ -143,7 +143,7 @@ export default function EditProfileRoute() {
           </div>
           <Button
             type="button"
-            className="cursor-pointer px-6 aria-disabled:cursor-default aria-disabled:opacity-50"
+            className="density-target cursor-pointer px-6 aria-disabled:cursor-default aria-disabled:opacity-50"
             aria-disabled={!canSave || savePending}
             variant="secondary"
             onClick={() => {
@@ -165,7 +165,7 @@ export default function EditProfileRoute() {
       <div className="flex flex-col gap-section">
         <section
           aria-label="Username settings"
-          className="min-w-0 spacing-form"
+          className="density-form-controls min-w-0 spacing-form"
         >
           <UsernameEditor
             key={editorProfile.userId}

@@ -73,7 +73,7 @@ export function CommentComposer({
       {isAuthenticated ? (
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="spacing-form flex flex-col gap-form"
+          className="spacing-form density-form-controls flex flex-col gap-form"
         >
           <Controller
             name="body"

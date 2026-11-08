@@ -154,6 +154,7 @@ export function AuthorShowcase({
                 key={visibleCount}
                 type="button"
                 variant="outline"
+                className="density-target"
                 onClick={reveal}
               >
                 More of my work

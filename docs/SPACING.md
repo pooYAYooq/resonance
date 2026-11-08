@@ -89,10 +89,10 @@ These contracts are independent of the general interface scale:
 - Editor: `DocumentStudio.tsx` and studio CSS retain the 808px document frame,
   54px canvas gutters, 40px large outer inset and 20/28/40px editing gaps.
   BlockNote's canvas, controls, menus and media forms keep their compact rhythm.
-- List density: collection/management/notification/comment rows retain their
-  existing padding and row gaps. This includes 20px mobile management-row
-  padding, 6px collection metadata gaps, and notification 2px offsets and
-  52px detail indentation. Controls and toolbars retain current heights.
+- Density: collection, notification and comment relationships retain their
+  deliberate spacing, including 6px collection metadata gaps, notification
+  2px offsets and 52px detail indentation. Management rows and control heights
+  follow the developing [density rules](DENSITY.md).
 - Navigation: Navbar retains its 12px smallest gutter and 10px vertical inset;
   MobileNavMenu/WorkspaceSidebar/AccountMenu retain optical offsets (including
   8.5px, 11px, 5.25px and 2.5px), 20px group gaps, 2px workspace row gaps and

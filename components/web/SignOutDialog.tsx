@@ -42,7 +42,7 @@ export function SignOutDialog({
       }}
     >
       <AlertDialogContent
-        className="gap-dialog-stack p-dialog"
+        className="density-form-controls gap-dialog-stack p-dialog"
         onEscapeKeyDown={(event) => {
           if (pending) event.preventDefault();
         }}

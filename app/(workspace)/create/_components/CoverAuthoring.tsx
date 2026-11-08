@@ -29,7 +29,7 @@ type CoverAuthoringProps = {
 };
 
 const ACTION_BUTTON_CLASS =
-  "cursor-pointer hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent";
+  "density-target cursor-pointer hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent";
 
 /**
  * The cover picker above the title: an empty dropzone, a live published-ratio

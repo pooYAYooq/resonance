@@ -38,7 +38,7 @@ export function PublishedPreview() {
         <h2 id="published-preview-title" className="type-section-title">
           My Posts
         </h2>
-        <Button asChild variant="ghost" size="sm">
+        <Button asChild variant="ghost" size="sm" className="density-target">
           <Link href="/dashboard/published">View My Posts</Link>
         </Button>
       </div>
@@ -48,7 +48,7 @@ export function PublishedPreview() {
           title="No published posts yet"
           description="Publish a draft or start a new post to share your work."
           action={
-            <Button asChild>
+            <Button asChild className="density-target">
               <Link href="/create">Write a Post</Link>
             </Button>
           }

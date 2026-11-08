@@ -120,12 +120,12 @@ export function PublishedSection() {
           description="Publish a draft or start a new post to share your work."
           action={
             <div className="flex flex-wrap justify-center gap-2">
-              <Button asChild>
+              <Button asChild className="density-target">
                 <Link ref={recoveryLink} href="/create">
                   Write a Post
                 </Link>
               </Button>
-              <Button asChild variant="outline">
+              <Button asChild variant="outline" className="density-target">
                 <Link href="/dashboard/drafts">View Drafts</Link>
               </Button>
             </div>
@@ -161,6 +161,7 @@ export function PublishedSection() {
         <div className="flex justify-center">
           <Button
             variant="outline"
+            className="density-target"
             onClick={() => loadMore(12)}
             disabled={listLoading}
           >

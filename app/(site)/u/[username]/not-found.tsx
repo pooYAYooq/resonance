@@ -9,6 +9,7 @@
 import { BookOpen } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export default function NotFound() {
   return (
@@ -21,7 +22,10 @@ export default function NotFound() {
       <p className="text-muted-foreground mb-8">
         The profile you are looking for does not exist.
       </p>
-      <Link href="/blog" className={buttonVariants({ variant: "outline" })}>
+      <Link
+        href="/blog"
+        className={cn(buttonVariants({ variant: "outline" }), "density-target")}
+      >
         Back to blog
       </Link>
     </div>

@@ -27,6 +27,7 @@ import { AuthorPostCard } from "@/components/web/AuthorPostCard";
 import { EmptyState } from "@/components/web/EmptyState";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useListFocusRestore } from "@/lib/use-list-focus-restore";
+import { cn } from "@/lib/utils";
 import { buildProfilePath } from "@/lib/username";
 import { CatalogueQueryBoundary } from "./CatalogueQueryBoundary";
 
@@ -128,7 +129,10 @@ function AuthorPostList({ userId, username }: AuthorCatalogueProps) {
             username === null ? null : (
               <Link
                 href={buildProfilePath(username)}
-                className={buttonVariants({ variant: "outline" })}
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "density-target",
+                )}
               >
                 <ArrowLeft aria-hidden="true" />
                 Back to profile
@@ -146,7 +150,7 @@ function AuthorPostList({ userId, username }: AuthorCatalogueProps) {
             // Keep the in-flight control focusable: native disabling blurs it
             // before the appended-page restore can use its tracked position.
             aria-disabled={status === "LoadingMore"}
-            className="aria-disabled:opacity-50"
+            className="density-target aria-disabled:opacity-50"
             onClick={() => {
               if (status === "LoadingMore") return;
               loadMore(PAGE_SIZE);

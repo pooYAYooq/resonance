@@ -105,7 +105,10 @@ function SignUpForm() {
         className="surface-panel max-sm:overflow-visible max-sm:rounded-none max-sm:bg-transparent max-sm:py-0 max-sm:shadow-none max-sm:ring-0"
       >
         <CardContent className="max-sm:px-0">
-          <form className="spacing-form" onSubmit={form.handleSubmit(onSubmit)}>
+          <form
+            className="spacing-form density-form-controls"
+            onSubmit={form.handleSubmit(onSubmit)}
+          >
             <FieldGroup data-spacing-group>
               <Controller
                 name="name"

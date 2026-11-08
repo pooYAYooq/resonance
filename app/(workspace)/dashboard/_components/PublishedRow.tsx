@@ -46,7 +46,7 @@ export function PublishedRow({
       data-surface-layout="management"
       aria-label={post.title}
       aria-busy={deleting}
-      className="surface-card overflow-hidden rounded-sm border bg-card sm:grid sm:min-w-0 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-start sm:gap-x-4 sm:gap-y-1 sm:overflow-visible sm:rounded-none sm:border-x-0 sm:border-t-0 sm:bg-transparent sm:p-5 sm:transition-colors sm:last:border-b-0 sm:hover:bg-muted sm:focus-within:bg-muted lg:grid-cols-[11rem_minmax(0,1fr)_12rem] lg:items-center"
+      className="surface-card overflow-hidden rounded-sm border bg-card sm:grid sm:min-w-0 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-start sm:gap-x-4 sm:gap-y-1 sm:overflow-visible sm:rounded-none sm:border-x-0 sm:border-t-0 sm:bg-transparent sm:px-5 sm:py-4 sm:transition-colors sm:last:border-b-0 sm:hover:bg-muted sm:focus-within:bg-muted lg:grid-cols-[11rem_minmax(0,1fr)_12rem] lg:items-center"
     >
       <h2 className="truncate px-4 pt-4 type-card-title sm:col-start-2 sm:row-start-1 sm:px-0 sm:pt-0">
         <Link
@@ -138,7 +138,7 @@ export function PublishedRow({
             asChild
             variant="ghost"
             size="sm"
-            className="min-h-11 flex-1 rounded-none hover:bg-transparent! hover:text-management-edit sm:min-h-8 sm:flex-none sm:rounded-md"
+            className="density-target min-h-11 flex-1 rounded-none hover:bg-transparent! hover:text-management-edit sm:min-h-8 sm:flex-none sm:rounded-md"
           >
             <Link
               ref={editLinkRef}
@@ -154,7 +154,7 @@ export function PublishedRow({
             type="button"
             variant="ghost"
             size="sm"
-            className="min-h-11 flex-1 cursor-pointer rounded-none hover:bg-transparent! hover:text-destructive sm:min-h-8 sm:flex-none sm:rounded-md"
+            className="density-target min-h-11 flex-1 cursor-pointer rounded-none hover:bg-transparent! hover:text-destructive sm:min-h-8 sm:flex-none sm:rounded-md"
             disabled={deleting}
             onClick={onDeleteAction}
             aria-label={`Delete ${post.title}`}
