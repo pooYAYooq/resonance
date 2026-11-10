@@ -1,10 +1,12 @@
 "use client";
 
+import { WorkspaceLoading } from "@/app/(workspace)/_components/WorkspaceLoading";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useConvexAuth, useQuery } from "convex/react";
-import { Loader2, Rss } from "lucide-react";
+import { Rss } from "lucide-react";
 import { api } from "@/convex/_generated/api";
 import type { Doc } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
@@ -128,11 +130,7 @@ export function FeedContent() {
   });
 
   if (isLoading || !isAuthenticated || (!page && cursor === null)) {
-    return (
-      <div className="flex justify-center py-12">
-        <Loader2 className="size-8 animate-spin text-muted-foreground" />
-      </div>
-    );
+    return <WorkspaceLoading label="Loading feed" variant="cards" />;
   }
 
   const uniquePosts = Array.from(

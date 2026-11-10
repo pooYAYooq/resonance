@@ -1,5 +1,7 @@
 "use client";
 
+import { WorkspaceLoading } from "@/app/(workspace)/_components/WorkspaceLoading";
+
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useConvexAuth, usePaginatedQuery, useQuery } from "convex/react";
@@ -54,23 +56,11 @@ export function SavedSection() {
   );
 
   if (isLoading || !isAuthenticated || userLoading) {
-    return (
-      <div className="flex justify-center py-12">
-        <div role="status" aria-label="Loading saved posts">
-          <Loader2 className="size-8 animate-spin text-muted-foreground" />
-        </div>
-      </div>
-    );
+    return <WorkspaceLoading label="Loading saved posts" variant="cards" />;
   }
 
   if (listLoading && results.length === 0) {
-    return (
-      <div className="flex justify-center py-12">
-        <div role="status" aria-label="Loading saved posts">
-          <Loader2 className="size-8 animate-spin text-muted-foreground" />
-        </div>
-      </div>
-    );
+    return <WorkspaceLoading label="Loading saved posts" variant="cards" />;
   }
 
   if (!listLoading && results.length === 0 && status === "Exhausted") {

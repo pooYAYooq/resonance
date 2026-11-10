@@ -2,7 +2,7 @@
  * Client component for the authenticated, paginated notifications list.
  *
  * Mirrors `ReadingListContent`'s pattern:
- *  - `useConvexAuth` gate: loading spinner while auth is resolving,
+ *  - `useConvexAuth` gate: loading placeholders while auth is resolving,
  *    redirect to `/auth/login` when not authenticated.
  *  - `usePaginatedQuery(api.notifications.getNotifications)` for the
  *    "Load More" affordance.
@@ -27,6 +27,8 @@
  */
 
 "use client";
+
+import { WorkspaceLoading } from "@/app/(workspace)/_components/WorkspaceLoading";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
@@ -331,9 +333,7 @@ export function NotificationsList({
     return (
       <div className={header ? "space-y-stack" : "space-y-2"}>
         {header ? toolbar : null}
-        <div className="py-12 flex justify-center">
-          <Loader2 className="animate-spin size-8 text-muted-foreground" />
-        </div>
+        <WorkspaceLoading label="Loading notifications" />
       </div>
     );
   }
@@ -342,9 +342,7 @@ export function NotificationsList({
     return (
       <div className={header ? "space-y-stack" : "space-y-2"}>
         {header ? toolbar : null}
-        <div className="py-12 flex justify-center">
-          <Loader2 className="animate-spin size-8 text-muted-foreground" />
-        </div>
+        <WorkspaceLoading label="Loading notifications" />
       </div>
     );
   }

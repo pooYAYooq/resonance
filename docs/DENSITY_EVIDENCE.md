@@ -206,7 +206,7 @@ the hidden-and-frozen state.
 
 ## Final checks, 2026-11-08
 
-On the current uncommitted `feat/visual-density` revision, the individual
+At the `feat/visual-density` checkpoint, the individual
 checks passed: `pnpm check:artifacts`, `pnpm test:tooling` (17 tests),
 `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm test:ci` (915 tests),
 `pnpm test:component` (119 files, 1216 tests on the isolated rerun),
@@ -262,15 +262,15 @@ viewport, then a 390 x 500 short viewport. Results:
   1280px with a coarse pointer, the touch toolbar appeared and the side menu
   stayed hidden. No page errors were raised in either pass.
 
-Physical Android/iOS software-keyboard behavior, the native selection menu and
-screen-reader use were not exercised. The viewport offset is wired to
-`visualViewport`, but a real keyboard transition remains a device check. These
-checks isolated the editor in a temporary route rather than the authenticated
-Create page; the studio header and page-level scrolling were not re-measured
-with the toolbar.
+This earlier pass did not exercise a physical software keyboard, native
+selection menu, or screen reader. It isolated the editor in a temporary route
+rather than the authenticated Create page. Later Android phone observations
+and the accepted device-check decisions are recorded in
+[interaction evidence](INTERACTION_STATES_EVIDENCE.md#android-phone-follow-up-after-upgrade).
 
-## Still required
+## Current verification limits
 
-Desktop density implementation verification remains complete; physical-device
-touch and keyboard checks for the touch toolbar remain recorded gaps. PR handoff
-awaits PK's Git approvals. The other UI/UX issues PK raised are outside this PR.
+Desktop density implementation verification remains complete. The touch editor
+has partial Android phone coverage; remaining device and screen-reader gaps and
+PK's decision to proceed are recorded in
+[interaction evidence](INTERACTION_STATES_EVIDENCE.md#device-acceptance-decision).

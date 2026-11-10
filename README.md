@@ -129,13 +129,17 @@ app/
   fonts/                      # JetBrainsMono Nerd Font Propo WOFF2, OFL license, provenance
   (workspace)/                # Authenticated workspace: sidebar at md+, site Navbar below md; no Footer
     layout.tsx                # WorkspaceShell auth boundary and responsive navigation chrome
+    _components/WorkspaceLoading.tsx # Accessible row, card, and metric loading placeholders
     create/
       layout.tsx              # Metadata-only child layout
       page.tsx                # New, draft, and published-edit writing modes
       _components/
         PostBodyEditor.tsx    # Browser-only standard BlockNote adapter (ssr:false); uses the shared upload hook
+        BodyFormattingToolbar.tsx # Shared formatting controls and H2-H6 filter
         AuthoringSideMenu.tsx # Drag-safe block side menu; click-only handle menu over a Radix popover
         BlockHandleMenu.tsx   # Handle menu body; kept off the "use client" entry file
+        MobileEditorToolbar.tsx # Touch bottom toolbar and keyboard viewport handling
+        MobileEditorPanels.tsx # Shared bounded Insert/Format/actions/colour panel bodies
         CoverAuthoring.tsx    # Cover dropzone and published-ratio 16:9 preview above the title, with replace/remove recovery
         MediaAuthoring.tsx    # Details-level inline media status, thumbnails or glyphs, and replace/remove recovery
         ReviewSurface.tsx     # Frozen read-only review preview; the studio header owns Back and Publish/Update

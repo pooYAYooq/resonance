@@ -207,13 +207,15 @@ describe("NotificationsList", () => {
     expect(usePaginatedQueryArgsMock).toHaveBeenCalledWith("skip");
   });
 
-  it("shows a loading spinner while auth is resolving", () => {
+  it("shows a loading placeholder while auth is resolving", () => {
     useConvexAuthState.mockReturnValue({
       isAuthenticated: false,
       isLoading: true,
     });
-    const { container } = render(<NotificationsList />);
-    expect(container.querySelector(".animate-spin")).toBeInTheDocument();
+    render(<NotificationsList />);
+    expect(
+      screen.getByRole("status", { name: "Loading notifications" }),
+    ).toBeInTheDocument();
     expect(pushMock).not.toHaveBeenCalled();
   });
 
@@ -230,7 +232,7 @@ describe("NotificationsList", () => {
     expect(useMutationMocks.markRead).not.toHaveBeenCalled();
   });
 
-  it("shows a loading spinner while the first page is loading", () => {
+  it("shows a loading placeholder while the first page is loading", () => {
     useConvexAuthState.mockReturnValue({
       isAuthenticated: true,
       isLoading: false,
@@ -241,8 +243,10 @@ describe("NotificationsList", () => {
       loadMore: vi.fn(),
       isLoading: true,
     });
-    const { container } = render(<NotificationsList />);
-    expect(container.querySelector(".animate-spin")).toBeInTheDocument();
+    render(<NotificationsList />);
+    expect(
+      screen.getByRole("status", { name: "Loading notifications" }),
+    ).toBeInTheDocument();
   });
 
   it("renders the empty state when authenticated with no notifications", () => {

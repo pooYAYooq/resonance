@@ -49,7 +49,14 @@ describe("DraftsPreview", () => {
 
     render(<DraftsPreview />);
 
-    expect(screen.getByRole("status")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Continue Writing" }),
+    ).toBeInTheDocument();
+    expect(
+      screen
+        .getByRole("status", { name: "Loading drafts" })
+        .querySelectorAll('[data-slot="skeleton"]').length,
+    ).toBeGreaterThan(0);
     expect(paginatedArgs).toHaveBeenCalledWith({});
   });
 

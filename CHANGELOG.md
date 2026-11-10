@@ -12,6 +12,10 @@ work is tracked in `ROADMAP.md`.
 
 ### Added
 
+- A touch writing toolbar provides block insertion, formatting, colours, and
+  block actions above the mobile keyboard. Interaction states and page-entry
+  motion now follow shared treatments, with reduced-motion support.
+
 - Author profile selected work now opens with a featured gallery card on
   desktop, followed by smaller tiles, with concise published dates, tags on the
   feature, and length-aware two-line titles. Below `lg` every card uses the same

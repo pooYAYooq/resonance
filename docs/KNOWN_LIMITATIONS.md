@@ -7,6 +7,10 @@ evidence resolves them. The previous detailed delivery history remains in
 
 ## Accessibility and responsive behavior
 
+- The revised workspace page-entry motion passed PK's visual review in light
+  and dark themes, but the complete reduced-motion visual review remains
+  unverified. PK agreed to proceed with this gap recorded; see
+  [interaction evidence](INTERACTION_STATES_EVIDENCE.md).
 - The signed-in mobile drawer and sidebar toggle passed focused touch-emulated
   Chromium checks, but a full keyboard and theme matrix and physical-device
   acceptance remain unverified. Browser and component checks are recorded in
@@ -31,6 +35,10 @@ evidence resolves them. The previous detailed delivery history remains in
 - Shared navigation corrected earlier narrow-layout overflow. The separate
   signed-out responsive acceptance at 320/375 remains unverified under V1-23;
   keyboard evidence does not close the broader responsive item.
+- Home and reader routes use separate layouts, so their Navbar remounts when
+  crossing route groups and can lose focus or transient menu state. A shared
+  public parent layout is the next planned unit after interaction states; see
+  [the roadmap](../ROADMAP.md#visual-system-and-responsive-polish).
 - Management pending/error/retry and empty-state deletion were component-tested
   rather than browser fault-injected. Draft pagination also had only automated
   coverage because there were insufficient drafts during its acceptance pass.
@@ -94,6 +102,11 @@ evidence resolves them. The previous detailed delivery history remains in
   BlockNote exposes no drop hook, so save-time validation handles that path.
 - The installed side-handle menu has no separate "Turn into" surface. A
   custom drag-safe adapter replaces the menu that opened on mousedown.
+- The touch writing toolbar and its panels were checked in touch-emulated
+  Chromium and partially on PK's Android phone. The complete Android/iOS
+  software-keyboard transition and native selection matrix, and screen-reader
+  use, remain unverified; see
+  [density evidence](DENSITY_EVIDENCE.md#touch-writing-toolbar-2026-11-09).
 - An untouched new post can briefly count as dirty because the default empty
   paragraph differs from the empty-block baseline. Empty recovery snapshots
   are suppressed, but a blank target switch may show a transition notice.
@@ -130,6 +143,11 @@ evidence resolves them. The previous detailed delivery history remains in
 
 ## Engineering and verification
 
+- Repeated workspace navigation can show loading skeletons on each visit in the
+  development server, as observed by PK. The frequency and duration in a
+  production build, and whether caching or prefetching would help, have not
+  been measured. Review later as performance polish; this is not a blocker for
+  the interaction-states PR.
 - No general stored-data migration process exists for this undeployed app.
   A large existing deployment would need a staged rollout before new indexed
   callers. The notification retention index was backfilled by Convex and

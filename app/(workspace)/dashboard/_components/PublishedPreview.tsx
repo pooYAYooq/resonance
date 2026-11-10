@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePaginatedQuery, useQuery } from "convex/react";
-import { Loader2, Newspaper } from "lucide-react";
+import { Newspaper } from "lucide-react";
+import { WorkspaceLoading } from "@/app/(workspace)/_components/WorkspaceLoading";
 import { api } from "@/convex/_generated/api";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/web/EmptyState";
@@ -17,18 +18,6 @@ export function PublishedPreview() {
     { initialNumItems: DASHBOARD_PREVIEW_LIMIT },
   );
 
-  if (!currentUser || (listLoading && results.length === 0)) {
-    return (
-      <div
-        className="flex justify-center py-8"
-        role="status"
-        aria-label="Loading published posts"
-      >
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
-
   return (
     <section
       aria-labelledby="published-preview-title"
@@ -42,7 +31,9 @@ export function PublishedPreview() {
           <Link href="/dashboard/published">View My Posts</Link>
         </Button>
       </div>
-      {results.length === 0 ? (
+      {!currentUser || (listLoading && results.length === 0) ? (
+        <WorkspaceLoading label="Loading published posts" variant="cards" />
+      ) : results.length === 0 ? (
         <EmptyState
           icon={Newspaper}
           title="No published posts yet"

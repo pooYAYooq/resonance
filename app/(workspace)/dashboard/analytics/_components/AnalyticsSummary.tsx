@@ -1,8 +1,9 @@
 "use client";
 
+import { WorkspaceLoading } from "@/app/(workspace)/_components/WorkspaceLoading";
+
 import { useEffect, useState } from "react";
 import { useQuery } from "convex/react";
-import { Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { api } from "@/convex/_generated/api";
 import { FollowerGrowthChart } from "./FollowerGrowthChart";
@@ -28,13 +29,15 @@ export function AnalyticsSummary() {
 
   if (summary === undefined) {
     return (
-      <div
-        className="flex justify-center py-8"
-        role="status"
-        aria-label="Loading analytics"
+      <section
+        aria-labelledby="analytics-title"
+        className="flex flex-col gap-4"
       >
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
-      </div>
+        <h2 id="analytics-title" className="type-section-title">
+          Analytics
+        </h2>
+        <WorkspaceLoading label="Loading analytics" variant="metrics" />
+      </section>
     );
   }
 

@@ -94,8 +94,8 @@ Before and after focus measurements for representative controls:
 - `pnpm check:artifacts`, `pnpm lint`, and `pnpm exec tsc --noEmit` passed.
 - The full `pnpm test:component` suite passed 1216 of 1216 tests across 119
   files at the interaction-state checkpoint. The touch editor run below records
-  the current 1239 of 1239 tests across 123 files. No checks or tests were
-  skipped.
+  an earlier 1239 of 1239 tests across 123 files. The final automated
+  verification below records the latest run.
 
 ## Touch editor toolbar and panels
 
@@ -213,9 +213,10 @@ this document remain evidence for the revisions on which they were made.
   Responsive Blog filter behavior and its focus return are covered by existing
   component tests.
 - Page-entry motion is implemented and browser-checked in Chromium. The
-  authenticated workspace repeat and PK's both-theme/reduced-motion review
-  remain open. Physical-device editor behavior remains a recorded gap rather
-  than a passing check.
+  complete reduced-motion visual review remains unverified; PK approved
+  proceeding with that gap. PK later approved the light and dark workspace
+  motion. Physical-device editor behavior remains a recorded gap rather than
+  a passing check.
 
 ### Review follow-up
 
@@ -280,7 +281,7 @@ reliably reproduce the flash, so its cause and the change that resolved the
 observed symptom are not established. Recheck if flashing returns or changes
 are made to editor loading, focus, or page-entry motion.
 
-### Current pre-build checks
+### Earlier pre-build checks
 
 On the working tree after the BlockNote 0.57 integration and before the
 multi-block movement review fix, `pnpm check:artifacts`, `pnpm test:tooling` (27 tests),
@@ -321,9 +322,28 @@ passed as recorded below. PK confirmed the workspace motion passed visual review
 themes. The complete reduced-motion visual review remains unverified; PK
 agreed to proceed with that gap recorded.
 
+### Workspace loading placeholders
+
+Following PK's comparison with Blog, the dashboard previews, drafts,
+published posts, saved and liked collections, feed, notifications and analytics
+use labelled loading placeholders shaped for their content. Dashboard preview
+headings remain visible while loading. Placeholder pulse is disabled by reduced
+motion. Authentication and action-specific loading remain separate. Nine
+focused component files passed 152 tests, the full component suite passed
+1,258 tests, and lint and typechecking passed. A subsequent adjustment to the
+metric placeholder count was verified by the targeted analytics and preview
+tests. These checks do not establish the visual result or timing on a physical
+device. PK reported that the loading treatment seems okay after trying it.
 
 ### Device acceptance decision
 
 PK chose to proceed without iOS, physical-keyboard-on-touch-device, and
 screen-reader checks. Those checks were not performed and are not required for
 this PR handoff. The Android checks reported above remain the device evidence.
+
+### Final automated verification
+
+After the workspace loading changes, artifact checks, tooling (27 tests), lint,
+typechecking, CI tests (915 tests), component tests (1,258 tests), formatting,
+and `git diff --check` passed. With the Next.js dev server stopped, the
+production build passed.

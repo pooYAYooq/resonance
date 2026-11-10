@@ -45,6 +45,7 @@ resonance/
 │   ├── fonts/                  # JetBrainsMono Nerd Font Propo WOFF2 + OFL text
 │   ├── (workspace)/            # Authenticated author workspace; no global Footer
 │   │   ├── layout.tsx          # WorkspaceShell auth boundary: sidebar at md+, site Navbar below md
+│   │   ├── _components/WorkspaceLoading.tsx # Shared workspace loading placeholders
 │   │   ├── create/
 │   │   │   ├── layout.tsx      # Metadata-only child layout.
 │   │   │   ├── page.tsx        # New, draft, and published-edit writing modes.
@@ -671,6 +672,10 @@ app/
                         Auth pages are deliberately isolated so there is
                         no visual chrome distracting from the form.
 ```
+
+Workspace lists and previews share `WorkspaceLoading`, which reserves space for
+rows, cards, or metrics while retaining a labelled loading status. Animation is
+disabled for reduced motion. Authentication and action loading remain separate.
 
 Page-specific components that only one route uses live next to that route in
 a `_components/` folder (e.g. `app/(marketing)/_components/` for the landing
