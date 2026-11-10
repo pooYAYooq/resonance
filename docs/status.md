@@ -15,8 +15,10 @@ and comments, with reader/editor rhythm preserved.
 [Spacing](SPACING.md) and [spacing evidence](SPACING_EVIDENCE.md) own the roles
 and verification. [Density](DENSITY.md) is implemented and verified in merged
 PR #135. Interaction states are implemented with accepted verification gaps
-recorded in [interaction evidence](INTERACTION_STATES_EVIDENCE.md); V1-21's
-final visual-system verification remains in progress.
+recorded in [interaction evidence](INTERACTION_STATES_EVIDENCE.md); component
+consolidation is implemented in this revision, with usage rules and
+verification in [Components](COMPONENTS.md). Final visual-system verification
+remains in progress for V1-21.
 V1-20 is complete: the author gallery, feed, Blog, and Saved/Liked cards share
 the post-card primitives, and the collection matrix from 320 to 1920 is recorded
 in
@@ -27,9 +29,12 @@ after V1-21/V1-23 and before release readiness.
 
 ## Next action
 
-The next unit is the shared public layout for Navbar continuity, tracked in the
+Component consolidation is implemented in this revision, with usage rules and
+verification in [Components](COMPONENTS.md). The next unit is the shared public
+layout for Navbar continuity, tracked in the
 [roadmap](../ROADMAP.md#visual-system-and-responsive-polish) and
-[known limitations](KNOWN_LIMITATIONS.md).
+[known limitations](KNOWN_LIMITATIONS.md). Final visual-system verification
+follows that unit.
 
 The shared comment composer and surrounding section spacing use the role scale;
 comment-row spacing remains deliberate, as recorded in

@@ -12,12 +12,13 @@ import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 import { LikeToggle } from "./LikeToggle";
+import type { PostActionPresentation } from "./post-action-presentation";
 
 interface LikeButtonProps {
   postId: Id<"posts">;
   isLiked: boolean;
   likeCount: number;
-  presentation?: "compact" | "reader" | "collection" | "icon";
+  presentation?: PostActionPresentation;
   postTitle?: string;
 }
 

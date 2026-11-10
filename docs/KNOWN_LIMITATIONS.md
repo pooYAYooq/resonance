@@ -243,3 +243,11 @@ evidence resolves them. The previous detailed delivery history remains in
   [notifications verification](NOTIFICATIONS_EVIDENCE.md). The earlier
   `acceptanceauthor`/`acceptanceviewer` fixtures no longer exist on this
   deployment.
+
+## Published management rows
+
+At 375px, long tag lists in published management rows can clip horizontally.
+The component consolidation retained the existing row layout; responsive
+polish is tracked under V1-23 in [the roadmap](../ROADMAP.md). During the
+2026-11-11 component check, one disposable fixture cover also failed to load;
+its source was not investigated. See [component verification](COMPONENTS.md#verification-2026-11-11).

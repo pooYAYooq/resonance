@@ -18,6 +18,10 @@ import { Heart, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { buildAuthHref, getCurrentReturnTo } from "@/lib/auth-return";
+import {
+  postActionPresentation,
+  type PostActionPresentation,
+} from "./post-action-presentation";
 
 function formatReaderLikeCount(count: number): string {
   for (const [threshold, suffix] of [
@@ -40,7 +44,7 @@ interface LikeToggleProps {
   toastLiked: string;
   toastUnliked: string;
   size?: "sm" | "default";
-  presentation?: "compact" | "reader" | "collection" | "icon";
+  presentation?: PostActionPresentation;
 }
 
 export function LikeToggle({
@@ -89,23 +93,15 @@ export function LikeToggle({
     });
   };
 
+  const treatment = postActionPresentation(presentation, size);
+
   return (
     <Button
-      variant={presentation === "reader" ? "outline" : "ghost"}
-      size={
-        presentation === "reader"
-          ? "lg"
-          : presentation === "icon"
-            ? "icon-sm"
-            : size
-      }
+      variant={treatment.variant}
+      size={treatment.size}
       onClick={handleClick}
       disabled={isLoading}
-      className={cn(
-        "disabled:opacity-100 density-target",
-        presentation === "icon" && "density-icon-standard",
-        presentation === "collection" && "min-h-10",
-      )}
+      className={cn("disabled:opacity-100", treatment.className)}
       aria-disabled={isPending || isLoading}
       aria-label={
         presentation === "reader"

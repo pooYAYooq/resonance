@@ -3,6 +3,7 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { cn } from "@/lib/utils";
 import { BookmarkButton } from "./BookmarkButton";
 import { LikeButton } from "./LikeButton";
+import type { PostActionPresentation } from "./post-action-presentation";
 
 type PostEngagementProps = {
   postId: Id<"posts">;
@@ -15,7 +16,7 @@ type PostEngagementProps = {
   showLikeButton?: boolean;
   showLikeCount?: boolean;
   showSave?: boolean;
-  savePresentation?: "compact" | "icon";
+  savePresentation?: Extract<PostActionPresentation, "compact" | "icon">;
   className?: string;
 };
 

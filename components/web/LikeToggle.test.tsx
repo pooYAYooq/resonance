@@ -268,6 +268,13 @@ describe("LikeToggle", () => {
     },
   );
 
+  it("keeps the compact Like text-bearing without the square icon target", () => {
+    render(<LikeToggle {...baseProps} />);
+    const button = screen.getByRole("button");
+    expect(button).toHaveClass("density-target");
+    expect(button).not.toHaveClass("density-icon-standard");
+  });
+
   it("remains natively disabled and cannot mutate while authentication is loading", async () => {
     useConvexAuthState.mockReturnValue({
       isAuthenticated: true,
