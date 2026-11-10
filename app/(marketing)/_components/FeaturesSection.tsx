@@ -41,10 +41,10 @@ export function FeaturesSection() {
     <section className="py-16">
       <div className="max-w-7xl mx-auto w-full px-page-gutter md:px-page-gutter-md lg:px-page-gutter-lg">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both text-3xl sm:text-4xl font-extrabold tracking-tight mb-stack break-words">
+          <h2 className="motion-safe:animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both text-3xl sm:text-4xl font-extrabold tracking-tight mb-stack break-words">
             Everything you need to share your voice
           </h2>
-          <p className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both type-lead text-muted-foreground max-w-[60ch] mx-auto">
+          <p className="motion-safe:animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both type-lead text-muted-foreground max-w-[60ch] mx-auto">
             A complete platform for writers who want to publish, grow, and
             connect.
           </p>
@@ -59,7 +59,7 @@ export function FeaturesSection() {
             return (
               <Card
                 key={feature.title}
-                className={`surface-panel animate-in fade-in-0 slide-in-from-bottom-4 duration-700 ${delayClass} fill-mode-both transition-all hover:shadow-lg hover:border-input`}
+                className={`surface-panel motion-safe:animate-in fade-in-0 slide-in-from-bottom-4 duration-700 ${delayClass} fill-mode-both transition-all hover:shadow-lg hover:border-input`}
               >
                 <CardHeader>
                   <div className="flex items-center gap-3 mb-stack-tight">

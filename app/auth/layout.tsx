@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { PageEntry } from "@/components/web/PageEntry";
 
 export default function AuthLayout({
   children,
@@ -18,7 +19,9 @@ export default function AuthLayout({
         </Button>
       </div>
       <main className="flex flex-1 items-center justify-center pb-8 short:pb-4">
-        <div className="w-full max-w-md">{children}</div>
+        <div className="w-full max-w-md">
+          <PageEntry>{children}</PageEntry>
+        </div>
       </main>
     </div>
   );

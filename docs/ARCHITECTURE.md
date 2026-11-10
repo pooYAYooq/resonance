@@ -1349,8 +1349,10 @@ everything (posts, users, sessions) lives in one place. Fewer moving parts.
 
 ### 4. Why separate route layouts?
 
-Marketing Home and reader routes share a persistent Navbar through `SiteShell`,
-but use marketing and compact footer variants respectively. `(workspace)` owns
+Marketing Home and reader routes each render a Navbar through their own
+`SiteShell` layouts, using marketing and compact footer variants respectively.
+The Navbar remounts when navigation crosses between these route groups; see
+[known limitations](KNOWN_LIMITATIONS.md). `(workspace)` owns
 Create and Dashboard under `WorkspaceShell`, which supplies the authenticated
 workspace sidebar at 768px and above and the site Navbar below 768px, without a
 site Footer. `AppNavigation` in `MobileNavMenu.tsx` supplies shared drawer and
@@ -1365,7 +1367,11 @@ Profile editing and Settings live in the authenticated `(site)` shell, with
 Profile owning public identity and Settings owning Appearance and Account.
 Auth pages remain distraction-free, full-screen forms. Route groups express
 these shells structurally; temporary Review chrome is controlled inside the
-workspace shell.
+workspace shell. Main content inside the site, workspace and auth shells is
+wrapped by `PageEntry`, a client boundary keyed on pathname. Pages use a 450ms
+fade and short rise; Create uses a stationary fade and Marketing keeps its own
+entrance animations. Reduced motion removes the effect. Navigation and auth
+chrome sit outside the boundary, and query or hash changes do not replay it.
 
 ### 5. Why the mixed Server / Client Component rendering strategy?
 

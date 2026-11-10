@@ -1199,6 +1199,46 @@ pre.type-code code {
   color: var(--shiki-dark) !important;
 }
 
+/* A short fade and rise echoes the marketing entrance. The editor stays
+ * stationary so its fixed writing controls do not move with the page. */
+.page-entry {
+  animation: page-entry-rise 450ms ease-out;
+}
+
+.page-entry:where([data-entry-motion="editor"]) {
+  animation-name: page-entry-fade;
+}
+
+.page-entry:where([data-entry-motion="marketing"]) {
+  animation: none;
+}
+
+@keyframes page-entry-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-entry-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-entry {
+    animation: none;
+  }
+}
+
 /* Text navigation reveals a centred neutral line on hover. */
 .site-nav-link {
   position: relative;
@@ -1287,6 +1327,13 @@ pre.type-code code {
   }
 
   button[data-variant="ghost"]:is(:disabled, [aria-disabled="true"]) {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+
+  /* BlockNote's toolbar controls are ghost buttons without the generated
+   * variant attribute; keep their disabled treatment equally quiet. */
+  .bn-button:is(:disabled, [aria-disabled="true"]) {
     background-color: transparent !important;
     border-color: transparent !important;
   }
@@ -1535,8 +1582,60 @@ pre.type-code code {
   ):focus-visible {
     --tw-ring-shadow: 0 0 #0000;
     --tw-inset-ring-shadow: 0 0 #0000;
+    --tw-ring-offset-shadow: 0 0 #0000;
     outline: 2px solid var(--ring) !important;
     outline-offset: 2px !important;
+  }
+
+  /* Keyboard focus is one indicator. Generated primitives also tint their
+   * border on focus, which reads as a second ring around the theme outline.
+   * Keep the resting border instead. Invalid fields retain their destructive
+   * border so focus cannot hide the error state. */
+  :is(a, button)[class~="border-transparent"]:not([class~="border-border"]):not(
+      [class~="border-input"]
+    ):not([class~="border-destructive"]):not(
+      [class~="border-destructive-solid"]
+    ):focus-visible:not([aria-invalid="true"]):not([aria-disabled="true"]) {
+    border-color: transparent !important;
+  }
+
+  :is(a, button)[data-variant="outline"]:not([class~="border-destructive"]):not(
+      [class~="border-destructive-solid"]
+    ):focus-visible:not([aria-invalid="true"]):not([aria-disabled="true"]),
+  a[class~="group/button"][class~="border-border"]:not(
+      [class~="border-destructive"]
+    ):not([class~="border-destructive-solid"]):focus-visible:not(
+      [aria-invalid="true"]
+    ):not([aria-disabled="true"]) {
+    border-color: var(--input) !important;
+  }
+
+  :is(a, button)[class~="border-input"]:not(
+      [data-slot="checkbox"]
+    ):focus-visible:not([aria-invalid="true"]):not([aria-disabled="true"]) {
+    border-color: var(--input) !important;
+  }
+
+  :is(
+      [data-slot="input"],
+      [data-slot="textarea"],
+      [data-slot="select-trigger"],
+      select
+    )[class~="border-input"]:focus-visible:not([aria-invalid="true"]) {
+    border-color: var(--input) !important;
+  }
+
+  [data-slot="checkbox"][class~="border-input"]:focus-visible:not(
+      [aria-invalid="true"]
+    ):not([data-state="checked"]):not([data-checked]) {
+    border-color: var(--input) !important;
+  }
+
+  /* Tightly stacked navigation rows would hide a 2px-offset outline under the
+   * next row's active fill, and the scroll container clips the first row. Keep
+   * the same theme outline inside those rows instead. */
+  .app-nav-link:focus-visible {
+    outline-offset: -2px !important;
   }
 }
 

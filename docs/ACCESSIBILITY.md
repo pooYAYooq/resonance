@@ -11,6 +11,8 @@ drawer, rows, read semantics, and focused destinations have their own
 The spacing revision's current Blog/card/author, Dashboard/marketing and
 form/dialog/comment geometry checks and remaining acceptance live in
 [spacing evidence](SPACING_EVIDENCE.md).
+The V1-21 focus and interaction-state audit, repairs, and browser matrix live
+in [interaction states evidence](INTERACTION_STATES_EVIDENCE.md).
 Earlier geometry measurements below remain evidence for their recorded
 revisions; changed spacing does not inherit those measurements as current
 results.

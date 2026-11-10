@@ -112,6 +112,9 @@ describe("WorkspaceSidebar", () => {
       "aria-current",
       "page",
     );
+    expect(screen.getByRole("link", { name: "Drafts" })).toHaveClass(
+      "app-nav-link",
+    );
     expect(screen.getByRole("link", { name: "Notifications" })).toHaveAttribute(
       "href",
       "/dashboard/notifications",

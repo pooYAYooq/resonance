@@ -142,7 +142,7 @@ export function AppNavigation({
   );
   const close = () => onNavigateAction?.();
   const linkClass = cn(
-    "relative flex min-h-11 items-center gap-3 rounded-md px-3 py-2 type-control transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "app-nav-link relative flex min-h-11 items-center gap-3 rounded-md px-3 py-2 type-control transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
     collapsed && "justify-center px-0",
     workspaceMode && "text-muted-foreground dark:hover:bg-muted/50",
     workspaceMode && !collapsed && "pl-[8.5px]",
@@ -170,6 +170,12 @@ export function AppNavigation({
           onClick={close}
           aria-current={active ? "page" : undefined}
         >
+          {active && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-2 left-0 w-1 rounded-full bg-primary"
+            />
+          )}
           <span
             className={cn(
               "flex shrink-0 items-center justify-center",
@@ -204,7 +210,7 @@ export function AppNavigation({
             href={buildProfilePath(user.username)}
             onClick={close}
             className={cn(
-              "flex min-w-0 items-center gap-3 rounded-lg bg-muted/50 p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              "app-nav-link flex min-w-0 items-center gap-3 rounded-lg bg-muted/50 p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
               collapsed && "justify-center bg-transparent p-0",
             )}
             aria-label={`View profile for ${user.displayName}`}
@@ -305,7 +311,7 @@ export function AppNavigation({
                   ? "View profile for " + user.displayName
                   : "Set up your profile"
               }
-              className="flex min-w-0 items-center gap-3 rounded-md px-3 py-2 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="app-nav-link flex min-w-0 items-center gap-3 rounded-md px-3 py-2 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {mobileIdentity}
             </Link>

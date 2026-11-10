@@ -23,19 +23,19 @@ export function HeroSection() {
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-foreground/2 rounded-full blur-3xl" />
 
         <div className="relative z-10">
-          <p className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both type-supporting uppercase tracking-widest text-muted-foreground font-medium mb-stack">
+          <p className="motion-safe:animate-in fade-in-0 slide-in-from-bottom-4 duration-700 fill-mode-both type-supporting uppercase tracking-widest text-muted-foreground font-medium mb-stack">
             Write · Share · Connect
           </p>
-          <h1 className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-subsection">
+          <h1 className="motion-safe:animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-subsection">
             Where ideas
             <br />
             find their echo
           </h1>
-          <p className="animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both type-lead text-muted-foreground max-w-[50ch]">
+          <p className="motion-safe:animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-300 fill-mode-both type-lead text-muted-foreground max-w-[50ch]">
             A space for thoughtful writing, sharing ideas, and engaging with a
             community of curious minds.
           </p>
-          <AuthCTA className="mt-section animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-500 fill-mode-both" />
+          <AuthCTA className="mt-section motion-safe:animate-in fade-in-0 slide-in-from-bottom-4 duration-700 delay-500 fill-mode-both" />
         </div>
       </div>
     </section>
