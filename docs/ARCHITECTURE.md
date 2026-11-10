@@ -45,6 +45,7 @@ resonance/
 │   ├── fonts/                  # JetBrainsMono Nerd Font Propo WOFF2 + OFL text
 │   ├── (workspace)/            # Authenticated author workspace; no global Footer
 │   │   ├── layout.tsx          # WorkspaceShell auth boundary: sidebar at md+, site Navbar below md
+│   │   ├── _components/WorkspaceLoading.tsx # Shared workspace loading placeholders
 │   │   ├── create/
 │   │   │   ├── layout.tsx      # Metadata-only child layout.
 │   │   │   ├── page.tsx        # New, draft, and published-edit writing modes.
@@ -56,8 +57,11 @@ resonance/
 │   │   │       │                        # with native menus, file controls, safe links,
 │   │   │       │                        # uploads, code highlighting, and React Hook Form.
 │   │   │       │                        # Never imported by server bundles.
+│   │   │       ├── BodyFormattingToolbar.tsx # Shared formatting controls and body heading filter
 │   │   │       ├── AuthoringSideMenu.tsx # Drag-safe block side menu (custom)
 │   │   │       ├── BlockHandleMenu.tsx   # Click-opened handle menu; kept off the client entry
+│   │   │       ├── MobileEditorToolbar.tsx # Touch bottom toolbar and keyboard viewport handling
+│   │   │       ├── MobileEditorPanels.tsx  # Shared bounded Insert/Format/actions/colour panel bodies
 │   │   │       ├── CoverAuthoring.tsx    # Cover dropzone and published-ratio preview above the title,
 │   │   │       │                         # with replace/remove and recovery states
 │   │   │       ├── MediaAuthoring.tsx    # Details-level inline media status, thumbnails
@@ -669,6 +673,10 @@ app/
                         no visual chrome distracting from the form.
 ```
 
+Workspace lists and previews share `WorkspaceLoading`, which reserves space for
+rows, cards, or metrics while retaining a labelled loading status. Animation is
+disabled for reduced motion. Authentication and action loading remain separate.
+
 Page-specific components that only one route uses live next to that route in
 a `_components/` folder (e.g. `app/(marketing)/_components/` for the landing
 sections, `app/(site)/u/[username]/_components/` for the profile page). Shared
@@ -868,10 +876,15 @@ states above the title.
   BlockNote editor adapter, a `"use client"` component loaded through
   `next/dynamic({ ssr: false })` from `app/(workspace)/create/page.tsx`. Uses
   BlockNote's standard Shadcn menus, keyboard behavior, formatting toolbar,
-  and native media controls. The block side menu is replaced by a Resonance
-  adapter (`AuthoringSideMenu.tsx`) because the Shadcn/Base UI drag handle opens
-  its menu on mousedown, which made pointer-dragging unusable; the adapter keeps
-  the native drag behavior and opens a click-only menu. Resonance also supplies
+  and native media controls on desktop. The block side menu is replaced by a
+  Resonance adapter (`AuthoringSideMenu.tsx`) because the Shadcn/Base UI drag
+  handle opens its menu on mousedown, which made pointer-dragging unusable; the
+  adapter keeps the native drag behavior and opens a click-only menu. On narrow
+  or coarse-pointer layouts, `MobileEditorToolbar.tsx` replaces the floating
+  formatting toolbar and side menu with a fixed bottom writing toolbar and
+  bounded Insert, Format, Block actions and Colors panels that preserve the
+  editor selection and follow the visual viewport above the software keyboard.
+  Resonance also supplies
   safe links, storage upload and resolution, a persistent icon-based Undo/Redo
   control over the native history extension, Shiki code highlighting, hydration,
   and the canonical document projection. Its upload hook resolves every media
@@ -1349,8 +1362,10 @@ everything (posts, users, sessions) lives in one place. Fewer moving parts.
 
 ### 4. Why separate route layouts?
 
-Marketing Home and reader routes share a persistent Navbar through `SiteShell`,
-but use marketing and compact footer variants respectively. `(workspace)` owns
+Marketing Home and reader routes each render a Navbar through their own
+`SiteShell` layouts, using marketing and compact footer variants respectively.
+The Navbar remounts when navigation crosses between these route groups; see
+[known limitations](KNOWN_LIMITATIONS.md). `(workspace)` owns
 Create and Dashboard under `WorkspaceShell`, which supplies the authenticated
 workspace sidebar at 768px and above and the site Navbar below 768px, without a
 site Footer. `AppNavigation` in `MobileNavMenu.tsx` supplies shared drawer and
@@ -1365,7 +1380,11 @@ Profile editing and Settings live in the authenticated `(site)` shell, with
 Profile owning public identity and Settings owning Appearance and Account.
 Auth pages remain distraction-free, full-screen forms. Route groups express
 these shells structurally; temporary Review chrome is controlled inside the
-workspace shell.
+workspace shell. Main content inside the site, workspace and auth shells is
+wrapped by `PageEntry`, a client boundary keyed on pathname. Pages use a 450ms
+fade and short rise; Create uses a stationary fade and Marketing keeps its own
+entrance animations. Reduced motion removes the effect. Navigation and auth
+chrome sit outside the boundary, and query or hash changes do not replay it.
 
 ### 5. Why the mixed Server / Client Component rendering strategy?
 

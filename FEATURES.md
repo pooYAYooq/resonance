@@ -29,6 +29,8 @@
   the 90-day new-name allowance
 - A one-time dashboard welcome remembers its dismissal on the account across
   sessions and browser contexts
+- Workspace lists and previews use labelled, content-shaped loading placeholders;
+  their motion respects reduced-motion preferences.
 - `AuthSync` bridges Better Auth identity into the app-level `users` table on sign-in
 - Navbar avatar dropdown (profile / settings / logout); `/create` is auth-gated
 - Login and sign-up use a full-height responsive layout. Below `sm` the form
@@ -122,10 +124,11 @@
   BlockNote editor with native menus, remote embeds, code language selection,
   Shiki highlighting, and centered Undo/Redo controls below the editor with
   accessible labels and tooltips
-- The block handle opens a menu with add, Move up/Move down, background and text
-  colour, and delete actions. Touch layouts reorder through Move up/Move down;
-  below `sm` the authoring header scrolls with the document and only the
-  workspace navbar stays sticky.
+- The desktop block handle opens block actions. Touch layouts use a bottom
+  toolbar and panels for insertion, formatting, colours, and block actions.
+  These include a Line break action within the current paragraph and Move up
+  and Move down. Below `sm` the authoring header scrolls
+  with the document and only the workspace navbar stays sticky.
 - Pasted web content is repaired at paste time: copied CSS colors and alignments
   normalize to supported values, media items whose source cannot be stored are
   removed with a notice naming how many were dropped, and an over-capacity
@@ -604,9 +607,10 @@
   names, and mobile navigation checked in both themes at the tiered widths on
   Chromium, with fixes, owner handoffs, and limitations recorded in
   `docs/ACCESSIBILITY.md`
-- Keyboard focus renders as a single solid 1px line: bordered controls recolor
-  their rounded edge, other targets use an offset outline, and the BlockNote
-  editor canvas shows an outline where its own stylesheet suppresses one
+- Keyboard focus uses a single 2px theme outline; stacked navigation rows use
+  an inset outline to avoid clipping. Page content fades and rises on navigation;
+  Create stays stationary and Marketing keeps its own entrance. Reduced motion
+  removes the page-entry effect.
 - SEO phase 1: per-page metadata, OG/Twitter tags, dynamic post metadata, `noindex` auth pages
 
 ---

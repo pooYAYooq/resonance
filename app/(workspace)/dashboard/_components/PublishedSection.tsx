@@ -1,5 +1,7 @@
 "use client";
 
+import { WorkspaceLoading } from "@/app/(workspace)/_components/WorkspaceLoading";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -8,7 +10,7 @@ import {
   usePaginatedQuery,
   useQuery,
 } from "convex/react";
-import { Loader2, Newspaper } from "lucide-react";
+import { Newspaper } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -100,15 +102,7 @@ export function PublishedSection() {
   }
 
   if (!currentUser || (listLoading && results.length === 0 && !selected)) {
-    return (
-      <div
-        className="flex justify-center py-12"
-        role="status"
-        aria-label="Loading published posts"
-      >
-        <Loader2 className="size-8 animate-spin text-muted-foreground" />
-      </div>
-    );
+    return <WorkspaceLoading label="Loading published posts" variant="rows" />;
   }
 
   return (

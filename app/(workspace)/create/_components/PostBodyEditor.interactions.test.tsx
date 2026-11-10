@@ -601,13 +601,13 @@ describe("PostBodyEditor standard BlockNote integration", () => {
       expect(editor.querySelector(`h${level}`)).not.toBeNull();
     }
   });
-  it("mounts the standard editor without curated replacement controls", () => {
+  it("keeps the desktop editor free of touch-only replacement controls", () => {
     const { container } = render(
       <PostBodyEditor onChange={() => {}} onBlur={() => {}} />,
     );
 
     expect(getEditor(container)).toBeVisible();
-    expect(screen.queryByRole("toolbar", { name: "Block actions" })).toBeNull();
+    expect(screen.queryByRole("toolbar", { name: "Writing tools" })).toBeNull();
   });
 
   it("uses the resolved application theme", () => {

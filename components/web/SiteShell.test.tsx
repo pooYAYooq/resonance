@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/blog",
+}));
 vi.mock("./Navbar", () => ({ Navbar: () => <nav>Navbar</nav> }));
 vi.mock("./Footer", () => ({
   Footer: ({ variant }: { variant: string }) => (
@@ -21,5 +24,16 @@ describe("SiteShell", () => {
     render(<SiteShell footer="marketing">Marketing content</SiteShell>);
 
     expect(screen.getByText("marketing footer")).toBeInTheDocument();
+  });
+
+  it("keeps shared navigation outside the page-entry boundary", () => {
+    const { container } = render(
+      <SiteShell footer="compact">Blog content</SiteShell>,
+    );
+    const entry = container.querySelector("[data-page-entry]");
+
+    expect(entry).toHaveClass("page-entry");
+    expect(entry?.closest("main")).not.toBeNull();
+    expect(entry?.contains(screen.getByText("Navbar"))).toBe(false);
   });
 });

@@ -206,7 +206,7 @@ the hidden-and-frozen state.
 
 ## Final checks, 2026-11-08
 
-On the current uncommitted `feat/visual-density` revision, the individual
+At the `feat/visual-density` checkpoint, the individual
 checks passed: `pnpm check:artifacts`, `pnpm test:tooling` (17 tests),
 `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm test:ci` (915 tests),
 `pnpm test:component` (119 files, 1216 tests on the isolated rerun),
@@ -222,7 +222,55 @@ a 20px top margin between its first two paragraphs. The Create document frame
 measured 808px and the BlockNote editor computed 54px inline padding. These
 match the spacing contracts; the mobile header change does not alter either.
 
-## Still required
+## Touch writing toolbar, 2026-11-09
 
-No implementation verification remains for this record; PR handoff awaits PK's
-Git approvals. The other UI/UX issues PK raised are outside this PR.
+This supersedes the touch-handle interaction described above for the current
+`feat/visual-interaction-states` revision. The desktop handle and its bounded
+panel remain available with a fine pointer.
+
+A temporary local `/editor-preview` route rendered the live BlockNote editor
+without writing fixtures; it was removed after inspection. Headless Chromium
+used a Pixel 8 mobile identity with touch, a coarse pointer and a 390 x 844
+viewport, then a 390 x 500 short viewport. Results:
+
+- The bottom writing toolbar measured 390 x 57px at y 787. Insert block, Format
+  text, Block actions, Colors and Dismiss keyboard each measured about 72 x 44px.
+- The side menu handle and floating formatting toolbar were absent. The editor
+  text, selection and undo/redo controls remained visible above the toolbar.
+- The Insert panel measured 374 x 480px (56.9% of the viewport), sitting above
+  the toolbar. Searching for `quote` and choosing Quote inserted a quote block
+  and closed the panel without changing other blocks. The panel body is the
+  bounded scroll region.
+- On the first block, Move up was disabled and Move down was enabled. After
+  insertion, two consecutive Move down presses kept the actions panel open,
+  moved the handled block to the last position and disabled Move down there;
+  Move up remained enabled.
+- A hardware-keyboard text selection of "First paragraph" survived opening the
+  Format panel, applying Bold and switching to Colors. Applying text red and
+  background yellow kept the selection text unchanged. Formatting controls
+  measured 44 x 44px; colour swatch buttons measured about 63 x 56px with 20px
+  dots, visible Default resets and `aria-pressed` on the current choices. A
+  collapsed-cursor pass moved the current ring and label from Red to Orange
+  immediately.
+- At 390 x 500, the colour panel measured 374 x 325px (65% of the viewport), its
+  bottom stayed above the toolbar at y 443, and its body scrolled internally
+  (232px client height, 347px scroll height, `overflow-y: auto`).
+- The dark theme panel used `rgb(36, 36, 36)` with a `rgb(237, 237, 237)`
+  heading. No console or page errors were raised.
+- At 1280px with a fine pointer, the touch toolbar was absent and the floating
+  side menu, block menu and selection formatting toolbar still appeared. At
+  1280px with a coarse pointer, the touch toolbar appeared and the side menu
+  stayed hidden. No page errors were raised in either pass.
+
+This earlier pass did not exercise a physical software keyboard, native
+selection menu, or screen reader. It isolated the editor in a temporary route
+rather than the authenticated Create page. Later Android phone observations
+and the accepted device-check decisions are recorded in
+[interaction evidence](INTERACTION_STATES_EVIDENCE.md#android-phone-follow-up-after-upgrade).
+
+## Current verification limits
+
+Desktop density implementation verification remains complete. The touch editor
+has partial Android phone coverage; remaining device and screen-reader gaps and
+PK's decision to proceed are recorded in
+[interaction evidence](INTERACTION_STATES_EVIDENCE.md#device-acceptance-decision).

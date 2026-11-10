@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePaginatedQuery } from "convex/react";
-import { FileText, Loader2 } from "lucide-react";
+import { FileText } from "lucide-react";
+import { WorkspaceLoading } from "@/app/(workspace)/_components/WorkspaceLoading";
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/web/EmptyState";
@@ -16,18 +17,6 @@ export function DraftsPreview() {
     { initialNumItems: DASHBOARD_PREVIEW_LIMIT },
   );
 
-  if (listLoading && results.length === 0) {
-    return (
-      <div
-        className="flex justify-center py-8"
-        role="status"
-        aria-label="Loading drafts"
-      >
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
-
   return (
     <section aria-labelledby="drafts-preview-title" className="space-y-stack">
       <div className="flex items-center justify-between gap-stack">
@@ -38,7 +27,9 @@ export function DraftsPreview() {
           <Link href="/dashboard/drafts">View all drafts</Link>
         </Button>
       </div>
-      {results.length === 0 ? (
+      {listLoading && results.length === 0 ? (
+        <WorkspaceLoading label="Loading drafts" variant="rows" />
+      ) : results.length === 0 ? (
         <EmptyState
           icon={FileText}
           title="No drafts yet"

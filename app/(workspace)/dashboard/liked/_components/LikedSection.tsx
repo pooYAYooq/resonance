@@ -1,5 +1,7 @@
 "use client";
 
+import { WorkspaceLoading } from "@/app/(workspace)/_components/WorkspaceLoading";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -59,13 +61,7 @@ export function LikedSection() {
     userLoading ||
     (listLoading && results.length === 0)
   ) {
-    return (
-      <div className="flex justify-center py-12">
-        <div role="status" aria-label="Loading liked posts">
-          <Loader2 className="size-8 animate-spin text-muted-foreground" />
-        </div>
-      </div>
-    );
+    return <WorkspaceLoading label="Loading liked posts" variant="cards" />;
   }
 
   if (results.length === 0 && status === "Exhausted") {

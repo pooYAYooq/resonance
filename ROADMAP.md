@@ -198,14 +198,19 @@ Source: `docs/PHASE_3A.md` 3A.5.
   content cards, author pages, marketing, Dashboard, forms, standard dialogs
   and comments, preserving reader/editor rhythm and row density; see
   [Spacing](docs/SPACING.md) and [spacing evidence](docs/SPACING_EVIDENCE.md).
-  [Density](docs/DENSITY.md) is implemented and verified in this revision; its
-  PR handoff is pending. Broader interaction states and final visual-system
-  verification remain. V1-21 is In progress.
+  [Density](docs/DENSITY.md) is implemented and verified in merged
+  [PR #135](https://github.com/pooYAYooq/resonance/pull/135). Interaction
+  states are implemented with accepted gaps in
+  [interaction evidence](docs/INTERACTION_STATES_EVIDENCE.md). Final
+  visual-system verification remains; V1-21 is In progress.
 - V1-21 includes Follow/Following colors and the light-theme observations
   from V1-11: primary button text at 3.12:1 and focus border at 2.96:1.
 - V1-22 retains broader page-state work. Malformed editor-target recovery is
   already implemented in [PR #99](https://github.com/pooYAYooq/resonance/pull/99).
 - V1-23 retains broader responsive work and signed-out 320/375px acceptance.
+  After the interaction-states PR, the next unit is a shared public parent
+  layout to preserve Navbar continuity between Home and reader routes; retain
+  existing URLs and footer variants and verify focus and mobile navigation.
   Shared responsive navigation and reader/Review parity are implemented in
   [PR #96](https://github.com/pooYAYooq/resonance/pull/96) and
   [#97](https://github.com/pooYAYooq/resonance/pull/97), with the accessible

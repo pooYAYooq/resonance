@@ -62,9 +62,9 @@ export default function SettingsRoute() {
           <h2 className="type-section-title">Account</h2>
         </CardHeader>
         <CardContent className="flex items-center justify-between gap-stack">
-          <div>
+          <div className="min-w-0">
             <p className="type-control">Signed-in account</p>
-            <p className="type-supporting text-muted-foreground">
+            <p className="type-supporting break-words text-muted-foreground">
               {currentUser.email}
             </p>
           </div>

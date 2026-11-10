@@ -1,9 +1,11 @@
 "use client";
 
+import { WorkspaceLoading } from "@/app/(workspace)/_components/WorkspaceLoading";
+
 import { useEffect, useRef, useState } from "react";
 import { useConvexAuth, useMutation, usePaginatedQuery } from "convex/react";
 import Link from "next/link";
-import { Loader2, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -96,13 +98,7 @@ export function DraftsSection() {
     !isAuthenticated ||
     (listLoading && results.length === 0 && !selected)
   ) {
-    return (
-      <div className="flex justify-center py-12">
-        <div role="status" aria-label="Loading drafts">
-          <Loader2 className="size-8 animate-spin text-muted-foreground" />
-        </div>
-      </div>
-    );
+    return <WorkspaceLoading label="Loading drafts" variant="rows" />;
   }
 
   return (

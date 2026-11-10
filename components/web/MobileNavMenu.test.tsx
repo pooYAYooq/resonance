@@ -155,6 +155,9 @@ describe("MobileNavMenu", () => {
       "href",
       "/",
     );
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass(
+      "app-nav-link",
+    );
     expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute(
       "href",
       "/blog",
@@ -237,6 +240,9 @@ describe("MobileNavMenu", () => {
     expect(
       screen.getByRole("link", { name: "View profile for Ada Lovelace" }),
     ).toHaveAttribute("href", "/u/ada");
+    expect(
+      screen.getByRole("link", { name: "View profile for Ada Lovelace" }),
+    ).toHaveClass("app-nav-link");
     expect(
       screen.queryByRole("link", { name: "Profile" }),
     ).not.toBeInTheDocument();
