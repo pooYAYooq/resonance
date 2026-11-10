@@ -201,8 +201,10 @@ Source: `docs/PHASE_3A.md` 3A.5.
   [Density](docs/DENSITY.md) is implemented and verified in merged
   [PR #135](https://github.com/pooYAYooq/resonance/pull/135). Interaction
   states are implemented with accepted gaps in
-  [interaction evidence](docs/INTERACTION_STATES_EVIDENCE.md). Final
-  visual-system verification remains; V1-21 is In progress.
+  [interaction evidence](docs/INTERACTION_STATES_EVIDENCE.md). Component
+  consolidation is implemented in this revision with usage rules and
+  verification in [Components](docs/COMPONENTS.md); final visual-system
+  verification remains, and V1-21 is In progress.
 - V1-21 includes Follow/Following colors and the light-theme observations
   from V1-11: primary button text at 3.12:1 and focus border at 2.96:1.
 - V1-22 retains broader page-state work. Malformed editor-target recovery is

@@ -380,6 +380,18 @@ resonance/
 
 ---
 
+## Shared component treatments
+
+Post Like and Bookmark controls share their compact, reader, collection, and
+icon presentation mapping in `components/web/post-action-presentation.ts`;
+their state, labels, and behavior remain in the individual controls. Draft and
+published management rows share action styling in
+`app/(workspace)/dashboard/_components/management-action-styles.ts`. Their
+layout and action handlers remain in each row. Generated UI primitives remain
+regenerable; established reader/editor geometry and navigation, comment,
+collection, and notification spacing exceptions remain in [Spacing](SPACING.md)
+and [Density](DENSITY.md). [Components](COMPONENTS.md) describes usage rules.
+
 ## Spacing system
 
 `app/globals.css` defines application spacing roles and Tailwind aliases;

@@ -6,6 +6,11 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { CoverImage } from "@/components/web/CoverImage";
+import {
+  managementActionGroupClass,
+  managementEditActionClass,
+  managementDeleteActionClass,
+} from "./management-action-styles";
 
 const managementDate = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -93,13 +98,13 @@ export function DraftManagementRow({
         <div
           role="group"
           aria-label={`Manage ${title}`}
-          className="flex sm:inline-flex sm:items-center sm:rounded-lg sm:border sm:bg-card sm:p-0.5"
+          className={managementActionGroupClass}
         >
           <Button
             asChild
             variant="ghost"
             size="sm"
-            className="density-target min-h-11 flex-1 rounded-none hover:bg-transparent! hover:text-management-edit sm:min-h-8 sm:flex-none sm:rounded-md"
+            className={managementEditActionClass}
           >
             <Link
               ref={resumeLinkRef}
@@ -115,7 +120,7 @@ export function DraftManagementRow({
             type="button"
             variant="ghost"
             size="sm"
-            className="density-target min-h-11 flex-1 cursor-pointer rounded-none hover:bg-transparent! hover:text-destructive sm:min-h-8 sm:flex-none sm:rounded-md"
+            className={managementDeleteActionClass}
             disabled={deleting}
             onClick={onDelete}
             aria-label={`Delete ${title}`}

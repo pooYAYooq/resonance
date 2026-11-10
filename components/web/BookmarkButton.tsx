@@ -24,6 +24,10 @@ import { Bookmark, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { buildAuthHref, getCurrentReturnTo } from "@/lib/auth-return";
+import {
+  postActionPresentation,
+  type PostActionPresentation,
+} from "./post-action-presentation";
 
 interface BookmarkButtonProps {
   /** Convex document ID of the post to bookmark/unbookmark. */
@@ -32,7 +36,7 @@ interface BookmarkButtonProps {
   size?: "sm" | "default";
   /** Server-derived bookmark state used before the live query resolves. */
   isBookmarked: boolean;
-  presentation?: "compact" | "reader" | "collection" | "icon";
+  presentation?: PostActionPresentation;
   postTitle?: string;
 }
 
@@ -81,21 +85,16 @@ export function BookmarkButton({
     });
   };
 
+  const treatment = postActionPresentation(presentation, size);
+
   return (
     <Button
-      variant={presentation === "reader" ? "outline" : "ghost"}
-      size={
-        presentation === "reader"
-          ? "lg"
-          : presentation === "icon"
-            ? "icon-sm"
-            : size
-      }
+      variant={treatment.variant}
+      size={treatment.size}
       className={cn(
-        "density-target",
-        presentation === "icon" && "density-icon-standard",
+        treatment.className,
+        presentation === "compact" && "density-icon-standard",
         presentation === "reader" && "min-w-24",
-        presentation === "collection" && "min-h-10",
       )}
       onClick={handleClick}
       disabled={isLoading}

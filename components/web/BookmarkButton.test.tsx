@@ -94,6 +94,20 @@ describe("BookmarkButton", () => {
     expect(screen.getByRole("button")).toHaveClass("min-w-24");
   });
 
+  it("gives the compact icon-only Save a square density target", () => {
+    render(<BookmarkButton {...baseProps} presentation="compact" />);
+    const button = screen.getByRole("button");
+    expect(button).toHaveClass("density-target");
+    expect(button).toHaveClass("density-icon-standard");
+  });
+
+  it("keeps the reader Save content-sized without the square icon target", () => {
+    render(<BookmarkButton {...baseProps} presentation="reader" />);
+    const button = screen.getByRole("button");
+    expect(button).toHaveClass("density-target");
+    expect(button).not.toHaveClass("density-icon-standard");
+  });
+
   it("renders the saved affordance when isBookmarked is true", () => {
     useQueryMock.mockReturnValue(undefined);
     render(<BookmarkButton {...baseProps} isBookmarked={true} />);
