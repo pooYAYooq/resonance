@@ -1,16 +1,17 @@
 "use client";
 
-import type { Block } from "@blocknote/core";
+import { getNodeById, type Block, type BlockNoteEditor } from "@blocknote/core";
 import { SideMenuExtension, SuggestionMenu } from "@blocknote/core/extensions";
 import {
+  GenericPopover,
   SideMenu,
-  SideMenuController,
   getDefaultReactSlashMenuItems,
   useBlockNoteEditor,
   useExtension,
   useExtensionState,
+  type FloatingUIOptions,
 } from "@blocknote/react";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BlockHandleMenu, type BlockHandleEditor } from "./BlockHandleMenu";
@@ -31,6 +32,55 @@ const HEADING_SIDE_MENU_OFFSET: Record<number, number> = {
   6: 13.5, // 0.875rem x 1.5
 };
 
+/**
+ * BlockNote's own side-menu offset for blocks whose first line is taller than
+ * the 30px menu. Copied from `SideMenuController` because this adapter anchors
+ * the menu itself so the handle can follow a moved block without remounting the
+ * open panel.
+ */
+function getBlockOffset(
+  editor: {
+    schema: {
+      blockSpecs: Record<
+        string,
+        { implementation: { meta?: { fileBlockAccept?: unknown } } }
+      >;
+    };
+  },
+  block: { type: string; props: Record<string, unknown> },
+) {
+  if (block.type === "heading") {
+    switch (block.props.level) {
+      case 1:
+        return 39;
+      case 2:
+        return 27;
+      case 3:
+        return 18.5;
+      default:
+        return 0;
+    }
+  }
+
+  if (
+    editor.schema.blockSpecs[block.type]?.implementation.meta
+      ?.fileBlockAccept &&
+    !block.props.url
+  ) {
+    return 12;
+  }
+
+  if (block.type === "file") {
+    return 4;
+  }
+
+  if (block.type === "audio" || block.type === "table") {
+    return 15;
+  }
+
+  return 0;
+}
+
 export function getMoveEligibility(
   editor: {
     getNextBlock: (blockId: string) => unknown;
@@ -47,9 +97,11 @@ export function getMoveEligibility(
 }
 
 export function AuthoringDragHandle({
+  onBlockMoved,
   onInteractionChange,
   onChooseBlock,
 }: {
+  onBlockMoved?: (block: Block) => void;
   onInteractionChange?: (kind: "popover" | "drag", active: boolean) => void;
   onChooseBlock?: (action: () => void) => void;
 }) {
@@ -75,6 +127,7 @@ export function AuthoringDragHandle({
       block={block as unknown as Block}
       canMoveDown={moveEligibility.canMoveDown}
       canMoveUp={moveEligibility.canMoveUp}
+      onBlockMoved={onBlockMoved}
       sideMenu={sideMenu}
       onInteractionChange={onInteractionChange}
       blockChoices={
@@ -85,7 +138,11 @@ export function AuthoringDragHandle({
   );
 }
 
-export function AuthoringSideMenu() {
+export function AuthoringSideMenu({
+  onBlockMoved,
+}: {
+  onBlockMoved?: (block: Block) => void;
+} = {}) {
   const editor = useBlockNoteEditor();
   const interaction = useRef({ popover: false, drag: false, press: false });
   const pointerInside = useRef(false);
@@ -123,9 +180,13 @@ export function AuthoringSideMenu() {
 
   useEffect(() => {
     return () => {
-      sideMenu.unfreezeMenu();
+      // StrictMode runs this cleanup during its mount check even though the
+      // menu was never frozen. Unfreezing then hides the menu that just
+      // appeared, so React never commits a visible handle.
+      if (sideMenu.menuFrozen && !editor._tiptapEditor?.isDestroyed)
+        sideMenu.unfreezeMenu();
     };
-  }, [sideMenu]);
+  }, [editor, sideMenu]);
 
   useEffect(() => {
     const release = () => {
@@ -181,6 +242,7 @@ export function AuthoringSideMenu() {
           </Button>
         )}
         <AuthoringDragHandle
+          onBlockMoved={onBlockMoved}
           onChooseBlock={(action) => {
             const target = block && editor.getBlock(block.id);
             if (!target) return;
@@ -210,12 +272,58 @@ export function AuthoringSideMenu() {
 }
 
 /**
- * Renders the authoring side menu and corrects its vertical offset for the
+ * Resolves a block's current DOM element. BlockNote's `BlockPopover` caches
+ * its reference per block id, but moving a block keeps its id and replaces its
+ * DOM node. Re-resolving after a move keeps the open menu anchored to the same
+ * block instead of the old position.
+ */
+function useBlockReference(
+  editor: BlockNoteEditor,
+  blockId: string | undefined,
+  revision: number,
+) {
+  return useMemo(() => {
+    // The revision is read so a move re-resolves the block's current node even
+    // though its id has not changed.
+    void revision;
+    if (!blockId) return undefined;
+    return editor.transact((tr) => {
+      const nodePosInfo = getNodeById(blockId, tr.doc);
+      if (!nodePosInfo) return undefined;
+      const { node } = editor.prosemirrorView.domAtPos(
+        nodePosInfo.posBeforeNode + 1,
+      );
+      if (!(node instanceof Element)) return undefined;
+      return { element: node };
+    });
+  }, [editor, blockId, revision]);
+}
+
+/**
+ * Renders the authoring side menu, keeps it anchored to the currently handled
+ * block after menu-driven moves, and corrects its vertical offset for the
  * studio's flattened heading scale. Every other block keeps BlockNote's
  * defaults.
  */
 export function AuthoringSideMenuController() {
   const editor = useBlockNoteEditor();
+  const sideMenu = useExtension(SideMenuExtension, { editor });
+  const state = useExtensionState(SideMenuExtension, {
+    editor,
+    selector: (current) =>
+      current ? { show: current.show, block: current.block } : undefined,
+  });
+  const block = state?.block;
+  const [anchorRevision, setAnchorRevision] = useState(0);
+  const reference = useBlockReference(
+    editor,
+    state?.show ? block?.id : undefined,
+    anchorRevision,
+  );
+  const notifyBlockMoved = useCallback(() => {
+    setAnchorRevision((revision) => revision + 1);
+  }, []);
+
   useEffect(() => {
     const element = editor.domElement;
     if (!element) return;
@@ -233,35 +341,50 @@ export function AuthoringSideMenuController() {
     element.addEventListener("pointerup", revealOnTouch);
     return () => element.removeEventListener("pointerup", revealOnTouch);
   }, [editor]);
-  const block = useExtensionState(SideMenuExtension, {
-    editor,
-    selector: (state) => state?.block,
-  });
+
   const headingOffset =
     block?.type === "heading"
       ? (HEADING_SIDE_MENU_OFFSET[Number(block.props.level)] ?? 0)
-      : undefined;
+      : 0;
+  const menuOffset =
+    (block ? getBlockOffset(editor, block) : 0) + headingOffset;
+
+  const floatingUIOptions: FloatingUIOptions = useMemo(
+    () => ({
+      useFloatingOptions: {
+        open: Boolean(state?.show),
+        placement: "left-start",
+        middleware: [
+          {
+            name: "studioSideMenuOffset",
+            fn: (floatingState: { x: number; y: number }) => ({
+              x: floatingState.x,
+              y: floatingState.y + menuOffset,
+            }),
+          },
+        ],
+        whileElementsMounted: () => {
+          const hide = () => sideMenu.hideMenuIfNotFrozen();
+          window.addEventListener("scroll", hide, true);
+          window.addEventListener("resize", hide);
+          return () => {
+            window.removeEventListener("scroll", hide, true);
+            window.removeEventListener("resize", hide);
+          };
+        },
+      },
+      useDismissProps: { enabled: false },
+      focusManagerProps: { disabled: true },
+      elementProps: { style: { zIndex: 20 } },
+    }),
+    [menuOffset, sideMenu, state?.show],
+  );
 
   return (
-    <SideMenuController
-      sideMenu={AuthoringSideMenu}
-      floatingUIOptions={
-        headingOffset === undefined
-          ? undefined
-          : {
-              useFloatingOptions: {
-                middleware: [
-                  {
-                    name: "studioHeadingOffset",
-                    fn: (state) => ({
-                      x: state.x,
-                      y: state.y + headingOffset,
-                    }),
-                  },
-                ],
-              },
-            }
-      }
-    />
+    <GenericPopover reference={reference} {...floatingUIOptions}>
+      {state?.show && block?.id && (
+        <AuthoringSideMenu onBlockMoved={notifyBlockMoved} />
+      )}
+    </GenericPopover>
   );
 }

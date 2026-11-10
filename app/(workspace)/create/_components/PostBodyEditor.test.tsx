@@ -1,4 +1,6 @@
 import { BlockNoteEditor } from "@blocknote/core";
+import { SyntaxHighlightingExtension } from "@blocknote/core/extensions";
+import { createEditorCodeHighlighter } from "@/lib/shiki/highlight-code";
 import { BlockNoteView } from "@blocknote/shadcn";
 import {
   act,
@@ -261,6 +263,11 @@ describe("PostBodyEditor configuration", () => {
   it("highlights a code block hydrated from initial content", async () => {
     const editor = BlockNoteEditor.create({
       schema: editorSchema,
+      extensions: [
+        SyntaxHighlightingExtension({
+          createHighlighter: createEditorCodeHighlighter,
+        }),
+      ],
       initialContent: [
         {
           type: "codeBlock",
@@ -287,7 +294,14 @@ describe("PostBodyEditor configuration", () => {
   });
 
   it("highlights a code block replaced into the document", async () => {
-    const editor = BlockNoteEditor.create({ schema: editorSchema });
+    const editor = BlockNoteEditor.create({
+      schema: editorSchema,
+      extensions: [
+        SyntaxHighlightingExtension({
+          createHighlighter: createEditorCodeHighlighter,
+        }),
+      ],
+    });
     const container = document.createElement("div");
     editor.mount(container);
 
@@ -314,7 +328,14 @@ describe("PostBodyEditor configuration", () => {
   });
 
   it("gives live editor code tokens both theme colours", async () => {
-    const editor = BlockNoteEditor.create({ schema: editorSchema });
+    const editor = BlockNoteEditor.create({
+      schema: editorSchema,
+      extensions: [
+        SyntaxHighlightingExtension({
+          createHighlighter: createEditorCodeHighlighter,
+        }),
+      ],
+    });
     const container = document.createElement("div");
     editor.mount(container);
 

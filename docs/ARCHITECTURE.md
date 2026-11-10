@@ -56,8 +56,11 @@ resonance/
 │   │   │       │                        # with native menus, file controls, safe links,
 │   │   │       │                        # uploads, code highlighting, and React Hook Form.
 │   │   │       │                        # Never imported by server bundles.
+│   │   │       ├── BodyFormattingToolbar.tsx # Shared formatting controls and body heading filter
 │   │   │       ├── AuthoringSideMenu.tsx # Drag-safe block side menu (custom)
 │   │   │       ├── BlockHandleMenu.tsx   # Click-opened handle menu; kept off the client entry
+│   │   │       ├── MobileEditorToolbar.tsx # Touch bottom toolbar and keyboard viewport handling
+│   │   │       ├── MobileEditorPanels.tsx  # Shared bounded Insert/Format/actions/colour panel bodies
 │   │   │       ├── CoverAuthoring.tsx    # Cover dropzone and published-ratio preview above the title,
 │   │   │       │                         # with replace/remove and recovery states
 │   │   │       ├── MediaAuthoring.tsx    # Details-level inline media status, thumbnails
@@ -868,10 +871,15 @@ states above the title.
   BlockNote editor adapter, a `"use client"` component loaded through
   `next/dynamic({ ssr: false })` from `app/(workspace)/create/page.tsx`. Uses
   BlockNote's standard Shadcn menus, keyboard behavior, formatting toolbar,
-  and native media controls. The block side menu is replaced by a Resonance
-  adapter (`AuthoringSideMenu.tsx`) because the Shadcn/Base UI drag handle opens
-  its menu on mousedown, which made pointer-dragging unusable; the adapter keeps
-  the native drag behavior and opens a click-only menu. Resonance also supplies
+  and native media controls on desktop. The block side menu is replaced by a
+  Resonance adapter (`AuthoringSideMenu.tsx`) because the Shadcn/Base UI drag
+  handle opens its menu on mousedown, which made pointer-dragging unusable; the
+  adapter keeps the native drag behavior and opens a click-only menu. On narrow
+  or coarse-pointer layouts, `MobileEditorToolbar.tsx` replaces the floating
+  formatting toolbar and side menu with a fixed bottom writing toolbar and
+  bounded Insert, Format, Block actions and Colors panels that preserve the
+  editor selection and follow the visual viewport above the software keyboard.
+  Resonance also supplies
   safe links, storage upload and resolution, a persistent icon-based Undo/Redo
   control over the native history extension, Shiki code highlighting, hydration,
   and the canonical document projection. Its upload hook resolves every media

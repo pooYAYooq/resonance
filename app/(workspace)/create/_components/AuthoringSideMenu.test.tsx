@@ -1,14 +1,26 @@
+import type { Block } from "@blocknote/core";
 import { BlockNoteEditor } from "@blocknote/core";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { getMoveEligibility } from "./AuthoringSideMenu";
 import { BlockHandleMenu } from "./BlockHandleMenu";
 import { editorSchema } from "./PostBodyEditor";
 
-function buildEditor() {
+type BuildEditorOptions = NonNullable<
+  Parameters<typeof BlockNoteEditor.create>[0]
+>;
+type TestEditor = ReturnType<typeof buildEditor>;
+type TestBlock = TestEditor["document"][number];
+
+function buildEditor(
+  initialContent: BuildEditorOptions["initialContent"] = [
+    { type: "paragraph", content: "One" },
+  ],
+) {
   return BlockNoteEditor.create({
     schema: editorSchema,
-    initialContent: [{ type: "paragraph", content: "One" }],
+    initialContent,
   });
 }
 
@@ -19,6 +31,46 @@ function sideMenuStub() {
     freezeMenu: vi.fn(),
     unfreezeMenu: vi.fn(),
   };
+}
+
+function blockTexts(editor: TestEditor) {
+  return editor.document.map((candidate) =>
+    (candidate.content as { text?: string }[])
+      .map((item) => item.text ?? "")
+      .join(""),
+  );
+}
+
+/**
+ * Mirrors the authoring side menu: recomputes move eligibility from the live
+ * editor whenever a menu action moves the handled block.
+ */
+function MoveHarness({
+  editor,
+  block,
+  onBlockMoved,
+}: {
+  editor: TestEditor;
+  block: TestBlock;
+  onBlockMoved?: (block: Block) => void;
+}) {
+  const [, setRevision] = useState(0);
+  const current = editor.getBlock(block.id) ?? block;
+  const eligibility = getMoveEligibility(editor as never, current.id);
+
+  return (
+    <BlockHandleMenu
+      editor={editor as never}
+      block={current as never}
+      canMoveDown={eligibility.canMoveDown}
+      canMoveUp={eligibility.canMoveUp}
+      sideMenu={sideMenuStub()}
+      onBlockMoved={(moved) => {
+        onBlockMoved?.(moved);
+        setRevision((revision) => revision + 1);
+      }}
+    />
+  );
 }
 
 function renderHandle(withInteractionObserver = false) {
@@ -44,6 +96,30 @@ function renderHandle(withInteractionObserver = false) {
 }
 
 describe("block drag handle menu", () => {
+  it.each([
+    ["up", ["Two", "Three", "One", "Four"]],
+    ["down", ["One", "Four", "Two", "Three"]],
+  ])("moves the complete selected block range %s", (direction, expected) => {
+    const editor = buildEditor([
+      { type: "paragraph", content: "One" },
+      { type: "paragraph", content: "Two" },
+      { type: "paragraph", content: "Three" },
+      { type: "paragraph", content: "Four" },
+    ]);
+    const positions: Record<string, number> = {};
+    editor.prosemirrorState.doc.descendants((node, position) => {
+      if (node.isText && node.text) positions[node.text] = position;
+    });
+    editor._tiptapEditor.commands.setTextSelection({
+      from: positions.Two,
+      to: positions.Three + "Three".length,
+    });
+    expect(editor.getSelection()?.blocks).toHaveLength(2);
+    render(<MoveHarness editor={editor} block={editor.document[1]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open block menu" }));
+    fireEvent.click(screen.getByRole("button", { name: `Move ${direction}` }));
+    expect(blockTexts(editor)).toEqual(expected);
+  });
   it("offers adding a block from the handle menu", async () => {
     const editor = buildEditor();
     const onChooseBlock = vi.fn();
@@ -125,7 +201,7 @@ describe("block drag handle menu", () => {
     expect(sideMenu.unfreezeMenu).toHaveBeenCalled();
   });
 
-  it("moves the block down from the menu", () => {
+  it("moves the selected block down and keeps the menu open", () => {
     const editor = BlockNoteEditor.create({
       schema: editorSchema,
       initialContent: [
@@ -133,27 +209,24 @@ describe("block drag handle menu", () => {
         { type: "paragraph", content: "Two" },
       ],
     });
-    const sideMenu = sideMenuStub();
+    const targetId = editor.document[0].id;
     render(
       <BlockHandleMenu
         editor={editor as never}
         block={editor.document[0] as never}
         canMoveDown
         canMoveUp={false}
-        sideMenu={sideMenu}
+        sideMenu={sideMenuStub()}
       />,
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Open block menu" }));
     fireEvent.click(screen.getByRole("button", { name: "Move down" }));
 
-    const texts = editor.document.map((candidate) =>
-      (candidate.content as { text?: string }[])
-        .map((item) => item.text ?? "")
-        .join(""),
-    );
-    expect(texts).toEqual(["Two", "One"]);
-    expect(sideMenu.unfreezeMenu).toHaveBeenCalled();
+    expect(blockTexts(editor)).toEqual(["Two", "One"]);
+    expect(editor.document[1].id).toBe(targetId);
+    expect(editor.getTextCursorPosition().block.id).toBe(targetId);
+    expect(screen.getByText("Delete block")).toBeVisible();
   });
 
   it("derives movement eligibility across nesting boundaries", () => {
@@ -198,15 +271,15 @@ describe("block drag handle menu", () => {
       ],
     });
     const nested = editor.document[0].children[0];
+    const targetId = nested.id;
 
-    const sideMenu = sideMenuStub();
     render(
       <BlockHandleMenu
         editor={editor as never}
         block={nested as never}
         canMoveDown
         canMoveUp={false}
-        sideMenu={sideMenu}
+        sideMenu={sideMenuStub()}
       />,
     );
 
@@ -220,6 +293,140 @@ describe("block drag handle menu", () => {
           .join(""),
       ),
     ).toEqual(["Two", "One"]);
+    expect(editor.getTextCursorPosition().block.id).toBe(targetId);
+    expect(screen.getByText("Delete block")).toBeVisible();
+  });
+
+  it("moves the handled block rather than the block holding the caret", () => {
+    const editor = buildEditor([
+      { type: "paragraph", content: "One" },
+      { type: "paragraph", content: "Two" },
+      { type: "paragraph", content: "Three" },
+    ]);
+    const targetId = editor.document[0].id;
+    editor.setTextCursorPosition(editor.document[2]);
+
+    render(
+      <BlockHandleMenu
+        editor={editor as never}
+        block={editor.document[0] as never}
+        canMoveDown
+        canMoveUp={false}
+        sideMenu={sideMenuStub()}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Open block menu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Move down" }));
+
+    expect(blockTexts(editor)).toEqual(["Two", "One", "Three"]);
+    expect(editor.document[1].id).toBe(targetId);
+    expect(editor.getTextCursorPosition().block.id).toBe(targetId);
+    expect(screen.getByText("Delete block")).toBeVisible();
+  });
+
+  it("moves the handled block through four consecutive Move down presses", () => {
+    const editor = buildEditor([
+      { type: "paragraph", content: "One" },
+      { type: "paragraph", content: "Two" },
+      { type: "paragraph", content: "Three" },
+      { type: "paragraph", content: "Four" },
+      { type: "paragraph", content: "Five" },
+    ]);
+    const targetId = editor.document[0].id;
+    const onBlockMoved = vi.fn();
+    render(
+      <MoveHarness
+        editor={editor}
+        block={editor.document[0] as never}
+        onBlockMoved={onBlockMoved}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Open block menu" }));
+    expect(screen.getByRole("button", { name: "Move up" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Move down" })).toBeEnabled();
+
+    for (let move = 0; move < 4; move += 1) {
+      fireEvent.click(screen.getByRole("button", { name: "Move down" }));
+      expect(screen.getByText("Delete block")).toBeVisible();
+      expect(editor.getTextCursorPosition().block.id).toBe(targetId);
+    }
+
+    expect(blockTexts(editor)).toEqual(["Two", "Three", "Four", "Five", "One"]);
+    expect(screen.getByRole("button", { name: "Move up" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Move down" })).toBeDisabled();
+    expect(onBlockMoved).toHaveBeenCalledTimes(4);
+    expect(
+      onBlockMoved.mock.calls.map(([moved]) => (moved as Block).id),
+    ).toEqual([targetId, targetId, targetId, targetId]);
+  });
+
+  it("updates disabled move boundaries when moving to an edge and back", () => {
+    const editor = buildEditor([
+      { type: "paragraph", content: "One" },
+      { type: "paragraph", content: "Two" },
+    ]);
+    const targetId = editor.document[0].id;
+    render(<MoveHarness editor={editor} block={editor.document[0] as never} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Open block menu" }));
+    expect(screen.getByRole("button", { name: "Move up" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Move down" })).toBeEnabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Move down" }));
+    expect(editor.document[1].id).toBe(targetId);
+    expect(screen.getByRole("button", { name: "Move up" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Move down" })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Move up" }));
+    expect(editor.document[0].id).toBe(targetId);
+    expect(editor.getTextCursorPosition().block.id).toBe(targetId);
+    expect(screen.getByRole("button", { name: "Move up" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Move down" })).toBeEnabled();
+    expect(blockTexts(editor)).toEqual(["One", "Two"]);
+  });
+
+  it("moves a nested block out of and back into its parent", () => {
+    const editor = buildEditor([
+      {
+        type: "bulletListItem",
+        content: "Parent",
+        children: [
+          { type: "bulletListItem", content: "One" },
+          { type: "bulletListItem", content: "Two" },
+        ],
+      },
+    ]);
+    const target = editor.document[0].children[1];
+    const targetId = target.id;
+    render(<MoveHarness editor={editor} block={target as never} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Open block menu" }));
+    expect(screen.getByRole("button", { name: "Move down" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Move down" }));
+
+    expect(editor.document[1].id).toBe(targetId);
+    expect(editor.document[0].children).toHaveLength(1);
+    expect(editor.getTextCursorPosition().block.id).toBe(targetId);
+    expect(screen.getByText("Delete block")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Move up" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Move down" })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Move up" }));
+
+    expect(editor.document[0].children[1].id).toBe(targetId);
+    expect(editor.getTextCursorPosition().block.id).toBe(targetId);
+    expect(screen.getByText("Delete block")).toBeVisible();
+    expect(
+      editor.document[0].children.map((candidate) =>
+        (candidate.content as { text?: string }[])
+          .map((item) => item.text ?? "")
+          .join(""),
+      ),
+    ).toEqual(["One", "Two"]);
+    expect(screen.getByRole("button", { name: "Move up" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Move down" })).toBeEnabled();
   });
 
   it("applies a background color to the block", () => {

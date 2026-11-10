@@ -34,9 +34,10 @@ export type BlockHandleEditor = {
   focus?: () => void;
   getBlock: (blockId: string) => Block | undefined;
   getSelection: () => { blocks?: Block[] } | undefined;
-  moveBlocksDown: (block: Block) => void;
-  moveBlocksUp: (block: Block) => void;
+  moveBlocksDown: (block?: Block) => void;
+  moveBlocksUp: (block?: Block) => void;
   removeBlocks: (blocks: Block[]) => void;
+  setTextCursorPosition: (block: Block, placement?: "start" | "end") => void;
   updateBlock: (
     block: Block,
     update: { props: Record<string, unknown> },
@@ -49,6 +50,7 @@ export type BlockHandleMenuProps = {
   sideMenu: BlockHandleSideMenu;
   canMoveDown?: boolean;
   canMoveUp?: boolean;
+  onBlockMoved?: (block: Block) => void;
   onInteractionChange?: (kind: "popover" | "drag", active: boolean) => void;
   blockChoices?: {
     title: string;
@@ -74,12 +76,14 @@ export function BlockHandleMenu({
   sideMenu,
   canMoveDown = true,
   canMoveUp = true,
+  onBlockMoved,
   onInteractionChange,
   blockChoices,
   onChooseBlock,
 }: BlockHandleMenuProps) {
   const [open, setOpen] = useState(false);
   const [choosing, setChoosing] = useState(false);
+  const [, setMoveRevision] = useState(0);
   const blockProps = block.props as Record<string, unknown>;
   const supportsBackground = "backgroundColor" in blockProps;
   const supportsTextColor = "textColor" in blockProps;
@@ -147,9 +151,20 @@ export function BlockHandleMenu({
       closeMenu();
       return;
     }
-    if (direction === "up") editor.moveBlocksUp(target);
-    else editor.moveBlocksDown(target);
-    closeMenu();
+
+    // Keep a selection that includes this handle's block so a selected range
+    // moves together. Otherwise move only the block the handle belongs to.
+    // The panel stays open so Move can be pressed repeatedly.
+    const selectedBlocks = editor.getSelection()?.blocks;
+    if (!selectedBlocks?.some((selected) => selected.id === target.id)) {
+      editor.setTextCursorPosition(target);
+    }
+    if (direction === "up") editor.moveBlocksUp();
+    else editor.moveBlocksDown();
+
+    const moved = editor.getBlock(target.id) ?? target;
+    onBlockMoved?.(moved);
+    setMoveRevision((revision) => revision + 1);
   };
 
   return (

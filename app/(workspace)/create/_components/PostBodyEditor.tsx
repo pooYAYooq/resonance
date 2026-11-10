@@ -9,12 +9,12 @@ import {
   defaultBlockSpecs,
   defaultStyleSpecs,
 } from "@blocknote/core";
-import { HistoryExtension } from "@blocknote/core/extensions";
 import {
-  blockTypeSelectItems,
-  FormattingToolbar,
+  HistoryExtension,
+  SyntaxHighlightingExtension,
+} from "@blocknote/core/extensions";
+import {
   FormattingToolbarController,
-  getFormattingToolbarItems,
   useBlockNoteEditor,
   useCreateBlockNote,
 } from "@blocknote/react";
@@ -63,6 +63,11 @@ import { isSafeAuthorLink } from "@/lib/safe-link";
 import { createEditorCodeHighlighter } from "@/lib/shiki/highlight-code";
 import { useBlockNoteFileUpload } from "@/lib/use-inline-image-upload";
 import { AuthoringSideMenuController } from "./AuthoringSideMenu";
+import { BodyFormattingToolbar } from "./BodyFormattingToolbar";
+import {
+  MobileEditorToolbar,
+  useTouchEditorLayout,
+} from "./MobileEditorToolbar";
 
 /**
  * The authoring schema intentionally begins with every installed BlockNote
@@ -85,94 +90,13 @@ export const editorSchema = BlockNoteSchema.create({
     codeBlock: createCodeBlockSpec({
       defaultLanguage: "text",
       supportedLanguages: blockNoteSupportedLanguages,
-      createHighlighter: createEditorCodeHighlighter,
     }),
   },
   styleSpecs: defaultStyleSpecs,
 });
 
 export { isSafeAuthorLink } from "@/lib/safe-link";
-
-export function BodyFormattingToolbar() {
-  const editor = useBlockNoteEditor();
-  // The native selector checks prop types, but not allowed level values. Its
-  // default heading entries also carry a toggle prop our schema excludes.
-  const items = blockTypeSelectItems(editor.dictionary).flatMap((item) => {
-    if (item.type !== "heading") return [item];
-    const level = item.props?.level;
-    if (
-      item.props?.isToggleable ||
-      !HEADING_LEVELS.some((allowed) => allowed === level)
-    )
-      return [];
-    return [{ ...item, props: { level: level as number } }];
-  });
-  const controls = getFormattingToolbarItems(items);
-  const styleKeys = new Set([
-    "boldStyleButton",
-    "italicStyleButton",
-    "underlineStyleButton",
-    "strikeStyleButton",
-  ]);
-  const alignmentKeys = new Set([
-    "textAlignLeftButton",
-    "textAlignCenterButton",
-    "textAlignRightButton",
-  ]);
-  const actionKeys = new Set([
-    "colorStyleButton",
-    "nestBlockButton",
-    "unnestBlockButton",
-    "createLinkButton",
-    "addCommentButton",
-    "addTiptapCommentButton",
-  ]);
-  const groups = [
-    {
-      label: "Block type and file actions",
-      controls: controls.filter(
-        (control) =>
-          !styleKeys.has(String(control.key)) &&
-          !alignmentKeys.has(String(control.key)) &&
-          !actionKeys.has(String(control.key)),
-      ),
-    },
-    {
-      label: "Text styles",
-      controls: controls.filter((control) =>
-        styleKeys.has(String(control.key)),
-      ),
-    },
-    {
-      label: "Alignment",
-      controls: controls.filter((control) =>
-        alignmentKeys.has(String(control.key)),
-      ),
-    },
-    {
-      label: "More formatting",
-      controls: controls.filter((control) =>
-        actionKeys.has(String(control.key)),
-      ),
-    },
-  ];
-
-  return (
-    <FormattingToolbar blockTypeSelectItems={items}>
-      {groups.map((group) => (
-        <div
-          key={group.label}
-          role="group"
-          aria-label={group.label}
-          data-density-toolbar-group
-          className="flex flex-wrap items-center gap-1"
-        >
-          {group.controls}
-        </div>
-      ))}
-    </FormattingToolbar>
-  );
-}
+export { BodyFormattingToolbar } from "./BodyFormattingToolbar";
 
 /**
  * Persistent visible history controls. BlockNote's default toolbar exposes no
@@ -498,6 +422,7 @@ const PostBodyEditor = forwardRef<PostBodyEditorHandle, PostBodyEditorProps>(
   ) {
     const { resolvedTheme } = useTheme();
     const editorTheme = resolvedTheme === "dark" ? "dark" : "light";
+    const touchLayout = useTouchEditorLayout();
     // The editor captures `pasteHandler` once, so the notice callback must be
     // read through a ref to stay current across renders.
     const onPasteNoticeRef = useRef(onPasteNotice);
@@ -514,6 +439,11 @@ const PostBodyEditor = forwardRef<PostBodyEditorHandle, PostBodyEditorProps>(
     });
     const editor = useCreateBlockNote({
       schema: editorSchema,
+      extensions: [
+        SyntaxHighlightingExtension({
+          createHighlighter: createEditorCodeHighlighter,
+        }),
+      ],
       initialContent: getInitialEditorContent(initialContent) as never,
       links: { isValidLink: isSafeAuthorLink },
       pasteHandler: ({ editor, defaultPasteHandler }) => {
@@ -651,10 +581,16 @@ const PostBodyEditor = forwardRef<PostBodyEditorHandle, PostBodyEditorProps>(
           onBlur={onBlur}
         >
           <HistoryControls resetKey={historyResetKey} />
-          <FormattingToolbarController
-            formattingToolbar={BodyFormattingToolbar}
-          />
-          <AuthoringSideMenuController />
+          {touchLayout ? (
+            <MobileEditorToolbar />
+          ) : (
+            <>
+              <FormattingToolbarController
+                formattingToolbar={BodyFormattingToolbar}
+              />
+              <AuthoringSideMenuController />
+            </>
+          )}
         </BlockNoteView>
       </div>
     );
