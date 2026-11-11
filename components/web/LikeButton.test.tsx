@@ -6,8 +6,10 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
+import { hydrateRoot } from "react-dom/client";
 import { LikeButton } from "./LikeButton";
 import type { Id } from "@/convex/_generated/dataModel";
 
@@ -113,5 +115,30 @@ describe("LikeButton", () => {
       "aria-label",
       "Like this post",
     );
+  });
+
+  it("hydrates safely when authentication resolves before the first client render", async () => {
+    useConvexAuthState.mockReturnValue({
+      isAuthenticated: true,
+      isLoading: true,
+    });
+    const host = document.createElement("div");
+    host.innerHTML = renderToString(<LikeButton {...baseProps} />);
+    document.body.append(host);
+    useConvexAuthState.mockReturnValue({
+      isAuthenticated: true,
+      isLoading: false,
+    });
+    const onRecoverableError = vi.fn();
+    let root: ReturnType<typeof hydrateRoot>;
+    await act(async () => {
+      root = hydrateRoot(host, <LikeButton {...baseProps} />, {
+        onRecoverableError,
+      });
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(host.querySelector("button")).not.toBeDisabled();
+    await act(async () => root.unmount());
+    host.remove();
   });
 });

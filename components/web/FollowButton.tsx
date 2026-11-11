@@ -19,6 +19,7 @@ import { useRouter } from "next/navigation";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-hydrated";
 import { Button } from "@/components/ui/button";
 import { Loader2, UserPlus, UserCheck } from "lucide-react";
 import { toast } from "sonner";
@@ -51,11 +52,15 @@ export function FollowButton({
 }: FollowButtonProps) {
   const [isPending, startTransition] = useTransition();
   const { isAuthenticated, isLoading } = useConvexAuth();
+  const hydrated = useHydrated();
+  // Match server markup even when authentication resolves before the first
+  // client render of a deferred boundary.
+  const authPending = !hydrated || isLoading;
   const router = useRouter();
 
   const isFollowingQuery = useQuery(
     api.follows.isFollowing,
-    !isLoading && isAuthenticated ? { followingId: profileUserId } : "skip",
+    !authPending && isAuthenticated ? { followingId: profileUserId } : "skip",
   );
   const toggleFollow = useMutation(api.follows.toggleFollow);
 
@@ -73,7 +78,7 @@ export function FollowButton({
 
   const resolvingFollow = isAuthenticated && isFollowingQuery === undefined;
   const handleClick = () => {
-    if (isPending || isLoading || resolvingFollow) return;
+    if (isPending || authPending || resolvingFollow) return;
     if (!isAuthenticated) {
       router.push(buildAuthHref("/auth/login", getCurrentReturnTo()));
       return;
@@ -119,7 +124,7 @@ export function FollowButton({
           : undefined
       }
       onClick={handleClick}
-      disabled={isPending || isLoading || resolvingFollow}
+      disabled={isPending || authPending || resolvingFollow}
       aria-label={
         localFollowing
           ? `Unfollow ${authorName}`

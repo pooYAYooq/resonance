@@ -2,7 +2,7 @@
 import { Loader2 } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useSyncExternalStore, useTransition } from "react";
+import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useConvexAuth, useMutation } from "convex/react";
 import { toast } from "sonner";
@@ -11,13 +11,10 @@ import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { commentBodySchema } from "@/schemas/comment";
 import { buildAuthHref, getCurrentReturnTo } from "@/lib/auth-return";
+import { useHydrated } from "@/lib/use-hydrated";
 import { Field, FieldError, FieldLabel } from "../ui/field";
 import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
-
-const subscribe = () => () => {};
-const browserSnapshot = () => true;
-const serverSnapshot = () => false;
 
 /** Shared post-level reply form for the reader and focused comment view. */
 export function CommentComposer({
@@ -27,11 +24,7 @@ export function CommentComposer({
 }) {
   const [isPending, startTransition] = useTransition();
   const { isAuthenticated, isLoading } = useConvexAuth();
-  const hydrated = useSyncExternalStore(
-    subscribe,
-    browserSnapshot,
-    serverSnapshot,
-  );
+  const hydrated = useHydrated();
   const router = useRouter();
   // React Hook Form with Zod validation. Only the body field is user-provided;
   // The owning view supplies postId; it is injected in the submit handler.

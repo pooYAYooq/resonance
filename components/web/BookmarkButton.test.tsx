@@ -9,6 +9,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
+import { hydrateRoot } from "react-dom/client";
 import type { Id } from "@/convex/_generated/dataModel";
 
 const {
@@ -279,5 +281,30 @@ describe("BookmarkButton", () => {
     await userEvent.setup().click(button);
     expect(useMutationMock).not.toHaveBeenCalled();
     expect(useQueryMock).toHaveBeenLastCalledWith("skip");
+  });
+
+  it("hydrates safely when authentication resolves before the first client render", async () => {
+    useConvexAuthState.mockReturnValue({
+      isAuthenticated: true,
+      isLoading: true,
+    });
+    const host = document.createElement("div");
+    host.innerHTML = renderToString(<BookmarkButton {...baseProps} />);
+    document.body.append(host);
+    useConvexAuthState.mockReturnValue({
+      isAuthenticated: true,
+      isLoading: false,
+    });
+    const onRecoverableError = vi.fn();
+    let root: ReturnType<typeof hydrateRoot>;
+    await act(async () => {
+      root = hydrateRoot(host, <BookmarkButton {...baseProps} />, {
+        onRecoverableError,
+      });
+    });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(host.querySelector("button")).not.toBeDisabled();
+    await act(async () => root.unmount());
+    host.remove();
   });
 });
