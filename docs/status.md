@@ -17,8 +17,11 @@ and verification. [Density](DENSITY.md) is implemented and verified in merged
 PR #135. Interaction states are implemented with accepted verification gaps
 recorded in [interaction evidence](INTERACTION_STATES_EVIDENCE.md); component
 consolidation is implemented in this revision, with usage rules and
-verification in [Components](COMPONENTS.md). Final visual-system verification
-remains in progress for V1-21.
+verification in [Components](COMPONENTS.md). The final integrated verification
+is recorded in [visual-system evidence](VISUAL_SYSTEM_EVIDENCE.md); the
+Dashboard and Analytics page shells were corrected during the pass. V1-21
+remains in progress until that verification is reviewed and merged. The
+Analytics metric-title wrap is deferred to PK's later wording and visual pass.
 V1-20 is complete: the author gallery, feed, Blog, and Saved/Liked cards share
 the post-card primitives, and the collection matrix from 320 to 1920 is recorded
 in
@@ -29,12 +32,13 @@ after V1-21/V1-23 and before release readiness.
 
 ## Next action
 
-Component consolidation is implemented in this revision, with usage rules and
-verification in [Components](COMPONENTS.md). The shared public layout for Navbar
-continuity is implemented and verified in this revision, with results in
-[shared layout evidence](SHARED_LAYOUT_EVIDENCE.md) and remaining browser gaps
-in [known limitations](KNOWN_LIMITATIONS.md). The change is ready for review;
-final visual-system verification follows that unit.
+The integrated visual-system verification is complete for this branch and
+recorded in [visual-system evidence](VISUAL_SYSTEM_EVIDENCE.md). Prepare the
+verification PR from the current diff, keeping the Dashboard/Analytics shell
+fixes and the deferred Analytics metric-title decision visible. The shared
+public layout for Navbar continuity remains recorded in
+[shared layout evidence](SHARED_LAYOUT_EVIDENCE.md), with remaining browser gaps
+in [known limitations](KNOWN_LIMITATIONS.md).
 
 The shared comment composer and surrounding section spacing use the role scale;
 comment-row spacing remains deliberate, as recorded in

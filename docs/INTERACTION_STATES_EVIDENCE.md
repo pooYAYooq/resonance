@@ -218,6 +218,14 @@ this document remain evidence for the revisions on which they were made.
   motion. Physical-device editor behavior remains a recorded gap rather than
   a passing check.
 
+### Integrated close-out
+
+On 2026-11-12 the integrated pass loaded populated notification rows and the
+drawer, checked the mobile Topics disclosure, and verified that normal-motion
+Escape closed the mobile navigation and notification drawers and returned focus
+to their triggers. See [visual-system evidence](VISUAL_SYSTEM_EVIDENCE.md).
+Device, screen-reader and reduced-motion gaps remain as recorded above.
+
 ### Review follow-up
 
 A Chromium computed-style check on synthetic checkbox controls using the app stylesheet confirmed focused checked and unchecked borders match `--primary` and `--input` respectively in light and dark themes, with a solid focus outline. This does not replace a check of the actual tag selector. The active navigation marker still requires rendered verification in expanded, collapsed and mobile layouts.

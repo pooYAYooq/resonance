@@ -203,8 +203,14 @@ Source: `docs/PHASE_3A.md` 3A.5.
   states are implemented with accepted gaps in
   [interaction evidence](docs/INTERACTION_STATES_EVIDENCE.md). Component
   consolidation is implemented in this revision with usage rules and
-  verification in [Components](docs/COMPONENTS.md); final visual-system
-  verification remains, and V1-21 is In progress.
+  verification in [Components](docs/COMPONENTS.md). Final integrated
+  verification is recorded in
+  [visual-system evidence](docs/VISUAL_SYSTEM_EVIDENCE.md); the Dashboard and
+  Analytics page shells were corrected during that pass. V1-21 remains In
+  progress until the verification is reviewed and merged.
+- The Analytics `New Followers (30 days)` metric title wraps in the 1280px
+  four-card row. PK will handle the wording and visual in a later pass; the
+  verification branch leaves the copy unchanged.
 - V1-21 includes Follow/Following colors and the light-theme observations
   from V1-11: primary button text at 3.12:1 and focus border at 2.96:1.
 - V1-22 retains broader page-state work. Malformed editor-target recovery is

@@ -207,21 +207,30 @@ work was uncommitted at this checkpoint; it later passed Terra High review.
   notification-drawer follow-ups. The final full-branch review by GPT-6.1-Terra
   High returned Pass with no actionable findings; it confirmed the source
   fingerprint and tracked diff but did not rerun the tests or browser checks.
-- Still open for the final matrix: the Welcome dialog's authored 44/38/10px
-  composition was opened and closed without overflow but not measured; the
-  username two-description and country help/error states are component-tested
-  but not reachable in the current profile form; a browser sample with body
-  headings, lists, media and code remains; the Review entry check and detailed
-  account/topic menu inspection remain. Component tests cover the behaviour;
-  these are visual acceptance gaps, not claimed passes.
+- At this checkpoint, still open for the final matrix: the Welcome dialog's
+  authored 44/38/10px composition was opened and closed without overflow but
+  not measured; the username two-description and country help/error states are
+  component-tested but not reachable in the current profile form; a browser
+  sample with body headings, lists, media and code remained; the Review entry
+  check and detailed account/topic menu inspection remained. Component tests
+  cover the behaviour; these were visual acceptance gaps, not claimed passes.
+- **Integrated close-out, 2026-11-12.** The Welcome composition, rich reader
+  body with headings, lists, media and code, Review entry with a cover, and the
+  account/topic menus were checked in
+  [visual-system evidence](VISUAL_SYSTEM_EVIDENCE.md). The username/country
+  states remain component-only. The Analytics `New Followers (30 days)` metric
+  title wraps in the 1280px four-card row; PK will handle that wording and
+  visual in a later pass. The Dashboard and Analytics page shells were added
+  during the close-out.
 
 ## Remaining acceptance
 
 Task 1, Task 2, the Dashboard/marketing adoption and Task 3 passed independent
 review. PK accepted the combined screens after the Blog card-row and
 notification-drawer follow-ups, the full required suite passed, and the final
-full-branch review returned Pass. The visual gaps listed above remain. No
-untested state is a pass.
+full-branch review returned Pass. The integrated close-out resolved the listed
+browser gaps except the Analytics metric-title wrap, which PK deferred to a
+later wording and visual pass. No untested state is a pass.
 
 ## Retest triggers
 
