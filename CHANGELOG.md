@@ -280,6 +280,9 @@ work is tracked in `ROADMAP.md`.
 
 ### Fixed
 
+- Dashboard and Analytics now use the same workspace page gutters, maximum
+  width, and vertical rhythm as the other workspace pages, so their headings and
+  cards no longer sit against the viewport or sidebar edge.
 - Save, Like, and Follow buttons now match the server's auth-loading markup
   during hydration, so they no longer stay disabled when authentication
   resolves before a deferred hydration pass.

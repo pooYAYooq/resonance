@@ -64,12 +64,17 @@ evidence resolves them. The previous detailed delivery history remains in
 ## Spacing
 
 - The spacing matrix covers the listed surfaces at 375px and 1280px in both
-  themes. The Welcome dialog's authored 44/38/10px composition was opened and
-  closed without overflow but not measured; the username two-description and
-  country help/error states are component-tested but not reachable in the
-  current profile form; a browser sample with body headings, lists, media and
-  code, the Review entry check, and detailed account/topic menu inspection
-  remain. See [spacing evidence](SPACING_EVIDENCE.md).
+  themes. The integrated pass checked the Welcome dialog visually, a rich
+  reader with body headings, lists, media and code, Review with a cover, and
+  the account/topic menus; see
+  [visual-system evidence](VISUAL_SYSTEM_EVIDENCE.md). The Welcome dialog's
+  exact authored 44/38/10px internals were not re-measured. The username
+  two-description and country help/error states remain component-tested but are
+  not reachable in the current profile form. See
+  [spacing evidence](SPACING_EVIDENCE.md).
+- The Analytics `New Followers (30 days)` metric title wraps to two lines in
+  the 1280px four-card row. PK will handle the wording and visual in a later
+  pass; see [visual-system evidence](VISUAL_SYSTEM_EVIDENCE.md).
 
 ## Saved and Liked collections
 
@@ -238,7 +243,12 @@ evidence resolves them. The previous detailed delivery history remains in
   reachable, so they remain as recorded disposable fixtures; see
   [notifications verification](NOTIFICATIONS_EVIDENCE.md). The earlier
   `acceptanceauthor`/`acceptanceviewer` fixtures no longer exist on this
-  deployment.
+  deployment. The integrated visual pass added
+  `visual-check-1794401883317@example.com` (`/u/reso_tnenaxd9fc`, display name
+  Visual Check); its welcome was dismissed and its temporary post was deleted,
+  so it has no remaining posts or selections. It remains as a recorded
+  disposable fixture because account deletion is not reachable; see
+  [visual-system evidence](VISUAL_SYSTEM_EVIDENCE.md).
 
 ## Published management rows
 

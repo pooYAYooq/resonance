@@ -15,4 +15,22 @@ describe("Dashboard analytics route", () => {
       screen.getByRole("heading", { name: "Analytics" }),
     ).toBeInTheDocument();
   });
+
+  it("wraps the summary in the workspace page shell", () => {
+    render(<AnalyticsRoute />);
+
+    const shell = screen
+      .getByRole("heading", { name: "Analytics" })
+      .closest("div");
+
+    expect(shell).toHaveClass(
+      "mx-auto",
+      "w-full",
+      "max-w-6xl",
+      "px-page-gutter",
+      "py-page-block",
+      "sm:px-page-gutter-md",
+      "lg:px-page-gutter-lg",
+    );
+  });
 });
