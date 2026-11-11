@@ -23,6 +23,7 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { buildAuthHref, getCurrentReturnTo } from "@/lib/auth-return";
+import { useOptionalAuthoringExit } from "@/components/web/AuthoringExitProvider";
 import { buildProfilePath } from "@/lib/username";
 import { ProfileIdentityForm } from "./_components/ProfileIdentityForm";
 import { SelectedWorkEditor } from "./_components/SelectedWorkEditor";
@@ -51,6 +52,7 @@ function sameSaveStatus(
 export default function EditProfileRoute() {
   const { isAuthenticated, isLoading } = useConvexAuth();
   const router = useRouter();
+  const isSigningOut = useOptionalAuthoringExit()?.isSigningOut ?? false;
   const [saveRequest, setSaveRequest] = useState(0);
   const [sectionSaveStatus, setSectionSaveStatus] = useState({
     identity: CLEAN_SAVE_STATUS,
@@ -62,10 +64,10 @@ export default function EditProfileRoute() {
   );
 
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    if (!isSigningOut && !isLoading && !isAuthenticated) {
       router.push(buildAuthHref("/auth/login", getCurrentReturnTo()));
     }
-  }, [isLoading, isAuthenticated, router]);
+  }, [isLoading, isAuthenticated, isSigningOut, router]);
 
   const requestSave = useCallback(() => {
     setSaveRequest((request) => request + 1);

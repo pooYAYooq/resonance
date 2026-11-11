@@ -147,6 +147,8 @@ app/
         reviewSnapshot.ts     # Reviewed content, cover intent, and submission builders for frozen Review
         useDraftRecovery.ts   # New/draft local recovery; published edits stay page-local
         EditorAbandonDialog.tsx # Start fresh / Cancel update confirmation with blocked state
+    profile/edit/             # Authenticated identity and selected-work editor
+    settings/page.tsx         # Appearance and account configuration
     dashboard/
       layout.tsx              # Metadata-only child layout
       page.tsx                # Dashboard root with drafts and published-post previews
@@ -171,39 +173,36 @@ app/
         DeletePostDialog.tsx   # Confirmed draft and published deletion with pending/error and focus
     _components/              # Workspace shell, sidebar, mobile drawer, utilities, and navigation
       WorkspacePreviewContext.tsx # Lets Review temporarily replace workspace navigation chrome
-  (marketing)/                # Public marketing routes (Navbar + marketing Footer)
-    layout.tsx                # SiteShell with the marketing footer
-    page.tsx                  # Landing page (public, auth-aware redirect)
-    _components/              # Landing page sections
-      HeroSection.tsx
-      FeaturesSection.tsx
-      RecentPostsSection.tsx
-      RecentPostsSkeleton.tsx
-      StatsSection.tsx
-  (site)/                     # Reader routes (Navbar + compact Footer)
-    layout.tsx                # SiteShell with the compact footer
-    blog/
-      page.tsx                # Blog route with normalized URL state
-      _components/            # Search, Topics, states, summaries, and paginated results
-      [postId]/
-        page.tsx              # Single post view with likes, comments, and publication timestamps
-        comments/[commentId]/ # Focused conversation, server-loaded target + live updates
-    feed/page.tsx              # Redirects to /dashboard/feed
-    liked/page.tsx            # Redirect to /dashboard/liked
-    notifications/page.tsx    # Redirects to /dashboard/notifications
-    profile/edit/
-      page.tsx                # Authenticated identity + selected-work editor
-      _components/            # ProfileIdentityForm, CountryPicker, SelectedWorkEditor, edit-state helpers
-    saved/page.tsx            # Redirect to /dashboard/saved
-    settings/
-      page.tsx                # Appearance and account configuration
-    u/[username]/
-      page.tsx                # Public author page: hero band, identity, socials, stats, action, bounded work
-      not-found.tsx           # Route-scoped 404 shared with the missing-profile path
-      _components/            # AuthorProfile (canvas) + AuthorShowcase (bounded live work)
-      posts/
-        page.tsx              # Public catalogue: compact header over the paged published-post list
-        _components/          # AuthorCatalogue (12-per-page list) + CatalogueQueryBoundary (retry)
+  (public)/                   # Shared public Navbar and page-entry focus
+    layout.tsx                # Persistent SiteShell
+    (marketing)/              # Marketing footer and Home
+      layout.tsx                # Selects the marketing footer
+      page.tsx                  # Landing page (public, auth-aware redirect)
+      _components/              # Landing page sections
+        HeroSection.tsx
+        FeaturesSection.tsx
+        RecentPostsSection.tsx
+        RecentPostsSkeleton.tsx
+        StatsSection.tsx
+    (site)/                   # Reader routes and compact footer
+      layout.tsx                # Selects the compact footer
+      blog/
+        page.tsx                # Blog route with normalized URL state
+        _components/            # Search, Topics, states, summaries, and paginated results
+        [postId]/
+          page.tsx              # Single post view with likes, comments, and publication timestamps
+          comments/[commentId]/ # Focused conversation, server-loaded target + live updates
+      feed/page.tsx              # Redirects to /dashboard/feed
+      liked/page.tsx            # Redirect to /dashboard/liked
+      notifications/page.tsx    # Redirects to /dashboard/notifications
+      saved/page.tsx            # Redirect to /dashboard/saved
+      u/[username]/
+        page.tsx                # Public author page: hero band, identity, socials, stats, action, bounded work
+        not-found.tsx           # Route-scoped 404 shared with the missing-profile path
+        _components/            # AuthorProfile (canvas) + AuthorShowcase (bounded live work)
+        posts/
+          page.tsx              # Public catalogue: compact header over the paged published-post list
+          _components/          # AuthorCatalogue (12-per-page list) + CatalogueQueryBoundary (retry)
   auth/                       # Auth routes (login, sign-up)
     login/page.tsx
     sign-up/page.tsx
@@ -277,7 +276,7 @@ components/
     CommentLikeButton.tsx       # Comment like button wrapper rendered on CommentCard
     CommentSection.tsx         # Live paginated article discussion with legacy anchor support
     CommentComposer.tsx        # Shared authenticated reply form for article and focused conversation
-    CommentDestination.tsx     # Server-loaded selected comment with auth-aware live updates and focus handoff
+    CommentDestination.tsx     # Server-loaded selected comment with auth-aware live updates
     CommentTimestamp.tsx       # Hydration-safe UTC initial timestamp, then reader-local time
     CommentCard.tsx
     AuthorPostCard.tsx          # Reader-facing author-work card (3:2 frame, cover recovery Retry)

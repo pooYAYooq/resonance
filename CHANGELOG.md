@@ -12,6 +12,9 @@ work is tracked in `ROADMAP.md`.
 
 ### Added
 
+- Public pages retain their navigation across Home and reader routes. Settings
+  and profile editing now use workspace navigation at their existing URLs.
+
 - A touch writing toolbar provides block insertion, formatting, colours, and
   block actions above the mobile keyboard. Interaction states and page-entry
   motion now follow shared treatments, with reduced-motion support.

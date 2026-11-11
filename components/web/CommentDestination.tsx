@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
 import { useConvexAuth, useQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
 import { api } from "@/convex/_generated/api";
@@ -22,35 +21,6 @@ export function CommentDestination({
   commentId: string;
   initialData: Destination;
 }) {
-  const root = useRef<HTMLElement>(null);
-  useEffect(() => {
-    // Drawer presence includes its exit animation and Radix focus scope.
-    const cleanup = () => {
-      observer.disconnect();
-      clearTimeout(timeout);
-      document.removeEventListener("pointerdown", cleanup, true);
-      document.removeEventListener("keydown", cleanup, true);
-    };
-    const focusDestination = () => {
-      if (document.querySelector("[data-notification-drawer]")) return;
-      cleanup();
-      const comment = document.getElementById(`comment-${commentId}`);
-      const target =
-        comment && root.current?.contains(comment)
-          ? comment
-          : root.current?.querySelector<HTMLElement>(
-              "[data-destination-heading]",
-            );
-      target?.focus({ preventScroll: true });
-    };
-    document.addEventListener("pointerdown", cleanup, true);
-    document.addEventListener("keydown", cleanup, true);
-    const observer = new MutationObserver(focusDestination);
-    observer.observe(document.body, { childList: true, subtree: true });
-    const timeout = setTimeout(cleanup, 1000);
-    focusDestination();
-    return cleanup;
-  }, [postId, commentId]);
   const { isLoading } = useConvexAuth();
   const live = useQuery(
     api.comments.getCommentDestination,
@@ -61,7 +31,6 @@ export function CommentDestination({
   if (!data)
     return (
       <section
-        ref={root}
         data-notification-destination={destination}
         className="mx-auto w-full max-w-175 py-6"
       >
@@ -84,7 +53,6 @@ export function CommentDestination({
   ) => <CommentCard key={comment._id} {...comment} commentId={comment._id} />;
   return (
     <section
-      ref={root}
       data-notification-destination={destination}
       className="mx-auto w-full max-w-175 space-y-6 py-6"
     >

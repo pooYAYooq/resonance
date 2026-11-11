@@ -16,6 +16,7 @@ const {
   pushMock,
   navigateMock,
   setThemeMock,
+  pathnameState,
 } = vi.hoisted(() => ({
   useConvexAuthState: vi.fn(),
   useQueryState: vi.fn(),
@@ -23,6 +24,7 @@ const {
   pushMock: vi.fn(),
   navigateMock: vi.fn(),
   setThemeMock: vi.fn(),
+  pathnameState: { value: "/create" },
 }));
 
 vi.mock("next-themes", () => ({
@@ -40,7 +42,7 @@ vi.mock("@/convex/_generated/api", () => ({
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: pushMock }),
-  usePathname: () => "/create",
+  usePathname: () => pathnameState.value,
 }));
 
 vi.mock("@/components/web/account-actions", () => ({
@@ -121,6 +123,7 @@ describe("AccountMenu", () => {
     await waitFor(() => expect(document.activeElement).toBe(trigger));
   });
   beforeEach(() => {
+    pathnameState.value = "/create";
     useConvexAuthState.mockReturnValue({
       isAuthenticated: true,
       isLoading: false,
@@ -132,6 +135,21 @@ describe("AccountMenu", () => {
   });
 
   afterEach(() => vi.clearAllMocks());
+
+  it.each(["same page", "modified click"])(
+    "restores the trigger after a %s link activation",
+    async (kind) => {
+      pathnameState.value = kind === "same page" ? "/u/ada" : "/blog";
+      const user = userEvent.setup();
+      render(<AccountMenu presentation="navbar" />);
+      const trigger = screen.getByRole("button", { name: /open user menu/i });
+      await user.click(trigger);
+      if (kind === "modified click") await user.keyboard("{Control>}");
+      await user.click(screen.getByRole("menuitem", { name: /profile/i }));
+      if (kind === "modified click") await user.keyboard("{/Control}");
+      await waitFor(() => expect(trigger).toHaveFocus());
+    },
+  );
 
   it("renders the shared account destinations", async () => {
     const user = userEvent.setup();

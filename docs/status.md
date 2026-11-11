@@ -30,11 +30,11 @@ after V1-21/V1-23 and before release readiness.
 ## Next action
 
 Component consolidation is implemented in this revision, with usage rules and
-verification in [Components](COMPONENTS.md). The next unit is the shared public
-layout for Navbar continuity, tracked in the
-[roadmap](../ROADMAP.md#visual-system-and-responsive-polish) and
-[known limitations](KNOWN_LIMITATIONS.md). Final visual-system verification
-follows that unit.
+verification in [Components](COMPONENTS.md). The shared public layout for Navbar
+continuity is implemented and verified in this revision, with results in
+[shared layout evidence](SHARED_LAYOUT_EVIDENCE.md) and remaining browser gaps
+in [known limitations](KNOWN_LIMITATIONS.md). The change is ready for review;
+final visual-system verification follows that unit.
 
 The shared comment composer and surrounding section spacing use the role scale;
 comment-row spacing remains deliberate, as recorded in

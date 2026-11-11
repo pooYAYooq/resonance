@@ -3,6 +3,9 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import type { FunctionReturnType } from "convex/server";
 import { api } from "@/convex/_generated/api";
 import { CommentDestination } from "./CommentDestination";
+import { PublicNavigationFocus } from "./PublicNavigationFocus";
+const testPathname = "/blog/post1/comments/comment1";
+vi.mock("next/navigation", () => ({ usePathname: () => testPathname }));
 const { query, auth } = vi.hoisted(() => ({ query: vi.fn(), auth: vi.fn() }));
 vi.mock("convex/react", () => ({
   useQuery: (...args: unknown[]) => query(...args),
@@ -98,11 +101,16 @@ function mountDestination(
   > = initialData,
 ) {
   return render(
-    <CommentDestination
-      postId="post1"
-      commentId="comment1"
-      initialData={data}
-    />,
+    <>
+      <PublicNavigationFocus />
+      <main>
+        <CommentDestination
+          postId="post1"
+          commentId="comment1"
+          initialData={data}
+        />
+      </main>
+    </>,
   );
 }
 function drawer() {
@@ -134,11 +142,32 @@ it("waits for drawer removal before focusing", async () => {
   });
   expect(screen.getAllByRole("article")[0]).toHaveFocus();
 });
+it("waits for a mobile navigation menu before focusing the selected comment", async () => {
+  const menu = document.createElement("div");
+  menu.setAttribute("data-navigation-menu", "");
+  document.body.append(menu);
+  render(
+    <>
+      <PublicNavigationFocus />
+      <main>
+        <CommentDestination
+          postId="post1"
+          commentId="comment1"
+          initialData={initialData}
+        />
+      </main>
+    </>,
+  );
+  expect(screen.getByText("The selected comment body")).not.toHaveFocus();
+  menu.remove();
+  await act(async () => {});
+  expect(screen.getByText("The selected comment body")).toHaveFocus();
+});
 it("focuses the selected heading when the comment is missing", () => {
   mountDestination({ ...initialData!, comment: null, nearby: [] });
   expect(screen.getByRole("heading", { name: "Comment" })).toHaveFocus();
 });
-it.each(["pointerdown", "keydown"])(
+it.each(["pointerdown", "keydown", "wheel", "touchstart", "input"])(
   "does not steal focus after %s",
   async (event) => {
     const sheet = drawer();

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { useQuery } from "convex/react";
 import { useTheme } from "next-themes";
 import {
@@ -56,6 +56,17 @@ export function AccountMenu({
   const { theme, setTheme } = useTheme();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const pointerDismissRef = useRef(false);
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current !== pathname) {
+      lastPath.current = pathname;
+      pointerDismissRef.current = true;
+      const timer = setTimeout(() => setOpen(false), 0);
+      return () => clearTimeout(timer);
+    }
+  }, [pathname]);
 
   if (!currentUser) return null;
 
@@ -98,7 +109,14 @@ export function AccountMenu({
   );
 
   return (
-    <DropdownMenu modal={presentation !== "workspace"}>
+    <DropdownMenu
+      modal={presentation !== "workspace"}
+      open={open}
+      onOpenChange={(next) => {
+        if (next) pointerDismissRef.current = false;
+        setOpen(next);
+      }}
+    >
       {presentation === "workspace" && collapsed ? (
         <Tooltip>
           <TooltipTrigger asChild>{trigger}</TooltipTrigger>
@@ -110,6 +128,7 @@ export function AccountMenu({
         trigger
       )}
       <DropdownMenuContent
+        data-navigation-menu=""
         align={presentation === "workspace" ? "center" : "end"}
         side={presentation === "workspace" ? "top" : "bottom"}
         sideOffset={presentation === "workspace" ? 20 : 4}
@@ -120,6 +139,28 @@ export function AccountMenu({
             ? "w-[290px] max-w-[calc(100vw-24px)]"
             : "w-56 max-w-[calc(100vw-24px)]",
         )}
+        onClickCapture={(event) => {
+          const link =
+            event.target instanceof Element
+              ? event.target.closest<HTMLAnchorElement>("a[href]")
+              : null;
+          if (
+            !link ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            event.defaultPrevented ||
+            link.hasAttribute("download") ||
+            (link.target && link.target !== "_self")
+          )
+            return;
+          const destination = new URL(link.href, window.location.href);
+          pointerDismissRef.current =
+            destination.origin === window.location.origin &&
+            destination.pathname !== pathname;
+        }}
         onPointerDownOutside={() => {
           pointerDismissRef.current = true;
         }}
