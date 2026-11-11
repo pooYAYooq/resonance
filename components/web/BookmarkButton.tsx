@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Bookmark, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-hydrated";
 import { buildAuthHref, getCurrentReturnTo } from "@/lib/auth-return";
 import {
   postActionPresentation,
@@ -49,11 +50,15 @@ export function BookmarkButton({
 }: BookmarkButtonProps) {
   const [isPending, startTransition] = useTransition();
   const { isAuthenticated, isLoading } = useConvexAuth();
+  const hydrated = useHydrated();
+  // Match server markup even when authentication resolves before the first
+  // client render of a deferred boundary.
+  const authPending = !hydrated || isLoading;
   const router = useRouter();
 
   const isBookmarkedQuery = useQuery(
     api.bookmarks.isBookmarked,
-    !isLoading && isAuthenticated ? { postId } : "skip",
+    !authPending && isAuthenticated ? { postId } : "skip",
   );
   const toggleBookmark = useMutation(api.bookmarks.toggleBookmark);
 
@@ -68,7 +73,7 @@ export function BookmarkButton({
   }
 
   const handleClick = () => {
-    if (isPending || isLoading) return;
+    if (isPending || authPending) return;
     if (!isAuthenticated) {
       router.push(buildAuthHref("/auth/login", getCurrentReturnTo()));
       return;
@@ -97,8 +102,8 @@ export function BookmarkButton({
         presentation === "reader" && "min-w-24",
       )}
       onClick={handleClick}
-      disabled={isLoading}
-      aria-disabled={isPending || isLoading}
+      disabled={authPending}
+      aria-disabled={isPending || authPending}
       aria-label={
         postTitle
           ? localSaved

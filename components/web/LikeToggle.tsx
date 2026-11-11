@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Heart, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-hydrated";
 import { buildAuthHref, getCurrentReturnTo } from "@/lib/auth-return";
 import {
   postActionPresentation,
@@ -60,6 +61,10 @@ export function LikeToggle({
 }: LikeToggleProps) {
   const [isPending, startTransition] = useTransition();
   const { isAuthenticated, isLoading } = useConvexAuth();
+  const hydrated = useHydrated();
+  // Match server markup even when authentication resolves before the first
+  // client render of a deferred boundary.
+  const authPending = !hydrated || isLoading;
   const router = useRouter();
 
   const [localLiked, setLocalLiked] = useState(isLiked);
@@ -75,7 +80,7 @@ export function LikeToggle({
   }
 
   const handleClick = () => {
-    if (isPending || isLoading) return;
+    if (isPending || authPending) return;
     if (!isAuthenticated) {
       router.push(buildAuthHref("/auth/login", getCurrentReturnTo()));
       return;
@@ -100,9 +105,9 @@ export function LikeToggle({
       variant={treatment.variant}
       size={treatment.size}
       onClick={handleClick}
-      disabled={isLoading}
+      disabled={authPending}
       className={cn("disabled:opacity-100", treatment.className)}
-      aria-disabled={isPending || isLoading}
+      aria-disabled={isPending || authPending}
       aria-label={
         presentation === "reader"
           ? `${localLiked ? ariaLabelLiked : ariaLabelNotLiked}, ${localCount.toLocaleString("en-US")} ${localCount === 1 ? "like" : "likes"}`

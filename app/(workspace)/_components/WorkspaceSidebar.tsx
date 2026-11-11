@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, useSyncExternalStore } from "react";
+import { useId, useState } from "react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,11 +13,9 @@ import {
 import { AppNavigation } from "@/components/web/MobileNavMenu";
 import { AccountMenu } from "@/components/web/AccountMenu";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/lib/use-hydrated";
 
 const SIDEBAR_STORAGE_KEY = "resonance:workspace-sidebar";
-const subscribeToHydration = () => () => {};
-const clientSnapshot = () => true;
-const serverSnapshot = () => false;
 
 function readSidebarPreference(): boolean {
   if (typeof window === "undefined") return false;
@@ -51,11 +49,7 @@ export function WorkspaceSidebar() {
     readSidebarPreference,
   );
   // Keep the server and initial hydration render expanded before restoring it.
-  const hydrated = useSyncExternalStore(
-    subscribeToHydration,
-    clientSnapshot,
-    serverSnapshot,
-  );
+  const hydrated = useHydrated();
   const collapsed = hydrated && collapsedPreference;
   const navigationId = useId();
   const toggleLabel = collapsed ? "Expand sidebar" : "Collapse sidebar";

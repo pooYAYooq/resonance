@@ -280,6 +280,9 @@ work is tracked in `ROADMAP.md`.
 
 ### Fixed
 
+- Save, Like, and Follow buttons now match the server's auth-loading markup
+  during hydration, so they no longer stay disabled when authentication
+  resolves before a deferred hydration pass.
 - The mobile auth layout no longer overlaps the Back to Home control or clips
   focus indicators, and the form has no horizontal overflow.
 - Anchor the desktop notification bell's unread badge to the bell button. The

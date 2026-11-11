@@ -1,17 +1,9 @@
 "use client";
-import { useSyncExternalStore } from "react";
-
-const subscribe = () => () => {};
-const browserSnapshot = () => true;
-const serverSnapshot = () => false;
+import { useHydrated } from "@/lib/use-hydrated";
 
 /** Match SSR during hydration, then display the reader's local timezone. */
 export function CommentTimestamp({ createdAt }: { createdAt: number }) {
-  const hydrated = useSyncExternalStore(
-    subscribe,
-    browserSnapshot,
-    serverSnapshot,
-  );
+  const hydrated = useHydrated();
   const timeZone = hydrated ? undefined : "UTC";
   const date = new Date(createdAt);
   return (
