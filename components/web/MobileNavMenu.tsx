@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type ReactElement, type RefObject } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactElement,
+  type RefObject,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useQuery } from "convex/react";
 import { useTheme } from "next-themes";
@@ -39,6 +45,7 @@ import {
 import { Separator } from "../ui/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { signOutUser } from "./account-actions";
+import { hasOutsideFocus } from "./sheet-focus";
 import { useOptionalAuthoringExit } from "./AuthoringExitProvider";
 import { UserAvatar } from "./UserAvatar";
 import { cn } from "@/lib/utils";
@@ -64,8 +71,30 @@ export function MobileNavMenu({
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const skipRestore = useRef(false);
+  const outsideDismissal = useRef(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current !== pathname) {
+      lastPath.current = pathname;
+      skipRestore.current = true;
+      const timer = setTimeout(() => setOpen(false), 0);
+      return () => clearTimeout(timer);
+    }
+  }, [pathname]);
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet
+      open={open}
+      onOpenChange={(next) => {
+        if (next) {
+          skipRestore.current = false;
+          outsideDismissal.current = false;
+        }
+        setOpen(next);
+      }}
+    >
       <SheetTrigger asChild>
         <Button
           ref={triggerRef}
@@ -78,7 +107,43 @@ export function MobileNavMenu({
         </Button>
       </SheetTrigger>
       <SheetContent
+        data-navigation-menu=""
+        ref={contentRef}
         side="right"
+        onClickCapture={(event) => {
+          const link =
+            event.target instanceof Element
+              ? event.target.closest<HTMLAnchorElement>("a[href]")
+              : null;
+          if (
+            !link ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            event.defaultPrevented ||
+            link.hasAttribute("download") ||
+            (link.target && link.target !== "_self")
+          )
+            return;
+          const destination = new URL(link.href, window.location.href);
+          skipRestore.current =
+            destination.origin === window.location.origin &&
+            destination.pathname !== pathname;
+        }}
+        onPointerDownOutside={() => {
+          outsideDismissal.current = true;
+        }}
+        onCloseAutoFocus={(event) => {
+          if (
+            skipRestore.current ||
+            (outsideDismissal.current && hasOutsideFocus(contentRef.current))
+          )
+            event.preventDefault();
+          skipRestore.current = false;
+          outsideDismissal.current = false;
+        }}
         aria-describedby={undefined}
         className="density-form-controls data-[side=right]:w-full data-[side=right]:sm:max-w-none gap-0"
       >

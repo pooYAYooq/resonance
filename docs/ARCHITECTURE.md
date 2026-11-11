@@ -71,6 +71,8 @@ resonance/
 │   │   │       ├── reviewSnapshot.ts     # Reviewed content, cover intent, and submission builders
 │   │   │       ├── useDraftRecovery.ts   # New/draft local recovery; published edits stay page-local
 │   │   │       └── EditorAbandonDialog.tsx # Start fresh / Cancel update confirmation with blocked state
+│   │   ├── profile/edit/       # Identity and selected-work editor.
+│   │   ├── settings/page.tsx   # Appearance and Account configuration.
 │   │   ├── dashboard/
 │   │   │   ├── layout.tsx      # Metadata-only child layout under WorkspaceShell.
 │   │   │   ├── page.tsx        # Dashboard root with independent drafts and published-post previews.
@@ -95,49 +97,46 @@ resonance/
 │   │   │       └── DeletePostDialog.tsx # Controlled draft/post deletion confirmation.
 │   │   └── _components/        # Shell, sidebar, mobile drawer, utilities, and navigation.
 │   │       └── WorkspacePreviewContext.tsx # Lets Review temporarily replace workspace navigation chrome.
-│   ├── (marketing)/            # Public marketing routes (Navbar + marketing Footer)
-│   │   ├── layout.tsx          # SiteShell with the marketing footer.
-│   │   ├── page.tsx            # Landing page. Authenticated visitors redirect to /dashboard.
-│   │   └── _components/        # Hero, Features, Recent Posts, and Stats sections.
-│   ├── (site)/                 # Reader routes (Navbar + compact Footer)
-│   │   ├── layout.tsx          # SiteShell with the compact footer.
-│   │   ├── blog/
-│   │   │   ├── page.tsx        # Blog route. Server Component. Normalizes URL state.
-│   │   │   ├── _components/    # Search, Topics, states, summaries, and paginated results
-│   │   │   └── [postId]/
-│   │   │       ├── page.tsx    # Post detail. fetchQuery + generateMetadata.
-│   │   │       └── comments/[commentId]/ # Server-loaded focused conversation + retry boundary.
-│   │   ├── u/[username]/
-│   │   │   ├── page.tsx        # Public author page. Server Component. Resolves the requested
-│   │   │   │                   # spelling via api.usernames.resolveUsername, redirects owned
-│   │   │   │                   # non-canonical spellings to the lowercase address, and calls
-│   │   │   │                   # notFound() for unknown/reserved/deleted names. fetchQuery for
-│   │   │   │                   # the public identity and showcase, fetchAuthQuery for viewer
-│   │   │   │                   # state; the canvas and its live work render on the client.
-│   │   │   ├── not-found.tsx   # Route-scoped 404 shared with the missing-profile path.
-│   │   │   ├── _components/
-│   │   │   │   ├── AuthorProfile.tsx   # Client. Approved canvas: hero band with static waves,
-│   │   │   │   │                       # kicker, introduction, socials, stats, action, and the
-│   │   │   │   │                       # live identity and viewer subscriptions.
-│   │   │   │   └── AuthorShowcase.tsx  # Client. Bounded live work: three cards, three per
-│   │   │   │                           # reveal, latest-three fallback, catalogue link.
-│   │   │   └── posts/
-│   │   │       ├── page.tsx    # Public catalogue. Resolves the same address, 404s like the
-│   │   │       │               # profile, and renders a compact header over the client list.
-│   │   │       └── _components/
-│   │   │           ├── AuthorCatalogue.tsx        # Client. usePaginatedQuery of
-│   │   │           │                              # profiles.listAuthorPosts, 12 a page, live.
-│   │   │           └── CatalogueQueryBoundary.tsx # Class boundary; Retry remounts the
-│   │   │                                          # subscription from page one.
-│   │   ├── notifications/page.tsx # Redirects to /dashboard/notifications.
-│   │   ├── feed/page.tsx          # Redirects to /dashboard/feed.
-│   │   ├── saved/page.tsx    # Redirect to /dashboard/saved.
-│   │   ├── liked/page.tsx    # Redirect to /dashboard/liked.
-│   │   ├── profile/edit/
-│   │   │   ├── page.tsx          # Authenticated identity + selected-work editor.
-│   │   │   └── _components/      # Identity, country, username, and selected-work forms
-│   │   │                         # plus pure edit-state helpers.
-│   │   └── settings/page.tsx    # Appearance and Account configuration only.
+│   ├── (public)/               # Shared public Navbar and focus boundary
+│   │   ├── layout.tsx          # Persistent SiteShell
+│   │   ├── (marketing)/        # Marketing footer and Home
+│   │   │   ├── layout.tsx          # Selects the marketing footer.
+│   │   │   ├── page.tsx            # Landing page. Authenticated visitors redirect to /dashboard.
+│   │   │   └── _components/        # Hero, Features, Recent Posts, and Stats sections.
+│   │   └── (site)/             # Reader routes and compact footer
+│   │       ├── layout.tsx          # Selects the compact footer.
+│   │       ├── blog/
+│   │       │   ├── page.tsx        # Blog route. Server Component. Normalizes URL state.
+│   │       │   ├── _components/    # Search, Topics, states, summaries, and paginated results
+│   │       │   └── [postId]/
+│   │       │       ├── page.tsx    # Post detail. fetchQuery + generateMetadata.
+│   │       │       └── comments/[commentId]/ # Server-loaded focused conversation + retry boundary.
+│   │       ├── u/[username]/
+│   │       │   ├── page.tsx        # Public author page. Server Component. Resolves the requested
+│   │       │   │                   # spelling via api.usernames.resolveUsername, redirects owned
+│   │       │   │                   # non-canonical spellings to the lowercase address, and calls
+│   │       │   │                   # notFound() for unknown/reserved/deleted names. fetchQuery for
+│   │       │   │                   # the public identity and showcase, fetchAuthQuery for viewer
+│   │       │   │                   # state; the canvas and its live work render on the client.
+│   │       │   ├── not-found.tsx   # Route-scoped 404 shared with the missing-profile path.
+│   │       │   ├── _components/
+│   │       │   │   ├── AuthorProfile.tsx   # Client. Approved canvas: hero band with static waves,
+│   │       │   │   │                       # kicker, introduction, socials, stats, action, and the
+│   │       │   │   │                       # live identity and viewer subscriptions.
+│   │       │   │   └── AuthorShowcase.tsx  # Client. Bounded live work: three cards, three per
+│   │       │   │                           # reveal, latest-three fallback, catalogue link.
+│   │       │   └── posts/
+│   │       │       ├── page.tsx    # Public catalogue. Resolves the same address, 404s like the
+│   │       │       │               # profile, and renders a compact header over the client list.
+│   │       │       └── _components/
+│   │       │           ├── AuthorCatalogue.tsx        # Client. usePaginatedQuery of
+│   │       │           │                              # profiles.listAuthorPosts, 12 a page, live.
+│   │       │           └── CatalogueQueryBoundary.tsx # Class boundary; Retry remounts the
+│   │       │                                          # subscription from page one.
+│   │       ├── notifications/page.tsx # Redirects to /dashboard/notifications.
+│   │       ├── feed/page.tsx          # Redirects to /dashboard/feed.
+│   │       ├── saved/page.tsx    # Redirect to /dashboard/saved.
+│   │       └── liked/page.tsx    # Redirect to /dashboard/liked.
 │   ├── auth/                   # Auth pages. Isolated layout. No Navbar.
 │   │   ├── layout.tsx          # Responsive full-height layout; full-width
 │   │   │                       # mobile form, desktop card, Back button
@@ -663,19 +662,15 @@ app/
 ├── layout.tsx          Root layout. Providers that must wrap everything:
 │                         ThemeProvider, ConvexClientProvider, Toaster
 │
-├── (marketing)/
-│   └── layout.tsx      Uses SiteShell with Navbar and the marketing footer.
-│                       Owns Home and its marketing-only components.
-│
-├── (site)/
-│   └── layout.tsx      Uses SiteShell with Navbar and the compact footer.
-│                       Owns public and authenticated reader routes: Blog,
-│                       Feed, Notifications, and Profile; Saved/Liked aliases redirect.
+├── (public)/
+│   ├── layout.tsx      Persistent SiteShell and public navigation focus.
+│   ├── (marketing)/    Home and marketing footer.
+│   └── (site)/         Reader routes, legacy redirects, and compact footer.
 │
 ├── (workspace)/
 │   └── layout.tsx      WorkspaceShell owns the auth boundary and renders
 │                       the sidebar at md+ and the site Navbar below md around
-│                       /dashboard/* (including collections) and /create, without a site Footer.
+│                       /dashboard/*, /create, /settings and /profile/edit, without a site Footer.
 │                       Review temporarily replaces both navigation surfaces.
 │
 └── auth/
@@ -690,13 +685,13 @@ rows, cards, or metrics while retaining a labelled loading status. Animation is
 disabled for reduced motion. Authentication and action loading remain separate.
 
 Page-specific components that only one route uses live next to that route in
-a `_components/` folder (e.g. `app/(marketing)/_components/` for the landing
-sections, `app/(site)/u/[username]/_components/` for the profile page). Shared
+a `_components/` folder (e.g. `app/(public)/(marketing)/_components/` for the landing
+sections, `app/(public)/(site)/u/[username]/_components/` for the profile page). Shared
 components live in `components/web/`.
 
 Route groups are a Next.js App Router convention: the parentheses mean a group
 name is not part of the URL. For example, `/blog` resolves to
-`app/(site)/blog/page.tsx`.
+`app/(public)/(site)/blog/page.tsx`.
 
 ### Discover Projections, Topics, and URL State
 
@@ -1046,8 +1041,9 @@ preserves native modifier clicks and authoring-exit guards, prefetches on
 intent, and delegates delayed status feedback to
 `lib/notification-navigation.ts`. The focused conversation route supplies the
 selected comment in its server render instead of opening article top and
-searching through client pagination. `CommentDestination` reconciles live data
-after auth resolution and hands off focus after drawer removal without scroll.
+searching through client pagination. `CommentDestination` reconciles live data after auth resolution. The public
+layout focuses the available selected comment after drawer removal without
+scroll; it does not move focus to content that appears later.
 The full article retains support for existing comment hashes.
 
 ### Username Ownership and the 90-Day Allowance
@@ -1092,7 +1088,7 @@ dialog, and save, so the page-header Save never submits a username.
 ### Username Addresses and Resolution
 
 The public profile route moved from the account-ID segment to
-`app/(site)/u/[username]/`. `convex/usernames.ts` exposes `resolveUsername`,
+`app/(public)/(site)/u/[username]/`. `convex/usernames.ts` exposes `resolveUsername`,
 which classifies a requested spelling as `profile` (render the canonical
 lowercase address), `redirect` (an owned non-canonical spelling: styled,
 uppercase, or a previous name, each redirected to the current lowercase
@@ -1277,7 +1273,7 @@ Two distinct rendering patterns are used depending on what the page needs.
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│  PATTERN A: Server Component  (app/(site)/blog/page.tsx)         │
+│  PATTERN A: Server Component (public Blog route)                  │
 │                                                                  │
 │  Next.js Server                        Convex                    │
 │      │                                     │                     │
@@ -1374,10 +1370,10 @@ everything (posts, users, sessions) lives in one place. Fewer moving parts.
 
 ### 4. Why separate route layouts?
 
-Marketing Home and reader routes each render a Navbar through their own
-`SiteShell` layouts, using marketing and compact footer variants respectively.
-The Navbar remounts when navigation crosses between these route groups; see
-[known limitations](KNOWN_LIMITATIONS.md). `(workspace)` owns
+Marketing Home and reader routes share a persistent public `SiteShell` and
+select marketing and compact footer variants in child layouts. Public pathname
+changes focus a destination or main fallback; query and fragment changes retain
+their own focus behavior. `(workspace)` owns
 Create and Dashboard under `WorkspaceShell`, which supplies the authenticated
 workspace sidebar at 768px and above and the site Navbar below 768px, without a
 site Footer. `AppNavigation` in `MobileNavMenu.tsx` supplies shared drawer and
@@ -1388,7 +1384,7 @@ The shell measures the mobile Navbar wrapper with `ResizeObserver` and exposes
 offset below 768px and resets to zero on desktop; the Preview toolbar also uses
 zero because the Navbar is absent. The measured offset follows navbar size and
 breakpoint changes rather than relying on a fixed height.
-Profile editing and Settings live in the authenticated `(site)` shell, with
+Profile editing and Settings live in the authenticated `(workspace)` shell, with
 Profile owning public identity and Settings owning Appearance and Account.
 Auth pages remain distraction-free, full-screen forms. Route groups express
 these shells structurally; temporary Review chrome is controlled inside the

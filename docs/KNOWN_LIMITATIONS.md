@@ -35,10 +35,6 @@ evidence resolves them. The previous detailed delivery history remains in
 - Shared navigation corrected earlier narrow-layout overflow. The separate
   signed-out responsive acceptance at 320/375 remains unverified under V1-23;
   keyboard evidence does not close the broader responsive item.
-- Home and reader routes use separate layouts, so their Navbar remounts when
-  crossing route groups and can lose focus or transient menu state. A shared
-  public parent layout is the next planned unit after interaction states; see
-  [the roadmap](../ROADMAP.md#visual-system-and-responsive-polish).
 - Management pending/error/retry and empty-state deletion were component-tested
   rather than browser fault-injected. Draft pagination also had only automated
   coverage because there were insufficient drafts during its acceptance pass.
@@ -251,3 +247,13 @@ The component consolidation retained the existing row layout; responsive
 polish is tracked under V1-23 in [the roadmap](../ROADMAP.md). During the
 2026-11-11 component check, one disposable fixture cover also failed to load;
 its source was not investigated. See [component verification](COMPONENTS.md#verification-2026-11-11).
+
+### Shared public layout verification gaps
+
+The shared public layout and workspace account-page move are verified in this
+revision; results and checks are recorded in
+[shared layout evidence](SHARED_LAYOUT_EVIDENCE.md). Browser pagination, a
+notification for the currently displayed conversation, and an intentionally
+focused outside control during dismissal remain unverified; those cases are
+component-tested. Broader menu dismissal across viewports and themes, browser
+auth resolving, and physical devices remain open checks.

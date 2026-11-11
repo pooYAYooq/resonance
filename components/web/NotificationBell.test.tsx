@@ -15,19 +15,28 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NotificationBell } from "./NotificationBell";
 
-const { useConvexAuthState, useQueryState, useQueryArgsMock, pushMock } =
-  vi.hoisted(() => ({
-    useConvexAuthState: vi.fn(),
-    useQueryState: vi.fn(),
-    useQueryArgsMock: vi.fn(),
-    pushMock: vi.fn(),
-  }));
+const {
+  useConvexAuthState,
+  useQueryState,
+  useQueryArgsMock,
+  pushMock,
+  pathnameState,
+  linkHref,
+} = vi.hoisted(() => ({
+  useConvexAuthState: vi.fn(),
+  useQueryState: vi.fn(),
+  useQueryArgsMock: vi.fn(),
+  pushMock: vi.fn(),
+  pathnameState: vi.fn(),
+  linkHref: vi.fn(),
+}));
 
 vi.mock("next/navigation", () => ({
+  usePathname: () => pathnameState(),
   useRouter: () => ({ push: pushMock }),
 }));
 
@@ -55,10 +64,10 @@ vi.mock(
         {header}
         <button>Expand notification</button>
         <a
-          href="#comment-target"
+          href={linkHref()}
           onClick={(event) => {
             event.preventDefault();
-            pushMock("#comment-target");
+            pushMock(linkHref());
           }}
         >
           Read comment
@@ -75,6 +84,8 @@ describe("NotificationBell", () => {
       isLoading: false,
     });
     useQueryState.mockReturnValue(0);
+    pathnameState.mockReturnValue("/blog");
+    linkHref.mockReturnValue("#comment-target");
     useQueryArgsMock.mockClear();
     pushMock.mockClear();
   });
@@ -162,6 +173,56 @@ describe("NotificationBell", () => {
       screen.getByRole("button", { name: "Notifications, 5 unread" }),
     ).toHaveFocus();
   });
+  it("restores the bell when the backdrop dismisses the drawer", async () => {
+    const user = userEvent.setup();
+    render(<NotificationBell />);
+    const bell = screen.getByRole("button", { name: "Notifications" });
+    await user.click(bell);
+    const overlay = document.querySelector<HTMLElement>(
+      "[data-slot=sheet-overlay]",
+    );
+    expect(overlay).not.toBeNull();
+    await user.click(overlay!);
+    expect(bell).toHaveFocus();
+  });
+
+  it("preserves a control focused outside during dismissal", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <NotificationBell />
+        <button>Outside action</button>
+      </>,
+    );
+    await user.click(screen.getByRole("button", { name: "Notifications" }));
+    const outside = screen.getByText("Outside action");
+    // Move focus just before Radix runs its close-autofocus handler.
+    screen
+      .getByRole("dialog")
+      .addEventListener(
+        "focusScope.autoFocusOnUnmount",
+        () => outside.focus(),
+        { capture: true, once: true },
+      );
+    await user.click(
+      document.querySelector<HTMLElement>("[data-slot=sheet-overlay]")!,
+    );
+    await waitFor(() => expect(outside).toHaveFocus());
+  });
+
+  it("restores the bell when the selected conversation is already open", async () => {
+    const user = userEvent.setup();
+    pathnameState.mockReturnValue("/blog/post1/comments/comment1");
+    linkHref.mockReturnValue("/blog/post1/comments/comment1");
+    render(<NotificationBell />);
+    const bell = screen.getByRole("button", { name: "Notifications" });
+    await user.click(bell);
+    await user.click(screen.getByRole("link", { name: "Read comment" }));
+    expect(pushMock).toHaveBeenCalledWith("/blog/post1/comments/comment1");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(bell).toHaveFocus();
+  });
+
   it("keeps row actions open but closes for destination links", async () => {
     const user = userEvent.setup();
     render(<NotificationBell />);

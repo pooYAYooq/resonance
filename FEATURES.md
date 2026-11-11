@@ -303,10 +303,12 @@
   appears below a compact post title and author, with the shared reply form,
   up to eight nearby comments, and links to the full article and all comments.
   A direct bounded query supplies the initial server render; live updates follow
-  after authentication resolves. The selected comment receives focus without
-  scrolling after the notification drawer disappears; missing targets focus a
-  heading. User interaction or a one-second timeout cancels a pending handoff.
-  Old article comment anchors remain supported.
+  after authentication resolves. On route entry, the selected comment receives
+  focus without scrolling if present; otherwise an available recovery or page
+  heading, or the main region, is focused. Content that appears later does not
+  take focus.
+  When a navigation drawer is closing, user interaction or a one-second timeout
+  cancels the pending focus handoff. Old article comment anchors remain supported.
 - Notification row links prefetch on mouse hover or keyboard-visible focus,
   once per destination per mounted link. They do not prefetch on viewport entry
   or touch; explicit prefetch opt-out is respected. Links keep the source
@@ -507,7 +509,8 @@
   plain label with no account-ID fallback.
 - `/profile/edit` owns the public identity (display name, bio, optional
   country, and five social links) plus up to nine ordered featured posts;
-  `/settings` owns Appearance and Account configuration.
+  `/settings` owns Appearance and Account configuration. Both use the
+  authenticated workspace navigation at their existing URLs.
   Provider avatar and email remain contextual/read-only where shown.
 - Usernames are claimed from a dedicated editor with its own Save username
   action, separate from the page-header Save. A claimed lowercase name is owned
@@ -588,10 +591,12 @@
 - JetBrainsMono Nerd Font Propo (OFL 1.1) renders inline and block code with
   Nerd glyphs and contextual ligatures. ASCII columns stay aligned; code wraps
   below 40rem and scrolls horizontally at wider widths
+- Home and public reader routes share a persistent Navbar; route changes focus
+  the destination while query and fragment interactions retain their own focus.
 - Compact sticky navbar with a 20px mobile wordmark and 24px from `md`, while
   keeping the 44px mobile menu and 32px account avatar comfortable; the menu
   space is reserved during auth loading so the navbar does not shift
-- Landing page sections in `app/(marketing)/_components/`: Hero, Features,
+- Landing page sections in `app/(public)/(marketing)/_components/`: Hero, Features,
   Recent Posts (Suspense + content-shaped skeleton), Stats
 - `FeedPostCard` for the feed; `BlogPostCard` for Blog; `CollectionPostCard`
   for Saved and Liked, composed with the shared cover, author-line, and tag

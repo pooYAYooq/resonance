@@ -13,11 +13,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { isAuthenticated } from "@/lib/auth-server";
-import { HeroSection } from "@/app/(marketing)/_components/HeroSection";
-import { FeaturesSection } from "@/app/(marketing)/_components/FeaturesSection";
-import { RecentPostsSection } from "@/app/(marketing)/_components/RecentPostsSection";
-import { RecentPostsSkeleton } from "@/app/(marketing)/_components/RecentPostsSkeleton";
-import { StatsSection } from "@/app/(marketing)/_components/StatsSection";
+import { HeroSection } from "@/app/(public)/(marketing)/_components/HeroSection";
+import { FeaturesSection } from "@/app/(public)/(marketing)/_components/FeaturesSection";
+import { RecentPostsSection } from "@/app/(public)/(marketing)/_components/RecentPostsSection";
+import { RecentPostsSkeleton } from "@/app/(public)/(marketing)/_components/RecentPostsSkeleton";
+import { StatsSection } from "@/app/(public)/(marketing)/_components/StatsSection";
 
 export const metadata: Metadata = {
   title: "RESONANCE | Write, Share, Connect",

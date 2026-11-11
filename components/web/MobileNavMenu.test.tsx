@@ -1,5 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useEffect } from "react";
 
@@ -39,6 +46,7 @@ vi.mock("@/lib/auth-client", () => ({
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 import { AppNavigation, MobileNavMenu } from "./MobileNavMenu";
+import { PublicNavigationFocus } from "./PublicNavigationFocus";
 import {
   AuthoringExitProvider,
   useAuthoringExit,
@@ -97,6 +105,128 @@ describe("MobileNavMenu", () => {
     useQueryState.mockImplementation((query: unknown) =>
       query === "getUnreadCount" ? 0 : undefined,
     );
+  });
+
+  it("restores the trigger when the backdrop dismisses the drawer", async () => {
+    const user = userEvent.setup();
+    render(<MobileNavMenu isAuthenticated={false} />);
+    const trigger = screen.getByRole("button", {
+      name: "Open navigation menu",
+    });
+    await user.click(trigger);
+    const overlay = document.querySelector<HTMLElement>(
+      "[data-slot=sheet-overlay]",
+    );
+    expect(overlay).not.toBeNull();
+    await user.click(overlay!);
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("preserves a control focused outside during dismissal", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <MobileNavMenu isAuthenticated={false} />
+        <button>Outside action</button>
+      </>,
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Open navigation menu" }),
+    );
+    const outside = screen.getByText("Outside action");
+    // Move focus just before Radix runs its close-autofocus handler.
+    screen
+      .getByRole("dialog")
+      .addEventListener(
+        "focusScope.autoFocusOnUnmount",
+        () => outside.focus(),
+        { capture: true, once: true },
+      );
+    await user.click(
+      document.querySelector<HTMLElement>("[data-slot=sheet-overlay]")!,
+    );
+    await waitFor(() => expect(outside).toHaveFocus());
+  });
+
+  it("does not restore the trigger after following a navigation link", async () => {
+    const user = userEvent.setup();
+    render(<MobileNavMenu isAuthenticated={false} />);
+    const trigger = screen.getByRole("button", {
+      name: "Open navigation menu",
+    });
+    await user.click(trigger);
+    await user.click(screen.getByRole("link", { name: "Blog" }));
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
+    expect(trigger).not.toHaveFocus();
+  });
+
+  it("restores the trigger when the current page link closes the drawer", async () => {
+    pathnameState.mockReturnValue("/blog");
+    const user = userEvent.setup();
+    render(<MobileNavMenu isAuthenticated={false} />);
+    const trigger = screen.getByRole("button", {
+      name: "Open navigation menu",
+    });
+    await user.click(trigger);
+    await user.click(screen.getByRole("link", { name: "Blog" }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("restores the trigger when a modified link closes the drawer", async () => {
+    const user = userEvent.setup();
+    render(<MobileNavMenu isAuthenticated={false} />);
+    const trigger = screen.getByRole("button", {
+      name: "Open navigation menu",
+    });
+    await user.click(trigger);
+    fireEvent.click(screen.getByRole("link", { name: "Blog" }), {
+      ctrlKey: true,
+    });
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("focuses each history destination after the drawer closes", async () => {
+    const user = userEvent.setup();
+    pathnameState.mockReturnValue("/blog");
+    const view = (heading: string) => (
+      <>
+        <MobileNavMenu isAuthenticated={false} />
+        <PublicNavigationFocus />
+        <main>
+          <h1>{heading}</h1>
+        </main>
+      </>
+    );
+    window.history.replaceState(null, "", "/");
+    window.history.pushState(null, "", "/blog");
+    const { rerender } = render(view("Blog"));
+    for (const [direction, path, heading] of [
+      ["back", "/", "Home"],
+      ["forward", "/blog", "Blog"],
+    ] as const) {
+      await user.click(
+        screen.getByRole("button", { name: "Open navigation menu" }),
+      );
+      await act(async () => {
+        const popped = new Promise<void>((resolve) => {
+          window.addEventListener("popstate", () => resolve(), { once: true });
+        });
+        window.history[direction]();
+        await popped;
+        expect(window.location.pathname).toBe(path);
+        pathnameState.mockReturnValue(path);
+        rerender(view(heading));
+      });
+      await waitFor(() =>
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+      );
+      await waitFor(() =>
+        expect(screen.getByRole("heading", { name: heading })).toHaveFocus(),
+      );
+    }
+    window.history.replaceState(null, "", "/");
   });
 
   it("exposes Write a Post, Blog, and Feed links for authenticated users", async () => {

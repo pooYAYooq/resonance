@@ -210,9 +210,9 @@ Source: `docs/PHASE_3A.md` 3A.5.
 - V1-22 retains broader page-state work. Malformed editor-target recovery is
   already implemented in [PR #99](https://github.com/pooYAYooq/resonance/pull/99).
 - V1-23 retains broader responsive work and signed-out 320/375px acceptance.
-  After the interaction-states PR, the next unit is a shared public parent
-  layout to preserve Navbar continuity between Home and reader routes; retain
-  existing URLs and footer variants and verify focus and mobile navigation.
+  The shared public layout is implemented and verified in this revision, with
+  remaining browser gaps recorded in
+  [known limitations](docs/KNOWN_LIMITATIONS.md).
   Shared responsive navigation and reader/Review parity are implemented in
   [PR #96](https://github.com/pooYAYooq/resonance/pull/96) and
   [#97](https://github.com/pooYAYooq/resonance/pull/97), with the accessible

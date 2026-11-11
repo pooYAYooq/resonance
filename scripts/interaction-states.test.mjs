@@ -143,9 +143,9 @@ test("page entry keys off pathname, not in-page URL state", () => {
 
 test("marketing entrance animations opt out under reduced motion", () => {
   const files = [
-    "../app/(marketing)/_components/HeroSection.tsx",
-    "../app/(marketing)/_components/FeaturesSection.tsx",
-    "../app/(marketing)/_components/StatsSection.tsx",
+    "../app/(public)/(marketing)/_components/HeroSection.tsx",
+    "../app/(public)/(marketing)/_components/FeaturesSection.tsx",
+    "../app/(public)/(marketing)/_components/StatsSection.tsx",
   ];
 
   for (const file of files) {

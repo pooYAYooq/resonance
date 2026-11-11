@@ -22,10 +22,10 @@ export default function SettingsRoute() {
   );
 
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    if (!exit?.isSigningOut && !isLoading && !isAuthenticated) {
       router.push(buildAuthHref("/auth/login", getCurrentReturnTo()));
     }
-  }, [isAuthenticated, isLoading, router]);
+  }, [exit?.isSigningOut, isAuthenticated, isLoading, router]);
 
   if (isLoading || !isAuthenticated || !currentUser) {
     return (

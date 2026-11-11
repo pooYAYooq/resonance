@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useConvexAuth, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
@@ -12,13 +13,26 @@ import {
 } from "@/components/ui/sheet";
 import { NotificationsList } from "@/app/(workspace)/dashboard/notifications/_components/NotificationsList";
 import { ArrowLeft, Bell } from "lucide-react";
+import { hasOutsideFocus } from "./sheet-focus";
 
 /** Auth-only inbox. Opening it never navigates or marks notifications read. */
 export function NotificationBell() {
   const { isAuthenticated, isLoading } = useConvexAuth();
   const [open, setOpen] = useState(false);
   const navigating = useRef(false);
+  const outsideDismissal = useRef(false);
+  const contentRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current !== pathname) {
+      lastPath.current = pathname;
+      navigating.current = true;
+      const timer = setTimeout(() => setOpen(false), 0);
+      return () => clearTimeout(timer);
+    }
+  }, [pathname]);
   const unread = useQuery(
     api.notifications.getUnreadCount,
     !isLoading && isAuthenticated ? {} : "skip",
@@ -33,7 +47,10 @@ export function NotificationBell() {
     <Sheet
       open={open}
       onOpenChange={(nextOpen) => {
-        navigating.current = false;
+        if (nextOpen) {
+          navigating.current = false;
+          outsideDismissal.current = false;
+        }
         setOpen(nextOpen);
       }}
     >
@@ -54,17 +71,26 @@ export function NotificationBell() {
         </Button>
       </SheetTrigger>
       <SheetContent
+        data-navigation-menu=""
         data-notification-drawer=""
+        ref={contentRef}
         side="right"
         showCloseButton={false}
         aria-describedby={undefined}
         className="data-[side=right]:w-full data-[side=right]:sm:max-w-[48rem]"
+        onPointerDownOutside={() => {
+          outsideDismissal.current = true;
+        }}
         onCloseAutoFocus={(event) => {
           // Destination links manage their own scroll/focus; closing normally
           // returns focus to the bell without moving the underlying page.
           event.preventDefault();
-          if (!navigating.current)
+          if (
+            !navigating.current &&
+            !(outsideDismissal.current && hasOutsideFocus(contentRef.current))
+          )
             triggerRef.current?.focus({ preventScroll: true });
+          outsideDismissal.current = false;
         }}
       >
         <div
@@ -82,7 +108,9 @@ export function NotificationBell() {
               return;
             const target = event.target;
             const link =
-              target instanceof Element ? target.closest("a[href]") : null;
+              target instanceof Element
+                ? target.closest<HTMLAnchorElement>("a[href]")
+                : null;
             if (
               !link ||
               link.hasAttribute("download") ||
@@ -90,7 +118,10 @@ export function NotificationBell() {
                 link.getAttribute("target") !== "_self")
             )
               return;
-            navigating.current = true;
+            const destination = new URL(link.href, window.location.href);
+            navigating.current =
+              destination.origin !== window.location.origin ||
+              destination.pathname !== pathname;
             setOpen(false);
           }}
         >

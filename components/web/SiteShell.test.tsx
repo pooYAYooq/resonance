@@ -1,9 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
-vi.mock("next/navigation", () => ({
-  usePathname: () => "/blog",
-}));
+vi.mock("next/navigation", () => ({ usePathname: () => "/blog" }));
 vi.mock("./Navbar", () => ({ Navbar: () => <nav>Navbar</nav> }));
 vi.mock("./Footer", () => ({
   Footer: ({ variant }: { variant: string }) => (
@@ -11,29 +9,29 @@ vi.mock("./Footer", () => ({
   ),
 }));
 
-import { SiteShell } from "./SiteShell";
+import PublicLayout from "@/app/(public)/layout";
+import MarketingLayout from "@/app/(public)/(marketing)/layout";
+import SiteLayout from "@/app/(public)/(site)/layout";
 
-describe("SiteShell", () => {
-  it("uses the compact footer for site pages", () => {
-    render(<SiteShell footer="compact">Site content</SiteShell>);
-
-    expect(screen.getByText("compact footer")).toBeInTheDocument();
-  });
-
-  it("uses the fuller footer for marketing Home", () => {
-    render(<SiteShell footer="marketing">Marketing content</SiteShell>);
-
-    expect(screen.getByText("marketing footer")).toBeInTheDocument();
-  });
-
-  it("keeps shared navigation outside the page-entry boundary", () => {
-    const { container } = render(
-      <SiteShell footer="compact">Blog content</SiteShell>,
+describe("public layouts", () => {
+  it("retains the Navbar when changing from Home to Blog and selects each footer", () => {
+    const { rerender, container } = render(
+      <PublicLayout>
+        <MarketingLayout>Home</MarketingLayout>
+      </PublicLayout>,
     );
+    const navbar = screen.getByText("Navbar");
+    expect(screen.getByText("marketing footer")).toBeInTheDocument();
+    rerender(
+      <PublicLayout>
+        <SiteLayout>Blog</SiteLayout>
+      </PublicLayout>,
+    );
+    expect(screen.getByText("Navbar")).toBe(navbar);
+    expect(screen.getAllByRole("navigation")).toHaveLength(1);
+    expect(screen.getByText("compact footer")).toBeInTheDocument();
     const entry = container.querySelector("[data-page-entry]");
-
-    expect(entry).toHaveClass("page-entry");
     expect(entry?.closest("main")).not.toBeNull();
-    expect(entry?.contains(screen.getByText("Navbar"))).toBe(false);
+    expect(entry?.contains(navbar)).toBe(false);
   });
 });
