@@ -34,6 +34,9 @@ if (process.env.NEXT_PUBLIC_CONVEX_URL) {
  */
 const nextConfig: NextConfig = {
   images: {
+    // Convex storage URLs are immutable for a given file id, so optimized
+    // variants can be cached for as long as the upstream storage response.
+    minimumCacheTTL: 60 * 60 * 24 * 31,
     remotePatterns: [
       // Conditionally add Convex deployment pattern only if hostname was successfully parsed
       ...(convexHostname

@@ -158,7 +158,9 @@
 - Cover controls are styled Add, Replace, and Remove buttons with same-file
   reselection and a published-ratio 16:9 preview. Publishing and published
   updates require an owned, available JPEG, PNG, or WebP image of nonzero size,
-  at most 5 MiB. Covers can be added before writing or after reviewing.
+  at most 5 MiB. Before upload, oversized covers are downscaled to at most
+  1600px on the longest side and re-encoded as WebP when the browser supports
+  it. Covers can be added before writing or after reviewing.
   Review remains available without a cover, showing a neutral 16:9 placeholder;
   only final Publish/Update is blocked. A visible reminder and Add cover action
   return to editing and focus the picker without losing writing. A selected
