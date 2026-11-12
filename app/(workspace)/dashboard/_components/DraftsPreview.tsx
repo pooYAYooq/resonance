@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePaginatedQuery } from "convex/react";
+import { useConvexAuth, usePaginatedQuery } from "convex/react";
 import { FileText } from "lucide-react";
 import { WorkspaceLoading } from "@/app/(workspace)/_components/WorkspaceLoading";
 import { api } from "@/convex/_generated/api";
@@ -11,9 +11,10 @@ import { DraftRow } from "./DraftRow";
 import { DASHBOARD_PREVIEW_LIMIT } from "./previewConstants";
 
 export function DraftsPreview() {
+  const { isAuthenticated, isLoading } = useConvexAuth();
   const { results, isLoading: listLoading } = usePaginatedQuery(
     api.posts.getDrafts,
-    {},
+    !isLoading && isAuthenticated ? {} : "skip",
     { initialNumItems: DASHBOARD_PREVIEW_LIMIT },
   );
 
@@ -27,7 +28,9 @@ export function DraftsPreview() {
           <Link href="/dashboard/drafts">View all drafts</Link>
         </Button>
       </div>
-      {listLoading && results.length === 0 ? (
+      {isLoading ||
+      !isAuthenticated ||
+      (listLoading && results.length === 0) ? (
         <WorkspaceLoading label="Loading drafts" variant="rows" />
       ) : results.length === 0 ? (
         <EmptyState

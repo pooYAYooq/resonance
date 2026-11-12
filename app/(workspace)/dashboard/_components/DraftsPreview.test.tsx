@@ -39,6 +39,15 @@ describe("DraftsPreview", () => {
     paginatedArgs.mockReset();
   });
 
+  it("skips drafts and shows loading until authentication resolves", () => {
+    authState.mockReturnValue({ isAuthenticated: false, isLoading: true });
+    render(<DraftsPreview />);
+    expect(paginatedArgs).toHaveBeenCalledWith("skip");
+    expect(
+      screen.getByRole("status", { name: "Loading drafts" }),
+    ).toBeInTheDocument();
+  });
+
   it("renders an independent loading state", () => {
     paginatedState.mockReturnValue({
       results: [],

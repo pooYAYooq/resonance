@@ -110,6 +110,19 @@ const secondPost = {
 };
 
 describe("LikedSection", () => {
+  it("exposes a status while loading more liked posts", () => {
+    paginatedState.mockReturnValue({
+      results: [post],
+      status: "LoadingMore",
+      loadMore: vi.fn(),
+      isLoading: true,
+    });
+    render(<LikedSection />);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Loading more liked posts",
+    );
+  });
+
   beforeEach(() => {
     authState.mockReturnValue({ isAuthenticated: true, isLoading: false });
     paginatedState.mockReturnValue({

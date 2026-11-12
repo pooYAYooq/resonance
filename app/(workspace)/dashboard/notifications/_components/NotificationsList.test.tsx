@@ -187,6 +187,23 @@ describe("NotificationsList", () => {
     vi.clearAllMocks();
   });
 
+  it("exposes a status while loading more notifications", () => {
+    useConvexAuthState.mockReturnValue({
+      isAuthenticated: true,
+      isLoading: false,
+    });
+    usePaginatedState.mockReturnValue({
+      results: [baseNotification()],
+      status: "LoadingMore",
+      loadMore: vi.fn(),
+      isLoading: true,
+    });
+    render(<NotificationsList />);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Loading more notifications",
+    );
+  });
+
   it("redirects to /auth/login when unauthenticated", async () => {
     useConvexAuthState.mockReturnValue({
       isAuthenticated: false,

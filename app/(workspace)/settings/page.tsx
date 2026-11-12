@@ -27,7 +27,12 @@ export default function SettingsRoute() {
     }
   }, [exit?.isSigningOut, isAuthenticated, isLoading, router]);
 
-  if (isLoading || !isAuthenticated || !currentUser) {
+  function handleSignOut() {
+    if (exit) exit.requestSignOut(() => signOutUser(router));
+    else void signOutUser(router);
+  }
+
+  if (isLoading || !isAuthenticated || currentUser === undefined) {
     return (
       <div
         className="flex justify-center py-12"
@@ -35,6 +40,18 @@ export default function SettingsRoute() {
         aria-label="Loading settings"
       >
         <Loader2 className="size-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  if (currentUser === null) {
+    return (
+      <div className="flex flex-col items-center gap-4 py-12 text-center">
+        <h1 className="type-page-title">We could not find your account</h1>
+        <p className="type-body text-muted-foreground">
+          Sign out and try signing in again.
+        </p>
+        <Button onClick={handleSignOut}>Sign Out</Button>
       </div>
     );
   }
@@ -72,10 +89,7 @@ export default function SettingsRoute() {
             type="button"
             variant="outline"
             className="density-target"
-            onClick={() => {
-              if (exit) exit.requestSignOut(() => signOutUser(router));
-              else void signOutUser(router);
-            }}
+            onClick={handleSignOut}
           >
             Sign Out
           </Button>

@@ -109,6 +109,19 @@ const nextPost = {
 };
 
 describe("SavedSection", () => {
+  it("exposes a status while loading more saved posts", () => {
+    paginatedState.mockReturnValue({
+      results: [post],
+      status: "LoadingMore",
+      loadMore: vi.fn(),
+      isLoading: true,
+    });
+    render(<SavedSection />);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Loading more saved posts",
+    );
+  });
+
   beforeEach(() => {
     authState.mockReturnValue({ isAuthenticated: true, isLoading: false });
     paginatedState.mockReturnValue({

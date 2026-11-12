@@ -154,6 +154,14 @@ describe("EditProfileRoute", () => {
     expect(queryArgsMock).toHaveBeenLastCalledWith("skip");
   });
 
+  it("exposes a loading status while the profile is resolving", () => {
+    currentQueryValue = undefined;
+    render(<SettingsRoute />);
+    expect(
+      screen.getByRole("status", { name: "Loading profile" }),
+    ).toBeInTheDocument();
+  });
+
   it("skips the private editor query when anonymous", () => {
     useConvexAuthState.mockReturnValue({
       isAuthenticated: false,

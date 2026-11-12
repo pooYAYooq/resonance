@@ -1,20 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { usePaginatedQuery, useQuery } from "convex/react";
+import { useConvexAuth, usePaginatedQuery, useQuery } from "convex/react";
 import { Newspaper } from "lucide-react";
 import { WorkspaceLoading } from "@/app/(workspace)/_components/WorkspaceLoading";
 import { api } from "@/convex/_generated/api";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/web/EmptyState";
 import { PostCard } from "@/components/web/PostCard";
+import { AccountUnavailable } from "./AccountUnavailable";
 import { DASHBOARD_PREVIEW_LIMIT } from "./previewConstants";
 
 export function PublishedPreview() {
-  const currentUser = useQuery(api.users.getCurrentUser, {});
+  const { isAuthenticated, isLoading } = useConvexAuth();
+  const currentUser = useQuery(
+    api.users.getCurrentUser,
+    !isLoading && isAuthenticated ? {} : "skip",
+  );
   const { results, isLoading: listLoading } = usePaginatedQuery(
     api.posts.getPostsByAuthorId,
-    currentUser?.userId ? { authorId: currentUser.userId } : "skip",
+    !isLoading && isAuthenticated && currentUser?.userId
+      ? { authorId: currentUser.userId }
+      : "skip",
     { initialNumItems: DASHBOARD_PREVIEW_LIMIT },
   );
 
@@ -31,7 +38,9 @@ export function PublishedPreview() {
           <Link href="/dashboard/published">View My Posts</Link>
         </Button>
       </div>
-      {!currentUser || (listLoading && results.length === 0) ? (
+      {currentUser === null ? (
+        <AccountUnavailable />
+      ) : !currentUser || (listLoading && results.length === 0) ? (
         <WorkspaceLoading label="Loading published posts" variant="cards" />
       ) : results.length === 0 ? (
         <EmptyState

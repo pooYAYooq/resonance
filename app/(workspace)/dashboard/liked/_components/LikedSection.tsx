@@ -91,6 +91,10 @@ export function LikedSection() {
         persistenceKey={groupStorageKey}
       />
 
+      <p role="status" className="sr-only">
+        {status === "LoadingMore" ? "Loading more liked posts" : ""}
+      </p>
+
       {status === "CanLoadMore" && (
         <div className="flex justify-center">
           <Button

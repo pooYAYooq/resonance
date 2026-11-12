@@ -57,6 +57,25 @@ describe("PublishedPreview", () => {
     paginatedArgs.mockReset();
   });
 
+  it("offers account recovery when the user record is unavailable", () => {
+    userState.mockReturnValue(null);
+    render(<PublishedPreview />);
+    expect(
+      screen.getByText("We could not find your account"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Account recovery" }),
+    ).toHaveAttribute("href", "/settings");
+  });
+
+  it("skips private queries until authentication resolves", () => {
+    authState.mockReturnValue({ isAuthenticated: false, isLoading: true });
+    userState.mockClear();
+    render(<PublishedPreview />);
+    expect(userState).not.toHaveBeenCalled();
+    expect(paginatedArgs).toHaveBeenCalledWith("skip");
+  });
+
   it("renders an independent loading state", () => {
     paginatedState.mockReturnValue({
       results: [],

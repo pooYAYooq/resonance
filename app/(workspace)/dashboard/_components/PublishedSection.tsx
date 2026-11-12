@@ -16,8 +16,10 @@ import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/web/EmptyState";
+import { useListFocusRestore } from "@/lib/use-list-focus-restore";
 import { PublishedRow } from "./PublishedRow";
 import { DeletePostDialog } from "./DeletePostDialog";
+import { AccountUnavailable } from "./AccountUnavailable";
 
 export function PublishedSection() {
   const { isAuthenticated, isLoading: authLoading } = useConvexAuth();
@@ -44,11 +46,14 @@ export function PublishedSection() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inFlight = useRef(false);
+  const listRef = useRef<HTMLDivElement>(null);
   const deleteButtons = useRef(new Map<Id<"posts">, HTMLButtonElement>());
   const editLinks = useRef(new Map<Id<"posts">, HTMLAnchorElement>());
   const recoveryLink = useRef<HTMLAnchorElement>(null);
   const restoreTarget = useRef<HTMLElement | null>(null);
   const focusCandidates = useRef<Id<"posts">[] | null>(null);
+
+  useListFocusRestore(listRef, "article", listLoading);
 
   useEffect(() => {
     if (selected || focusCandidates.current === null) return;
@@ -101,12 +106,16 @@ export function PublishedSection() {
     }
   }
 
+  if (!authLoading && isAuthenticated && currentUser === null) {
+    return <AccountUnavailable />;
+  }
+
   if (!currentUser || (listLoading && results.length === 0 && !selected)) {
     return <WorkspaceLoading label="Loading published posts" variant="rows" />;
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div ref={listRef} tabIndex={-1} className="flex flex-col gap-6">
       {results.length === 0 ? (
         <EmptyState
           icon={Newspaper}
@@ -151,13 +160,18 @@ export function PublishedSection() {
           ))}
         </div>
       )}
+      <p role="status" className="sr-only">
+        {status === "LoadingMore" ? "Loading more published posts" : ""}
+      </p>
       {(status === "CanLoadMore" || status === "LoadingMore") && (
         <div className="flex justify-center">
           <Button
             variant="outline"
             className="density-target"
-            onClick={() => loadMore(12)}
-            disabled={listLoading}
+            onClick={() => {
+              if (!listLoading) loadMore(12);
+            }}
+            aria-disabled={listLoading}
           >
             {listLoading ? "Loading more..." : "Load more"}
           </Button>
