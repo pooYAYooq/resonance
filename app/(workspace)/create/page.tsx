@@ -53,6 +53,7 @@ import {
   type CoverLookup,
 } from "./_components/coverResolution";
 import CoverAuthoring from "./_components/CoverAuthoring";
+import { compressCoverImage } from "./_components/compressCoverImage";
 import { CreateScrollbar } from "./_components/CreateScrollbar";
 import DocumentStudio from "./_components/DocumentStudio";
 import { EditorAbandonDialog } from "./_components/EditorAbandonDialog";
@@ -1629,13 +1630,14 @@ function CreateEditor() {
         let storageId: Id<"_storage"> | undefined;
 
         if (submittedImage) {
+          const uploadImage = await compressCoverImage(submittedImage);
           const session = await createPendingUpload({});
           const uploadResult = await fetch(session.uploadUrl, {
             method: "POST",
             headers: {
-              "Content-Type": submittedImage.type,
+              "Content-Type": uploadImage.type,
             },
-            body: submittedImage,
+            body: uploadImage,
           });
 
           if (!uploadResult.ok) {

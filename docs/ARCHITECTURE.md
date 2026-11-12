@@ -64,6 +64,7 @@ resonance/
 │   │   │       ├── MobileEditorPanels.tsx  # Shared bounded Insert/Format/actions/colour panel bodies
 │   │   │       ├── CoverAuthoring.tsx    # Cover dropzone and published-ratio preview above the title,
 │   │   │       │                         # with replace/remove and recovery states
+│   │   │       ├── compressCoverImage.ts # Browser-side cover downscale and WebP guardrail before upload
 │   │   │       ├── MediaAuthoring.tsx    # Details-level inline media status, thumbnails
 │   │   │       │                         # or glyphs, and replace/remove recovery
 │   │   │       ├── ReviewSurface.tsx     # Frozen read-only preview; header owns Back and Publish/Update
