@@ -79,6 +79,17 @@ describe("PublishedSection", () => {
     paginatedArgs.mockReset();
   });
 
+  it("offers account recovery when the user record is unavailable", () => {
+    currentUserState.mockReturnValue(null);
+    render(<PublishedSection />);
+    expect(
+      screen.getByText("We could not find your account"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Account recovery" }),
+    ).toHaveAttribute("href", "/settings");
+  });
+
   it("waits for the current user before querying published posts", () => {
     currentUserState.mockReturnValue(undefined);
 
@@ -138,6 +149,78 @@ describe("PublishedSection", () => {
     );
   });
 
+  it("exposes a status while loading more published posts", () => {
+    paginatedState.mockReturnValue({
+      results: [publishedPost],
+      status: "LoadingMore",
+      loadMore: loadMoreMock,
+      isLoading: true,
+    });
+    render(<PublishedSection />);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Loading more published posts",
+    );
+  });
+
+  it("keeps pagination focus while loading and rejects repeat activation", async () => {
+    const user = userEvent.setup();
+    paginatedState.mockReturnValue({
+      results: [publishedPost],
+      status: "CanLoadMore",
+      loadMore: loadMoreMock,
+      isLoading: false,
+    });
+    const { rerender } = render(<PublishedSection />);
+    const button = screen.getByRole("button", { name: "Load more" });
+    button.focus();
+    await user.click(button);
+    paginatedState.mockReturnValue({
+      results: [publishedPost],
+      status: "LoadingMore",
+      loadMore: loadMoreMock,
+      isLoading: true,
+    });
+    rerender(<PublishedSection />);
+    expect(button).toHaveFocus();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    await user.click(button);
+    expect(loadMoreMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("moves focus to the first appended item when pagination ends", async () => {
+    const user = userEvent.setup();
+    paginatedState.mockReturnValue({
+      results: [publishedPost],
+      status: "CanLoadMore",
+      loadMore: loadMoreMock,
+      isLoading: false,
+    });
+    const { rerender } = render(<PublishedSection />);
+    await user.click(screen.getByRole("button", { name: "Load more" }));
+    paginatedState.mockReturnValue({
+      results: [publishedPost],
+      status: "LoadingMore",
+      loadMore: loadMoreMock,
+      isLoading: true,
+    });
+    rerender(<PublishedSection />);
+    paginatedState.mockReturnValue({
+      results: [
+        publishedPost,
+        { ...publishedPost, _id: "next-post", title: "New published post" },
+      ],
+      status: "Exhausted",
+      loadMore: loadMoreMock,
+      isLoading: false,
+    });
+    rerender(<PublishedSection />);
+    await waitFor(() =>
+      expect(
+        screen.getByRole("link", { name: /^New published post$/i }),
+      ).toHaveFocus(),
+    );
+  });
+
   it("loads another page with the established page size", async () => {
     paginatedState.mockReturnValue({
       results: [publishedPost],
@@ -166,7 +249,7 @@ describe("PublishedSection", () => {
     expect(screen.getByText("Published story")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Loading more..." }),
-    ).toBeDisabled();
+    ).toHaveAttribute("aria-disabled", "true");
   });
   function showPosts(posts = [publishedPost]) {
     paginatedState.mockReturnValue({

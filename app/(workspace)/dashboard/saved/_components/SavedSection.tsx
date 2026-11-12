@@ -90,6 +90,10 @@ export function SavedSection() {
         persistenceKey={groupStorageKey}
       />
 
+      <p role="status" className="sr-only">
+        {status === "LoadingMore" ? "Loading more saved posts" : ""}
+      </p>
+
       {status === "CanLoadMore" && (
         <div className="flex justify-center">
           <Button

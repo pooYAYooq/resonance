@@ -585,6 +585,16 @@
 
 ### UI/UX
 
+- Settings and published-post views offer account recovery when the signed-in
+  user record is unavailable
+
+- Saved, Liked, drafts, published posts and notifications expose a loading
+  status while fetching another page; draft and published controls retain focus
+  during loading and restore it when the final page removes the control
+
+- Initial loading placeholders for Blog results, recent posts, profile editing,
+  authentication and the editor expose named statuses to assistive technology
+
 - Shared interface type roles (page, section, card, lead, body, control,
   supporting, code) replace per-component sizes across marketing, public,
   workspace, and authoring chrome. Reader and Review keep the 18px body and

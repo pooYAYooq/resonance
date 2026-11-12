@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { EmptyState } from "@/components/web/EmptyState";
+import { useListFocusRestore } from "@/lib/use-list-focus-restore";
 import { Button } from "@/components/ui/button";
 import { DraftManagementRow } from "./DraftManagementRow";
 import { DeletePostDialog } from "./DeletePostDialog";
@@ -24,6 +25,7 @@ export function DraftsSection() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inFlight = useRef(false);
+  const listRef = useRef<HTMLDivElement>(null);
   const deleteButtons = useRef(new Map<Id<"posts">, HTMLButtonElement>());
   const resumeLinks = useRef(new Map<Id<"posts">, HTMLAnchorElement>());
   const recoveryLink = useRef<HTMLAnchorElement>(null);
@@ -42,6 +44,8 @@ export function DraftsSection() {
       initialNumItems: 12,
     },
   );
+
+  useListFocusRestore(listRef, "article", listLoading);
 
   useEffect(() => {
     if (selected || focusCandidates.current === null) return;
@@ -102,7 +106,7 @@ export function DraftsSection() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div ref={listRef} tabIndex={-1} className="flex flex-col gap-6">
       {results.length === 0 ? (
         <EmptyState
           icon={FileText}
@@ -146,13 +150,18 @@ export function DraftsSection() {
           ))}
         </div>
       )}
+      <p role="status" className="sr-only">
+        {status === "LoadingMore" ? "Loading more drafts" : ""}
+      </p>
       {(status === "CanLoadMore" || status === "LoadingMore") && (
         <div className="flex justify-center">
           <Button
             variant="outline"
             className="density-target"
-            onClick={() => loadMore(12)}
-            disabled={listLoading}
+            onClick={() => {
+              if (!listLoading) loadMore(12);
+            }}
+            aria-disabled={listLoading}
           >
             {listLoading ? "Loading more..." : "Load more"}
           </Button>

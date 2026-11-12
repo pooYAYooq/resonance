@@ -185,11 +185,11 @@ merged main `96e200e`; automated and browser-fixture results are in
 
 Source: `docs/PHASE_3A.md` 3A.5.
 
-| ID    | Item                                                 | Status      | Estimate |
-| ----- | ---------------------------------------------------- | ----------- | -------- |
-| V1-21 | Typography, color, surface, spacing, density systems | In progress | L        |
-| V1-22 | Shared page-state language                           | Todo        | M        |
-| V1-23 | Responsive and interaction polish                    | Todo        | M        |
+| ID    | Item                                                 | Status | Estimate |
+| ----- | ---------------------------------------------------- | ------ | -------- |
+| V1-21 | Typography, color, surface, spacing, density systems | Done   | L        |
+| V1-22 | Shared page-state language                           | Done   | M        |
+| V1-23 | Responsive and interaction polish                    | Todo   | M        |
 
 - Colour PR #130 is merged. Typography and the
   [surface system](docs/ARCHITECTURE.md#surface-system) are implemented in this
@@ -206,14 +206,15 @@ Source: `docs/PHASE_3A.md` 3A.5.
   verification in [Components](docs/COMPONENTS.md). Final integrated
   verification is recorded in
   [visual-system evidence](docs/VISUAL_SYSTEM_EVIDENCE.md); the Dashboard and
-  Analytics page shells were corrected during that pass. V1-21 remains In
-  progress until the verification is reviewed and merged.
+  Analytics page shells were corrected during that pass. V1-21 is complete in this revision; the verification was merged in
+  [PR #140](https://github.com/pooYAYooq/resonance/pull/140).
 - The Analytics `New Followers (30 days)` metric title wraps in the 1280px
   four-card row. PK will handle the wording and visual in a later pass; the
   verification branch leaves the copy unchanged.
 - V1-21 includes Follow/Following colors and the light-theme observations
   from V1-11: primary button text at 3.12:1 and focus border at 2.96:1.
-- V1-22 retains broader page-state work. Malformed editor-target recovery is
+- V1-22 page-state guidance and verification are recorded in
+  [page-state guidance](docs/PAGE_STATES.md). Malformed editor-target recovery is
   already implemented in [PR #99](https://github.com/pooYAYooq/resonance/pull/99).
 - V1-23 retains broader responsive work and signed-out 320/375px acceptance.
   The shared public layout is implemented and verified in this revision, with

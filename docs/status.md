@@ -6,43 +6,23 @@ a session history.
 
 ## Current focus
 
-V1-21 visual system. Colour PR #130 is merged. Typography and the shared
-[surface system](ARCHITECTURE.md#surface-system) are implemented in this
-revision, with their checks recorded in [surface evidence](SURFACES_EVIDENCE.md).
-Spacing is implemented in this revision: named roles across page shells, Blog
-and content cards, author pages, marketing, Dashboard, forms, standard dialogs
-and comments, with reader/editor rhythm preserved.
-[Spacing](SPACING.md) and [spacing evidence](SPACING_EVIDENCE.md) own the roles
-and verification. [Density](DENSITY.md) is implemented and verified in merged
-PR #135. Interaction states are implemented with accepted verification gaps
-recorded in [interaction evidence](INTERACTION_STATES_EVIDENCE.md); component
-consolidation is implemented in this revision, with usage rules and
-verification in [Components](COMPONENTS.md). The final integrated verification
-is recorded in [visual-system evidence](VISUAL_SYSTEM_EVIDENCE.md); the
-Dashboard and Analytics page shells were corrected during the pass. V1-21
-remains in progress until that verification is reviewed and merged. The
-Analytics metric-title wrap is deferred to PK's later wording and visual pass.
-V1-20 is complete: the author gallery, feed, Blog, and Saved/Liked cards share
-the post-card primitives, and the collection matrix from 320 to 1920 is recorded
-in
-[accessibility evidence](ACCESSIBILITY.md#saved-and-liked-card-primitives-2026-10-31).
-Landing is V1-29; Dashboard Overview is V1-28. Both are final v1.0 surfaces,
-after V1-21/V1-23 and before release readiness.
-[Features](../FEATURES.md#blog) owns the reader capabilities.
+V1-22 shared page-state language is complete in this revision. Its guidance,
+changes and verification are recorded in [page states](PAGE_STATES.md), with
+screen-reader verification gaps in [known limitations](KNOWN_LIMITATIONS.md).
+
+V1-21 visual-system verification is complete and recorded in
+[visual-system evidence](VISUAL_SYSTEM_EVIDENCE.md). The Analytics metric-title
+wrap remains deferred to PK's later wording and visual pass. V1-20 post-card
+coverage is recorded in [accessibility evidence](ACCESSIBILITY.md#saved-and-liked-card-primitives-2026-10-31).
+Landing is V1-29 and Dashboard Overview is V1-28, after responsive polish and
+before release readiness.
 
 ## Next action
 
-The integrated visual-system verification is complete for this branch and
-recorded in [visual-system evidence](VISUAL_SYSTEM_EVIDENCE.md). Prepare the
-verification PR from the current diff, keeping the Dashboard/Analytics shell
-fixes and the deferred Analytics metric-title decision visible. The shared
-public layout for Navbar continuity remains recorded in
-[shared layout evidence](SHARED_LAYOUT_EVIDENCE.md), with remaining browser gaps
-in [known limitations](KNOWN_LIMITATIONS.md).
+Begin V1-23 responsive polish. The shared public layout and its remaining browser gaps are
+recorded in [shared layout evidence](SHARED_LAYOUT_EVIDENCE.md) and
+[known limitations](KNOWN_LIMITATIONS.md).
 
-The shared comment composer and surrounding section spacing use the role scale;
-comment-row spacing remains deliberate, as recorded in
-[spacing evidence](SPACING_EVIDENCE.md).
 V1-28 and V1-29 each need a design
 session before implementation. V1-28 must settle the dashboard's
 purpose, composition, and data needs, and may change the architecture. V1-29

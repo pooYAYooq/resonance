@@ -88,6 +88,17 @@ describe("SettingsRoute", () => {
     expect(screen.queryByLabelText(/^bio$/i)).not.toBeInTheDocument();
   });
 
+  it("offers sign out when the account record is unavailable", async () => {
+    useQueryState.mockReturnValue(null);
+    const user = userEvent.setup();
+    render(<SettingsRoute />);
+    expect(
+      screen.getByRole("heading", { name: /could not find your account/i }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /sign out/i }));
+    expect(signOutUserMock).toHaveBeenCalledWith({ push: pushMock });
+  });
+
   it("skips the private user query while anonymous", () => {
     useConvexAuthState.mockReturnValue({
       isAuthenticated: false,

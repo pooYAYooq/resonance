@@ -31,7 +31,9 @@ evidence resolves them. The previous detailed delivery history remains in
   loading, appended counts, and completion. They are component-tested but have
   not been verified with a real screen reader; the earlier advisory about a
   status region created with its initial text is addressed by mounting the
-  region before its first update, not by a live screen-reader pass.
+  region before its first update, not by a live screen-reader pass. The new
+  loading statuses for Saved, Liked, drafts, published posts and notifications
+  are likewise component-tested, not verified with a real screen reader.
 - Shared navigation corrected earlier narrow-layout overflow. The separate
   signed-out responsive acceptance at 320/375 remains unverified under V1-23;
   keyboard evidence does not close the broader responsive item.

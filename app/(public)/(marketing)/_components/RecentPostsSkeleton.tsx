@@ -9,7 +9,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function RecentPostsSkeleton() {
   return (
-    <section className="py-16 bg-muted/5 border-y border-border">
+    <section
+      role="status"
+      aria-label="Loading recent posts"
+      className="py-16 bg-muted/5 border-y border-border"
+    >
       <div className="max-w-7xl mx-auto w-full px-page-gutter md:px-page-gutter-md lg:px-page-gutter-lg">
         <div className="flex items-end justify-between mb-12">
           <div className="min-w-0 flex-1 space-y-4">

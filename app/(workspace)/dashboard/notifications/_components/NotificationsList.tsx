@@ -437,6 +437,10 @@ export function NotificationsList({
           );
         })}
 
+        <p role="status" className="sr-only">
+          {status === "LoadingMore" ? "Loading more notifications" : ""}
+        </p>
+
         {status === "CanLoadMore" && (
           <div className="flex justify-center py-4">
             <Button

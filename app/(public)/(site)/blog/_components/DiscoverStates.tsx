@@ -5,6 +5,8 @@ export function DiscoverResultsSkeleton() {
   return (
     <div
       data-testid="discover-results-skeleton"
+      role="status"
+      aria-label="Loading posts"
       className="flex flex-col gap-6"
     >
       {[0, 1, 2].map((item) => (

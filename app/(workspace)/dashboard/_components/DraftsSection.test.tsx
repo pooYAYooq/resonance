@@ -135,6 +135,71 @@ describe("DraftsSection", () => {
     },
   );
 
+  it("exposes a status while loading more drafts", () => {
+    paginatedState.mockReturnValue({
+      results: [draft],
+      status: "LoadingMore",
+      loadMore: loadMoreMock,
+      isLoading: true,
+    });
+    render(<DraftsSection />);
+    expect(screen.getByRole("status")).toHaveTextContent("Loading more drafts");
+  });
+
+  it("keeps pagination focus while loading and rejects repeat activation", async () => {
+    const user = userEvent.setup();
+    paginatedState.mockReturnValue({
+      results: [draft],
+      status: "CanLoadMore",
+      loadMore: loadMoreMock,
+      isLoading: false,
+    });
+    const { rerender } = render(<DraftsSection />);
+    const button = screen.getByRole("button", { name: "Load more" });
+    button.focus();
+    await user.click(button);
+    paginatedState.mockReturnValue({
+      results: [draft],
+      status: "LoadingMore",
+      loadMore: loadMoreMock,
+      isLoading: true,
+    });
+    rerender(<DraftsSection />);
+    expect(button).toHaveFocus();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    await user.click(button);
+    expect(loadMoreMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("moves focus to the first appended item when pagination ends", async () => {
+    const user = userEvent.setup();
+    paginatedState.mockReturnValue({
+      results: [draft],
+      status: "CanLoadMore",
+      loadMore: loadMoreMock,
+      isLoading: false,
+    });
+    const { rerender } = render(<DraftsSection />);
+    await user.click(screen.getByRole("button", { name: "Load more" }));
+    paginatedState.mockReturnValue({
+      results: [draft],
+      status: "LoadingMore",
+      loadMore: loadMoreMock,
+      isLoading: true,
+    });
+    rerender(<DraftsSection />);
+    paginatedState.mockReturnValue({
+      results: [draft, { ...draft, _id: "next-post", title: "New draft" }],
+      status: "Exhausted",
+      loadMore: loadMoreMock,
+      isLoading: false,
+    });
+    rerender(<DraftsSection />);
+    await waitFor(() =>
+      expect(screen.getByRole("link", { name: /^New draft$/i })).toHaveFocus(),
+    );
+  });
+
   it("requests twelve more drafts and preserves rows while the next page loads", async () => {
     showDrafts([draft], "CanLoadMore");
     const user = userEvent.setup();
@@ -149,7 +214,7 @@ describe("DraftsSection", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Loading more..." }),
-    ).toBeDisabled();
+    ).toHaveAttribute("aria-disabled", "true");
     showDrafts([draft, { ...draft, _id: "draft-2", title: "Next draft" }]);
     view.rerender(<DraftsSection />);
     expect(screen.getAllByRole("article")).toHaveLength(2);

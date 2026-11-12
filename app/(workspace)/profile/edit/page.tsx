@@ -102,7 +102,11 @@ export default function EditProfileRoute() {
 
   if (isLoading || !isAuthenticated || editorProfile === undefined) {
     return (
-      <div className="py-12 flex justify-center">
+      <div
+        className="py-12 flex justify-center"
+        role="status"
+        aria-label="Loading profile"
+      >
         <Loader2 className="animate-spin size-8 text-muted-foreground" />
       </div>
     );

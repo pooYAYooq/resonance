@@ -34,7 +34,11 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex justify-center py-12">
+        <div
+          className="flex justify-center py-12"
+          role="status"
+          aria-label="Loading sign in"
+        >
           <Loader2 className="size-8 animate-spin text-muted-foreground" />
         </div>
       }
