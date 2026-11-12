@@ -74,14 +74,16 @@ export function WorkspaceSidebar() {
         aria-label="Workspace sidebar"
         data-state={collapsed ? "collapsed" : "expanded"}
         className={cn(
-          "surface-chrome hidden shrink-0 border-r bg-background transition-[width] duration-200 ease-in-out motion-reduce:transition-none md:sticky md:top-0 md:flex md:h-dvh md:flex-col",
-          collapsed ? "w-[54px]" : "w-[312px]",
+          "surface-chrome hidden shrink-0 overflow-hidden border-r bg-background transition-[width] duration-200 ease-in-out motion-reduce:transition-none md:sticky md:top-0 md:flex md:h-dvh md:flex-col",
+          collapsed ? "w-13.5" : "w-78",
         )}
       >
         <div
           className={cn(
             "group/sidebar-header relative flex shrink-0 items-center gap-2 overflow-hidden py-4",
-            collapsed ? "flex-col px-3" : "justify-between pl-[11px] pr-4",
+            collapsed
+              ? "w-13.5 flex-col px-3"
+              : "w-78 justify-between pl-2.75 pr-4",
           )}
         >
           <Link
@@ -122,10 +124,16 @@ export function WorkspaceSidebar() {
             </TooltipContent>
           </Tooltip>
         </div>
-        <div id={navigationId} className="flex min-h-0 flex-1 flex-col">
+        <div
+          id={navigationId}
+          className={cn(
+            "flex min-h-0 flex-1 flex-col",
+            collapsed ? "w-13.5" : "w-78",
+          )}
+        >
           <WorkspaceNavigation collapsed={collapsed} />
         </div>
-        <div className="shrink-0 p-2">
+        <div className={cn("shrink-0 p-2", collapsed ? "w-13.5" : "w-78")}>
           <AccountMenu presentation="workspace" collapsed={collapsed} />
         </div>
       </aside>
