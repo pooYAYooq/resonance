@@ -13,7 +13,7 @@
 | **Blog**             | All published posts, full-text Search over title/body/author, active canonical Topics, bounded paginated rows with author metadata, and Feed recovery                                      |
 | **Blog and Posts**   | Create structured posts with cover images and block-level inline images, save drafts, publish intentionally, edit published posts in place, and read individual posts                      |
 | **Likes**            | Like/unlike posts with live counts on cards and post pages                                                                                                                                 |
-| **Comments**         | Paginated comments with author avatars, real-time updates                                                                                                                                  |
+| **Comments**         | Paginated conversations with replies, author controls, notifications, and real-time updates                                                                                                |
 | **Follows**          | Follow/unfollow authors; live follower/following counts on profile headers                                                                                                                 |
 | **Profiles**         | Public profiles at `/u/<username>` with posts, bio, avatar, and follow action; owned non-canonical spellings redirect, and author links use the current username; edit via `/profile/edit` |
 | **Author Dashboard** | Private workspace at `/dashboard` with drafts, published posts, and published-post edit actions; analytics at `/dashboard/analytics`                                                       |
@@ -192,7 +192,7 @@ app/
         _components/            # Search, Topics, states, summaries, and paginated results
         [postId]/
           page.tsx              # Single post view with likes, comments, and publication timestamps
-          comments/[commentId]/ # Focused conversation, server-loaded target + live updates
+          comments/             # Full conversation and focused comment destinations
       feed/page.tsx              # Redirects to /dashboard/feed
       liked/page.tsx            # Redirect to /dashboard/liked
       notifications/page.tsx    # Redirects to /dashboard/notifications
@@ -221,7 +221,7 @@ convex/
   sessionMediaClaims.ts       # Session-scoped media retention claims with expiry and lifecycle transitions
   writeAttempts.ts             # Author-bound idempotent write reservations, retained outcomes, reconciliation, and cleanup
   pendingPostEdits.ts          # One pending published update per post: version checks, promotion, cleanup
-  comments.ts                 # Paginated comments, bounded focused-conversation query, and authenticated writes
+  comments.ts                 # Threaded comments, bounded conversation queries, ownership, and cleanup
   likes.ts                    # toggleLike + toggleCommentLike mutations and private paginated liked-post query
                               # uses by_postId_and_userId for toggles and by_userId_and_createdAt for liked-post pagination
   follows.ts                  # Follow toggle/state/counts; follower index supports reader-feed fan-out
@@ -275,11 +275,12 @@ components/
     LikeButton.tsx
     LikeToggle.tsx              # Generic like-toggle primitive (auth, transition, toasts)
     CommentLikeButton.tsx       # Comment like button wrapper rendered on CommentCard
-    CommentSection.tsx         # Live paginated article discussion with legacy anchor support
-    CommentComposer.tsx        # Shared authenticated reply form for article and focused conversation
-    CommentDestination.tsx     # Server-loaded selected comment with auth-aware live updates
-    CommentTimestamp.tsx       # Hydration-safe UTC initial timestamp, then reader-local time
-    CommentCard.tsx
+    CommentSection.tsx         # Open paginated article conversation with legacy anchor support
+    CommentComposer.tsx        # Root/reply composer with target chip, drafts, and auth return
+    CommentDestination.tsx     # Focused conversation layout with header Copy link
+    ConversationPostHeader.tsx # Shared post context for conversation pages
+    CommentTimestamp.tsx       # Relative timestamp, permalink variant, accessible full date
+    CommentCard.tsx            # Open comment row with Author/You badges and More menu
     AuthorPostCard.tsx          # Reader-facing author-work card (3:2 frame, cover recovery Retry)
     AuthorJoinedDate.tsx        # Hydration-safe calendar/relative join-date label with refresh
     HarmonicWaves.tsx           # Static hero-band harmonic-wave artwork
@@ -313,6 +314,7 @@ lib/
   cover.ts                    # Shared cover URL resolver; null renders the blank fallback
   collection-time-groups.ts   # Rolling local-time buckets for Saved/Liked collection groups
   collection-group-storage.ts # Session-scoped collapsed group keys per user and collection
+  comment-draft.ts            # Session-scoped comment drafts and account isolation
   use-list-focus-restore.ts   # Shared keyboard focus restoration after list removal and pagination
   profile-identity.ts         # Profile identity types, code-point limits, and normalizer
   profile-socials.ts          # Social platform allowlists and URL validation/canonicalization

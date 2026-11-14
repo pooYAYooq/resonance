@@ -234,19 +234,6 @@
     border-end-end-radius: inherit;
   }
 
-  .surface-panel:where(#comments) [data-surface-layout="comment"] {
-    border-color: transparent;
-    border-radius: 0;
-    background-color: transparent;
-    box-shadow: none;
-  }
-
-  .surface-panel:where(#comments)
-    [data-surface-layout="comment"]
-    + [data-surface-layout="comment"] {
-    border-top-color: var(--surface-divider);
-  }
-
   .surface-divider {
     border-color: var(--surface-divider);
   }
@@ -618,6 +605,7 @@ pre.type-code code {
   --card-foreground: #262626;
   --popover: #fafafa;
   --popover-foreground: #262626;
+  --comment-teal: #267c78;
   --primary: #a64318;
   --primary-hover: #8f3812;
   --primary-pressed: #762d0e;
@@ -685,6 +673,7 @@ pre.type-code code {
   --card-foreground: #ededed;
   --popover: #242424;
   --popover-foreground: #ededed;
+  --comment-teal: #80c5bd;
   --primary: #f09a65;
   --primary-hover: #f7ac7e;
   --primary-pressed: #ffc19a;
@@ -1695,7 +1684,7 @@ pre.type-code code {
   }
 
   [data-slot="dropdown-menu-item"][data-variant="destructive"]:focus {
-    background-color: var(--popover) !important;
+    background-color: var(--accent) !important;
     color: var(--destructive) !important;
   }
 
@@ -1714,6 +1703,11 @@ pre.type-code code {
     --tw-ring-offset-shadow: 0 0 #0000;
     outline: 2px solid var(--ring) !important;
     outline-offset: 2px !important;
+  }
+
+  /* Comment containers receive programmatic navigation focus, not Tab focus. */
+  [data-comment-focus-target]:focus-visible {
+    outline: none !important;
   }
 
   /* Keyboard focus is one indicator. Generated primitives also tint their

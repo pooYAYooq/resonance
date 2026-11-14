@@ -12,6 +12,7 @@ import type * as accountProvisioning from "../accountProvisioning.js";
 import type * as analytics from "../analytics.js";
 import type * as auth from "../auth.js";
 import type * as bookmarks from "../bookmarks.js";
+import type * as commentOrder from "../commentOrder.js";
 import type * as comments from "../comments.js";
 import type * as crons from "../crons.js";
 import type * as discover from "../discover.js";
@@ -20,6 +21,7 @@ import type * as feed from "../feed.js";
 import type * as follows from "../follows.js";
 import type * as http from "../http.js";
 import type * as likes from "../likes.js";
+import type * as migrations from "../migrations.js";
 import type * as notificationEvents from "../notificationEvents.js";
 import type * as notifications from "../notifications.js";
 import type * as pendingPostEdits from "../pendingPostEdits.js";
@@ -52,6 +54,7 @@ declare const fullApi: ApiFromModules<{
   analytics: typeof analytics;
   auth: typeof auth;
   bookmarks: typeof bookmarks;
+  commentOrder: typeof commentOrder;
   comments: typeof comments;
   crons: typeof crons;
   discover: typeof discover;
@@ -60,6 +63,7 @@ declare const fullApi: ApiFromModules<{
   follows: typeof follows;
   http: typeof http;
   likes: typeof likes;
+  migrations: typeof migrations;
   notificationEvents: typeof notificationEvents;
   notifications: typeof notifications;
   pendingPostEdits: typeof pendingPostEdits;
@@ -111,4 +115,5 @@ export declare const internal: FilterApi<
 export declare const components: {
   betterAuth: import("@convex-dev/better-auth/_generated/component.js").ComponentApi<"betterAuth">;
   rateLimiter: import("@convex-dev/rate-limiter/_generated/component.js").ComponentApi<"rateLimiter">;
+  migrations: import("@convex-dev/migrations/_generated/component.js").ComponentApi<"migrations">;
 };

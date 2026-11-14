@@ -72,6 +72,7 @@ export type NotificationRowData =
     })
   | (NotificationBase & {
       type: "comment";
+      isReply?: boolean;
       postId: Id<"posts">;
       postTitle: string;
       postImageUrl?: string | null;
@@ -272,7 +273,9 @@ export function NotificationRow({
               {notification.type === "follow"
                 ? "started following you"
                 : notification.type === "comment"
-                  ? "commented on:"
+                  ? notification.isReply
+                    ? "replied to your comment on:"
+                    : "commented on:"
                   : notification.type === "comment_like"
                     ? "liked your comment on:"
                     : "liked your post:"}
@@ -453,11 +456,20 @@ export function NotificationRow({
                 ) : (
                   <>
                     {actionLink(
-                      notification.type === "comment" ? "commented" : "liked",
+                      notification.type === "comment"
+                        ? notification.isReply
+                          ? "replied"
+                          : "commented"
+                        : "liked",
                       actionHref!,
                     )}
-                    {notification.type === "comment" ? " on your " : " your "}
-                    {notification.type === "comment_like"
+                    {notification.type === "comment"
+                      ? notification.isReply
+                        ? " to your "
+                        : " on your "
+                      : " your "}
+                    {notification.type === "comment_like" ||
+                    (notification.type === "comment" && notification.isReply)
                       ? actionLink("comment", commentHref!)
                       : actionLink("post", `/blog/${notification.postId}`)}
                   </>

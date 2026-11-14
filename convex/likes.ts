@@ -226,7 +226,7 @@ export const toggleCommentLike = mutation({
     }
 
     const comment = await ctx.db.get(args.commentId);
-    if (!comment) {
+    if (!comment || comment.deletedAt !== undefined) {
       throw new ConvexError("Comment not found.");
     }
     await requirePublishedPost(ctx, comment.postId);

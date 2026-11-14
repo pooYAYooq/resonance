@@ -10,6 +10,12 @@ const ABSOLUTE_DATE = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
+const MONTH_DAY = new Intl.DateTimeFormat("en-US", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+
 /** A concise UTC date for a published post. */
 export function formatPostDate(timestamp: number): string {
   return ABSOLUTE_DATE.format(timestamp);
@@ -23,4 +29,13 @@ export function formatRelativeTime(timestamp: number, now: number): string {
   if (elapsed < DAY) return `${Math.floor(elapsed / HOUR)}h ago`;
   if (elapsed < WEEK) return `${Math.floor(elapsed / DAY)}d ago`;
   return formatPostDate(timestamp);
+}
+
+/** Comment time: relative under a week, then the year only when it differs. */
+export function formatCommentTime(timestamp: number, now: number): string {
+  const elapsed = Math.max(0, now - timestamp);
+  if (elapsed < WEEK) return formatRelativeTime(timestamp, now);
+  const sameYear =
+    new Date(timestamp).getUTCFullYear() === new Date(now).getUTCFullYear();
+  return sameYear ? MONTH_DAY.format(timestamp) : formatPostDate(timestamp);
 }

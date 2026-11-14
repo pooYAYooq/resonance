@@ -6,6 +6,23 @@ a session history.
 
 ## Current focus
 
+A full conversation page is available from the article comment count. Its
+desktop browser checks cover 1280px light and 375px light/dark, reply expansion,
+and comment-link copying. Android phone checks passed for navigation, reading,
+posting, editing, deletion with a reply, notifications, and themes/keyboard
+behavior. Clipboard acceptance is
+deferred by PK to the Vercel HTTPS deployment; no real screen reader is available. Comment conversations and their editorial surface redesign are implemented in
+the working tree. The article and focused page now share one open conversation
+row with relative timestamps, a timestamp permalink, a per-comment More menu,
+plain teal Author and You labels, and equally readable root/reply text. Reply is hidden on your own
+comments, sibling replies carry a target label, and the focused composer never
+targets you. Automated comment checks pass. The full component suite has
+intermittent timeouts and input races in CreateRoute and MobileEditorToolbar; a
+standalone CreateRoute run and the full single-worker component suite passed.
+Remaining acceptance and the full PR
+checklist must remain visible. Automated results and remaining human checks are in
+[comment conversation evidence](COMMENT_CONVERSATIONS_EVIDENCE.md).
+
 V1-22 shared page-state language is complete in this revision. Its guidance,
 changes and verification are recorded in [page states](PAGE_STATES.md), with
 screen-reader verification gaps in [known limitations](KNOWN_LIMITATIONS.md).
@@ -19,8 +36,11 @@ before release readiness.
 
 ## Next action
 
-Begin V1-23 responsive polish. The shared public layout and its remaining browser gaps are
-recorded in [shared layout evidence](SHARED_LAYOUT_EVIDENCE.md) and
+Prepare the PR checklist with the recorded screen-reader gap and approved
+post-deployment clipboard retest. Evidence and verification limitations are recorded in
+[comment conversation evidence](COMMENT_CONVERSATIONS_EVIDENCE.md).
+The shared public layout and its remaining browser gaps are recorded in
+[shared layout evidence](SHARED_LAYOUT_EVIDENCE.md) and
 [known limitations](KNOWN_LIMITATIONS.md).
 
 V1-28 and V1-29 each need a design

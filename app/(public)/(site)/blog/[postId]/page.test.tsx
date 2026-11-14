@@ -295,14 +295,14 @@ describe("blog post timestamps", () => {
     ).toBeNull();
   });
 
-  it("offers a quiet return link at the end of the article", async () => {
+  it("does not show a misleading fixed return link at the end of the article", async () => {
     fetchAuthQueryMock.mockResolvedValue({ ...basePost, body: "body" });
 
     render(await PostIdRoute({ params }));
 
-    const back = screen.getByRole("link", { name: /back to all posts/i });
-    expect(back).toHaveAttribute("href", "/blog");
-    expect(screen.getByTestId("reader-prose")).toContainElement(back);
+    expect(
+      screen.queryByRole("link", { name: /back to all posts/i }),
+    ).not.toBeInTheDocument();
   });
 
   it("renders the not-found fallback as part of the reader family", async () => {

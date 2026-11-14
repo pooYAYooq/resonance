@@ -177,13 +177,6 @@ export default async function PostIdRoute({ params }: PostIdRouteProps) {
         <Suspense fallback={null}>
           <CommentSection initialTotalCount={post.commentCount ?? 0} />
         </Suspense>
-        <Link
-          href="/blog"
-          className="mt-8 inline-flex items-center gap-2 type-control text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Back to all posts
-        </Link>
       </div>
     </div>
   );

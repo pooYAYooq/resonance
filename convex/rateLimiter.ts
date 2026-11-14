@@ -10,6 +10,7 @@ export const FOLLOW_NOTIFICATION_PERIOD_MS = 7 * DAY;
 
 export const USERNAME_CLAIM_LIMIT = "newUsernameClaim";
 export const USERNAME_CLAIM_PERIOD_MS = 90 * DAY;
+export const COMMENT_CREATION_LIMIT = "commentCreation";
 
 /**
  * One token per 90 elapsed days with a capacity of one, so idle time cannot
@@ -17,6 +18,13 @@ export const USERNAME_CLAIM_PERIOD_MS = 90 * DAY;
  * transaction as the ownership write.
  */
 export const rateLimiter = new RateLimiter(components.rateLimiter, {
+  commentCreation: {
+    kind: "token bucket",
+    rate: 5,
+    period: 60_000,
+    capacity: 5,
+    applyUpdates: "transactionally",
+  },
   followNotification: {
     kind: "token bucket",
     rate: 1,

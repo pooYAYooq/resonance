@@ -301,6 +301,7 @@ describe("notification retention", () => {
         updatedAt: 1,
       });
       const comment = await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId: post,
         authorId: "actor",
         authorName: "Actor",

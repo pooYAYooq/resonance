@@ -293,6 +293,12 @@ V1-16 and V1-23. Optional enhancements:
 - Follower/following directories, activity feeds, recommendation infrastructure,
   semantic/AI search, and broader analytics or notification infrastructure.
 
+Comment conversations, targeted replies, author editing and deletion,
+notifications, posting safeguards, and bounded links are implemented in this
+revision. Managed Chromium and Android phone checks cover the conversation
+surfaces; the HTTPS clipboard retest and real-screen-reader verification remain open in
+[status](docs/status.md).
+
 ### Unscheduled
 
 Reader engagement follow-ups requested on 2026-10-03, outside V1-09 and committed v1.0 scope:
@@ -302,7 +308,6 @@ Reader engagement follow-ups requested on 2026-10-03, outside V1-09 and committe
 
 Other uncommitted work:
 
-- One-level comment replies with `parentId` and an inline reply form.
 - Branded 404 with navigation; static `/about` and a `/contact` form.
 - Optional `EmptyState` rollout audit for comments and remaining search/pagination
   states. Profiles, Discover, feed, liked, saved, notifications, drafts, and

@@ -587,6 +587,7 @@ describe("likes functions", () => {
         updatedAt: Date.now(),
       });
       const id = await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId,
         authorId: "user-2",
         authorName: "Alice",
@@ -624,6 +625,7 @@ describe("likes functions", () => {
           updatedAt: Date.now(),
         });
         return await ctx.db.insert("comments", {
+          orderKey: crypto.randomUUID(),
           postId,
           authorId: "author-2",
           authorName: "Commenter",
@@ -661,6 +663,7 @@ describe("likes functions", () => {
         updatedAt: Date.now(),
       });
       const id = await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId,
         authorId: "author-2",
         authorName: "Commenter",
@@ -714,6 +717,7 @@ describe("likes functions", () => {
         updatedAt: Date.now(),
       });
       return await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId,
         authorId: "author-2",
         authorName: "Commenter",
@@ -937,6 +941,7 @@ describe("likes functions", () => {
         updatedAt: 1,
       });
       return await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId,
         authorId: "comment-author",
         authorName: "Commenter",
@@ -999,6 +1004,7 @@ describe("likes functions", () => {
         updatedAt: 1,
       });
       return await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId,
         authorId: identity.subject,
         authorName: "Self",
