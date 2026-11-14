@@ -83,6 +83,7 @@ const notificationValidator = v.union(
   v.object({
     ...baseNotificationFields,
     type: v.literal("comment"),
+    isReply: v.optional(v.boolean()),
     postId: v.id("posts"),
     postTitle: v.string(),
     postImageUrl: v.union(v.string(), v.null()),
@@ -287,6 +288,7 @@ export const getNotifications = query({
           return null;
         }
         const comment = await ctx.db.get(notification.commentId);
+        if (comment?.deletedAt !== undefined) return null;
         return {
           ...actorFields,
           type: notification.type,
@@ -295,6 +297,9 @@ export const getNotifications = query({
           postImageUrl,
           commentId: notification.commentId,
           excerpt: comment ? commentExcerpt(comment.body) : null,
+          ...(notification.type === "comment"
+            ? { isReply: !!comment?.replyToId }
+            : {}),
         };
       }),
     );

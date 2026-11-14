@@ -4,6 +4,11 @@ Surface rules and values belong in
 [Architecture](ARCHITECTURE.md#surface-system). This document records checks of
 their application; it does not assert merge or deployment.
 
+Comment-surface note (2026-11-14): the article and focused comment surfaces were
+redesigned after this tested revision. The comment measurements below describe
+the earlier card/flat-row split; current comment evidence is in
+[comment conversation verification](COMMENT_CONVERSATIONS_EVIDENCE.md).
+
 ## Tested revision
 
 - Date: 2026-11-06.

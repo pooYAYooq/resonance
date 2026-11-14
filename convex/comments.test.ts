@@ -8,9 +8,11 @@
 
 import { convexTest } from "convex-test";
 import { register } from "@convex-dev/better-auth/test";
-import { describe, expect, it } from "vitest";
+import { register as registerRateLimiter } from "@convex-dev/rate-limiter/test";
+import { describe, expect, it, vi } from "vitest";
 import { api, components } from "./_generated/api";
 import { getDiscoverPostBySourceId } from "./discoverProjection";
+import { applyMarkRead } from "./notifications";
 import schema from "./schema";
 
 const modules = import.meta.glob("./**/*.ts");
@@ -20,6 +22,7 @@ async function createAuthenticatedTestUser(
   email: string,
 ) {
   register(t);
+  registerRateLimiter(t);
   return await t.run(async (ctx) => {
     const now = Date.now();
     const user = await ctx.runMutation(components.betterAuth.adapter.create, {
@@ -54,6 +57,387 @@ async function createAuthenticatedTestUser(
 }
 
 describe("comments functions", () => {
+  it("handles a dismissed notification before comment cleanup runs", async () => {
+    vi.useFakeTimers();
+    try {
+      const t = convexTest(schema, modules);
+      const identity = await createAuthenticatedTestUser(
+        t,
+        "dismiss-race@example.com",
+      );
+      const { commentId, notificationId } = await t.run(async (ctx) => {
+        const postId = await ctx.db.insert("posts", {
+          title: "Post",
+          body: "Body",
+          tags: [],
+          authorId: identity.subject,
+          status: "published",
+          commentCount: 1,
+          likeCount: 0,
+          createdAt: 1,
+          updatedAt: 1,
+        });
+        const commentId = await ctx.db.insert("comments", {
+          postId,
+          orderKey: "test-key",
+          authorId: identity.subject,
+          authorName: "Owner",
+          body: "Comment",
+          likeCount: 1,
+          createdAt: 1,
+        });
+        await ctx.db.insert("users", {
+          userId: identity.subject,
+          displayName: "Owner",
+          publishedPostCount: 1,
+          unreadNotificationCount: 1,
+          createdAt: 1,
+        });
+        const notificationId = await ctx.db.insert("notifications", {
+          type: "comment_like",
+          dedupeKey: `comment_like:${commentId}`,
+          postId,
+          commentId,
+          recipientId: identity.subject,
+          actorId: "reader",
+          createdAt: 1,
+        });
+        return { commentId, notificationId };
+      });
+      await t
+        .withIdentity(identity)
+        .mutation(api.comments.deleteComment, { commentId });
+      await t
+        .withIdentity(identity)
+        .mutation(api.notifications.dismiss, { notificationId });
+      await t.finishAllScheduledFunctions(vi.runAllTimers);
+      const recipient = await t.run((ctx) =>
+        ctx.db
+          .query("users")
+          .withIndex("by_userId", (q) => q.eq("userId", identity.subject))
+          .unique(),
+      );
+      expect(recipient?.unreadNotificationCount).toBe(0);
+      expect(
+        await t.run((ctx) => ctx.db.query("notifications").collect()),
+      ).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it("retains a deleted root while replies exist and hides it after the last reply is deleted", async () => {
+    vi.useFakeTimers();
+    try {
+      const t = convexTest(schema, modules);
+      const identity = await createAuthenticatedTestUser(
+        t,
+        "root-delete@example.com",
+      );
+      const { postId, rootId } = await t.run(async (ctx) => {
+        const postId = await ctx.db.insert("posts", {
+          title: "Post",
+          body: "Body",
+          tags: [],
+          authorId: identity.subject,
+          status: "published",
+          commentCount: 1,
+          likeCount: 0,
+          createdAt: 1,
+          updatedAt: 1,
+        });
+        const rootId = await ctx.db.insert("comments", {
+          orderKey: crypto.randomUUID(),
+          postId,
+          authorId: identity.subject,
+          authorName: "Reader",
+          body: "Question",
+          likeCount: 0,
+          createdAt: 1,
+        });
+        return { postId, rootId };
+      });
+      const reply = await t
+        .withIdentity(identity)
+        .mutation(api.comments.createComment, {
+          postId,
+          replyToId: rootId,
+          body: "Answer",
+        });
+      await t
+        .withIdentity(identity)
+        .mutation(api.comments.deleteComment, { commentId: rootId });
+      const roots = await t.query(api.comments.getCommentsByPostId, {
+        postId,
+        paginationOpts: { numItems: 20, cursor: null },
+      });
+      expect(roots.page[0]).toMatchObject({
+        _id: rootId,
+        authorName: "",
+        deletedAt: expect.any(Number),
+        replyCount: 1,
+      });
+      await t
+        .withIdentity(identity)
+        .mutation(api.comments.deleteComment, { commentId: reply });
+      const empty = await t.query(api.comments.getCommentsByPostId, {
+        postId,
+        paginationOpts: { numItems: 20, cursor: null },
+      });
+      expect(empty.page).toEqual([]);
+      expect((await t.run((ctx) => ctx.db.get(postId)))?.commentCount).toBe(0);
+      await t.finishAllScheduledFunctions(vi.runAllTimers);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it("resolves the authenticated commenter even without a profile", async () => {
+    const t = convexTest(schema, modules);
+    const identity = await createAuthenticatedTestUser(
+      t,
+      "no-profile@example.com",
+    );
+    expect(await t.query(api.comments.getViewerId, {})).toBeNull();
+    expect(
+      await t.withIdentity(identity).query(api.comments.getViewerId, {}),
+    ).toBe(identity.subject);
+  });
+  it("marks only the post author's comments with isPostAuthor", async () => {
+    const t = convexTest(schema, modules);
+    const ids = await t.run(async (ctx) => {
+      const postId = await ctx.db.insert("posts", {
+        title: "Post",
+        body: "Body",
+        tags: [],
+        authorId: "author",
+        status: "published",
+        commentCount: 5,
+        likeCount: 0,
+        createdAt: 1,
+        updatedAt: 1,
+      });
+      await ctx.db.insert("users", {
+        userId: "author",
+        displayName: "Author",
+        publishedPostCount: 1,
+        unreadNotificationCount: 0,
+        createdAt: 1,
+      });
+      await ctx.db.insert("users", {
+        userId: "reader",
+        displayName: "Reader",
+        publishedPostCount: 0,
+        unreadNotificationCount: 0,
+        createdAt: 1,
+      });
+      const authorRoot = await ctx.db.insert("comments", {
+        postId,
+        authorId: "author",
+        authorName: "Author",
+        body: "Author root",
+        likeCount: 0,
+        createdAt: 1,
+        orderKey: "a",
+      });
+      const readerRoot = await ctx.db.insert("comments", {
+        postId,
+        authorId: "reader",
+        authorName: "Reader",
+        body: "Reader root",
+        likeCount: 0,
+        createdAt: 2,
+        orderKey: "b",
+      });
+      const authorReply = await ctx.db.insert("comments", {
+        postId,
+        authorId: "author",
+        authorName: "Author",
+        body: "Author reply",
+        likeCount: 0,
+        createdAt: 3,
+        orderKey: "c",
+        rootId: readerRoot,
+        replyToId: readerRoot,
+      });
+      const readerReply = await ctx.db.insert("comments", {
+        postId,
+        authorId: "reader",
+        authorName: "Reader",
+        body: "Reader reply",
+        likeCount: 0,
+        createdAt: 4,
+        orderKey: "d",
+        rootId: authorRoot,
+        replyToId: authorRoot,
+      });
+      const deletedAuthor = await ctx.db.insert("comments", {
+        postId,
+        authorId: "author",
+        authorName: "Author",
+        body: "Deleted author root",
+        likeCount: 0,
+        createdAt: 5,
+        orderKey: "e",
+        deletedAt: 6,
+      });
+      return {
+        postId,
+        authorRoot,
+        readerRoot,
+        authorReply,
+        readerReply,
+        deletedAuthor,
+      };
+    });
+
+    const roots = await t.query(api.comments.getCommentsByPostId, {
+      postId: ids.postId,
+      paginationOpts: { numItems: 20, cursor: null },
+    });
+    const rootById = new Map(
+      roots.page.map((comment) => [comment._id, comment]),
+    );
+    expect(rootById.get(ids.authorRoot)?.isPostAuthor).toBe(true);
+    expect(rootById.get(ids.readerRoot)?.isPostAuthor).toBe(false);
+    expect(rootById.get(ids.deletedAuthor)?.isPostAuthor).toBe(false);
+
+    const authorReplies = await t.query(api.comments.getReplies, {
+      postId: ids.postId,
+      rootId: ids.authorRoot,
+      paginationOpts: { numItems: 20, cursor: null },
+    });
+    expect(
+      authorReplies.page.map((comment) => [comment._id, comment.isPostAuthor]),
+    ).toEqual([[ids.readerReply, false]]);
+
+    const readerReplies = await t.query(api.comments.getReplies, {
+      postId: ids.postId,
+      rootId: ids.readerRoot,
+      paginationOpts: { numItems: 20, cursor: null },
+    });
+    expect(
+      readerReplies.page.map((comment) => [comment._id, comment.isPostAuthor]),
+    ).toEqual([[ids.authorReply, true]]);
+  });
+  it("cleans deleted comment notifications and unread counts once", async () => {
+    vi.useFakeTimers();
+    try {
+      const t = convexTest(schema, modules);
+      const identity = await createAuthenticatedTestUser(
+        t,
+        "delete@example.com",
+      );
+      const postId = await t.run(async (ctx) => {
+        await ctx.db.insert("users", {
+          userId: "author",
+          displayName: "Author",
+          publishedPostCount: 1,
+          unreadNotificationCount: 0,
+          createdAt: 1,
+        });
+        return ctx.db.insert("posts", {
+          title: "Post",
+          body: "Body",
+          tags: [],
+          authorId: "author",
+          status: "published",
+          commentCount: 0,
+          likeCount: 0,
+          createdAt: 1,
+          updatedAt: 1,
+        });
+      });
+      const commentId = await t
+        .withIdentity(identity)
+        .mutation(api.comments.createComment, { postId, body: "Hello there" });
+      await t.run(async (ctx) => {
+        const recipient = await ctx.db
+          .query("users")
+          .withIndex("by_userId", (q) => q.eq("userId", "author"))
+          .unique();
+        await ctx.db.patch(recipient!._id, { unreadNotificationCount: 121 });
+        for (let i = 0; i < 120; i++) {
+          await ctx.db.insert("commentLikes", {
+            commentId,
+            userId: `liker-${i}`,
+            createdAt: 1,
+          });
+          await ctx.db.insert("notifications", {
+            recipientId: "author",
+            actorId: `liker-${i}`,
+            type: "comment_like",
+            dedupeKey: `comment_like:${commentId}`,
+            postId,
+            commentId,
+            createdAt: 1,
+          });
+        }
+      });
+      await t
+        .withIdentity(identity)
+        .mutation(api.comments.deleteComment, { commentId });
+      await t.run(async (ctx) => {
+        const notification = await ctx.db
+          .query("notifications")
+          .withIndex("by_commentId", (q) => q.eq("commentId", commentId))
+          .first();
+        await applyMarkRead(ctx, "author", notification!._id, Date.now());
+      });
+      await t
+        .withIdentity(identity)
+        .mutation(api.comments.deleteComment, { commentId });
+      await t.finishAllScheduledFunctions(vi.runAllTimers);
+      const result = await t.run(async (ctx) => ({
+        notifications: await ctx.db.query("notifications").collect(),
+        user: await ctx.db
+          .query("users")
+          .withIndex("by_userId", (q) => q.eq("userId", "author"))
+          .unique(),
+      }));
+      expect(result.notifications).toEqual([]);
+      expect(result.user?.unreadNotificationCount).toBe(0);
+      expect(
+        await t.run((ctx) =>
+          ctx.db
+            .query("commentLikes")
+            .withIndex("by_commentId_and_userId", (q) =>
+              q.eq("commentId", commentId),
+            )
+            .collect(),
+        ),
+      ).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it("limits rapid comment creation per user", async () => {
+    const t = convexTest(schema, modules);
+    const identity = await createAuthenticatedTestUser(t, "limit@example.com");
+    const postId = await t.run((ctx) =>
+      ctx.db.insert("posts", {
+        title: "Thread",
+        body: "Body",
+        tags: [],
+        authorId: "author",
+        status: "published",
+        commentCount: 0,
+        likeCount: 0,
+        createdAt: 1,
+        updatedAt: 1,
+      }),
+    );
+    for (let i = 0; i < 5; i++) {
+      await t
+        .withIdentity(identity)
+        .mutation(api.comments.createComment, { postId, body: `Message ${i}` });
+    }
+    await expect(
+      t.withIdentity(identity).mutation(api.comments.createComment, {
+        postId,
+        body: "Sixth message",
+      }),
+    ).rejects.toThrow("too quickly");
+    expect((await t.run((ctx) => ctx.db.get(postId)))?.commentCount).toBe(5);
+  });
   it("returns empty page when post has no comments", async () => {
     const t = convexTest(schema, modules);
 
@@ -97,6 +481,7 @@ describe("comments functions", () => {
         updatedAt: Date.now(),
       });
       await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId: id,
         authorId: "user-2",
         authorName: "Alice",
@@ -133,6 +518,7 @@ describe("comments functions", () => {
         updatedAt: Date.now(),
       });
       await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId: id,
         authorId: "user-3",
         authorName: "Bob",
@@ -141,6 +527,7 @@ describe("comments functions", () => {
         createdAt: 2000,
       });
       await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId: id,
         authorId: "user-2",
         authorName: "Alice",
@@ -233,6 +620,7 @@ describe("comments functions", () => {
       });
       for (let i = 0; i < 5; i++) {
         await ctx.db.insert("comments", {
+          orderKey: crypto.randomUUID(),
           postId: id,
           authorId: `user-${i}`,
           authorName: `User ${i}`,
@@ -441,7 +829,7 @@ describe("comments functions", () => {
     expect(state.projection?.commentCount).toBe(Number.MAX_SAFE_INTEGER);
   });
 
-  it("includes authorAvatarUrl from users table in comment results", async () => {
+  it("uses the current author name and avatar in comment results", async () => {
     const t = convexTest(schema, modules);
 
     const postId = await t.run(async (ctx) => {
@@ -470,9 +858,10 @@ describe("comments functions", () => {
         createdAt: Date.now(),
       });
       await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId: id,
         authorId: "user-2",
-        authorName: "Alice",
+        authorName: "Previous name",
         body: "Great post!",
         likeCount: 0,
         createdAt: 1000,
@@ -486,6 +875,7 @@ describe("comments functions", () => {
     });
 
     expect(result.page).toHaveLength(1);
+    expect(result.page[0].authorName).toBe("Alice");
     expect(result.page[0].authorAvatarUrl).toBe(
       "https://example.com/alice.png",
     );
@@ -508,6 +898,7 @@ describe("comments functions", () => {
         updatedAt: Date.now(),
       });
       await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId: id,
         authorId: "unknown-user",
         authorName: "Ghost",
@@ -525,6 +916,7 @@ describe("comments functions", () => {
 
     expect(result.page).toHaveLength(1);
     expect(result.page[0].authorAvatarUrl).toBeNull();
+    expect(result.page[0].authorName).toBe("Unknown");
   });
 
   it("getCommentsByPostId returns isLiked false and the stored likeCount", async () => {
@@ -544,6 +936,7 @@ describe("comments functions", () => {
         updatedAt: Date.now(),
       });
       await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId: id,
         authorId: "user-2",
         authorName: "Alice",
@@ -581,6 +974,7 @@ describe("comments functions", () => {
         updatedAt: Date.now(),
       });
       await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId: id,
         authorId: "user-2",
         authorName: "Alice",
@@ -646,6 +1040,157 @@ describe("comments functions", () => {
         postId,
       });
     }
+  });
+
+  it("notifies the author of the message being replied to", async () => {
+    const t = convexTest(schema, modules);
+    const identity = await createAuthenticatedTestUser(t, "reply@example.com");
+    const { postId, rootId } = await t.run(async (ctx) => {
+      const postId = await ctx.db.insert("posts", {
+        title: "Thread",
+        body: "Body",
+        tags: [],
+        authorId: "post-author",
+        status: "published",
+        commentCount: 1,
+        likeCount: 0,
+        createdAt: 1,
+        updatedAt: 1,
+      });
+      const rootId = await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
+        postId,
+        authorId: "reader",
+        authorName: "Reader",
+        body: "Question",
+        likeCount: 0,
+        createdAt: 1,
+      });
+      return { postId, rootId };
+    });
+    const replyId = await t
+      .withIdentity(identity)
+      .mutation(api.comments.createComment, {
+        postId,
+        body: "An answer",
+        replyToId: rootId,
+      });
+    await t.withIdentity(identity).mutation(api.comments.editComment, {
+      commentId: replyId,
+      body: "Corrected answer",
+    });
+    await expect(
+      t.withIdentity(identity).mutation(api.comments.editComment, {
+        commentId: rootId,
+        body: "Not mine",
+      }),
+    ).rejects.toThrow("Comment unavailable");
+    expect(await t.run((ctx) => ctx.db.get(replyId))).toMatchObject({
+      body: "Corrected answer",
+      editedAt: expect.any(Number),
+    });
+    const state = await t.run(async (ctx) => ({
+      reply: await ctx.db.get(replyId),
+      notifications: await ctx.db.query("notifications").collect(),
+      post: await ctx.db.get(postId),
+    }));
+    expect(state.reply).toMatchObject({ rootId, replyToId: rootId });
+    expect(state.notifications).toHaveLength(1);
+    expect(state.notifications[0]).toMatchObject({
+      recipientId: "reader",
+      commentId: replyId,
+    });
+    expect(state.post?.commentCount).toBe(2);
+    expect(await t.run((ctx) => ctx.db.get(rootId))).toMatchObject({
+      replyCount: 1,
+    });
+    const roots = await t.query(api.comments.getCommentsByPostId, {
+      postId,
+      paginationOpts: { numItems: 20, cursor: null },
+    });
+    expect(roots.page.map((comment) => comment._id)).toEqual([rootId]);
+    const secondId = await t
+      .withIdentity(identity)
+      .mutation(api.comments.createComment, {
+        postId,
+        body: "Another answer",
+        replyToId: replyId,
+      });
+    expect(await t.run((ctx) => ctx.db.get(secondId))).toMatchObject({
+      rootId,
+      replyToId: replyId,
+    });
+    expect(await t.run((ctx) => ctx.db.get(rootId))).toMatchObject({
+      replyCount: 2,
+    });
+    const replies = await t.query(api.comments.getReplies, {
+      postId,
+      rootId,
+      paginationOpts: { numItems: 20, cursor: null },
+    });
+    expect(replies.page[1]).toMatchObject({ replyTargetName: "Unknown" });
+    expect(replies.page.map((comment) => comment._id)).toEqual([
+      replyId,
+      secondId,
+    ]);
+    expect(
+      await t.run((ctx) => ctx.db.query("notifications").collect()),
+    ).toHaveLength(1);
+    const otherPost = await t.run((ctx) =>
+      ctx.db.insert("posts", {
+        title: "Other",
+        body: "Body",
+        tags: [],
+        authorId: "other",
+        status: "published",
+        commentCount: 0,
+        likeCount: 0,
+        createdAt: 1,
+        updatedAt: 1,
+      }),
+    );
+    await expect(
+      t.withIdentity(identity).mutation(api.comments.createComment, {
+        postId: otherPost,
+        body: "Wrong post",
+        replyToId: rootId,
+      }),
+    ).rejects.toThrow("Reply target is unavailable");
+    await t.withIdentity(identity).mutation(api.comments.deleteComment, {
+      commentId: replyId,
+    });
+    const deleted = await t.run((ctx) => ctx.db.get(replyId));
+    expect(deleted?.deletedAt).toEqual(expect.any(Number));
+    expect(deleted?.body).toBe("");
+    const afterDeletion = await t.query(api.comments.getReplies, {
+      postId,
+      rootId,
+      paginationOpts: { numItems: 20, cursor: null },
+    });
+    expect(afterDeletion.page[0]).toMatchObject({
+      authorName: "",
+      authorId: "",
+      authorUsername: null,
+      authorAvatarUrl: null,
+    });
+    expect((await t.run((ctx) => ctx.db.get(postId)))?.commentCount).toBe(2);
+    expect((await t.run((ctx) => ctx.db.get(rootId)))?.replyCount).toBe(1);
+    await t
+      .withIdentity(identity)
+      .mutation(api.comments.deleteComment, { commentId: secondId });
+    const remainingReplies = await t.query(api.comments.getReplies, {
+      postId,
+      rootId,
+      paginationOpts: { numItems: 20, cursor: null },
+    });
+    expect(remainingReplies.page).toEqual([]);
+    await expect(
+      t.withIdentity(identity).mutation(api.comments.createComment, {
+        postId,
+        body: "Reply to deleted",
+        replyToId: replyId,
+      }),
+    ).rejects.toThrow("Reply target is unavailable");
   });
 
   it("does not notify an author who comments on their own post", async () => {

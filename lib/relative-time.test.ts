@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { formatPostDate, formatRelativeTime } from "./relative-time";
+import {
+  formatCommentTime,
+  formatPostDate,
+  formatRelativeTime,
+} from "./relative-time";
 
 const NOW = Date.UTC(2026, 9, 30, 12, 0, 0);
 
@@ -36,5 +40,19 @@ describe("formatPostDate", () => {
     expect(formatPostDate(Date.UTC(2026, 0, 2))).toBe("Jan 2, 2026");
     expect(formatPostDate(Date.UTC(2026, 0, 2, 0, 30))).toBe("Jan 2, 2026");
     expect(formatPostDate(Date.UTC(2026, 0, 2, 23, 30))).toBe("Jan 2, 2026");
+  });
+});
+
+describe("formatCommentTime", () => {
+  it("uses relative time under a week", () => {
+    expect(formatCommentTime(NOW - 2 * 60 * 60_000, NOW)).toBe("2h ago");
+  });
+
+  it("drops the year for an older date in the same year", () => {
+    expect(formatCommentTime(NOW - 7 * 24 * 60 * 60_000, NOW)).toBe("Oct 23");
+  });
+
+  it("keeps the year for an older date in a different year", () => {
+    expect(formatCommentTime(Date.UTC(2025, 9, 23), NOW)).toBe("Oct 23, 2025");
   });
 });

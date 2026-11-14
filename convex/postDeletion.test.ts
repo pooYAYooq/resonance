@@ -61,6 +61,72 @@ async function createAuthenticatedTestUser(
 }
 
 describe("published post deletion", () => {
+  it("drains a comment deletion and post deletion without double-decrementing unread counts", async () => {
+    vi.useFakeTimers();
+    const t = convexTest(schema, modules);
+    const identity = await createAuthenticatedTestUser(
+      t,
+      "concurrent-owner@example.com",
+    );
+    const { postId, commentId } = await t.run(async (ctx) => {
+      const postId = await ctx.db.insert("posts", {
+        title: "Post",
+        body: "Body",
+        tags: [],
+        authorId: identity.subject,
+        status: "published",
+        publishedAt: 1,
+        commentCount: 1,
+        likeCount: 0,
+        createdAt: 1,
+        updatedAt: 1,
+      });
+      const commentId = await ctx.db.insert("comments", {
+        postId,
+        orderKey: "test-key",
+        authorId: identity.subject,
+        authorName: "Owner",
+        body: "Comment",
+        likeCount: 0,
+        createdAt: 1,
+      });
+      await ctx.db.insert("users", {
+        userId: "recipient",
+        displayName: "Recipient",
+        publishedPostCount: 0,
+        unreadNotificationCount: 1,
+        createdAt: 1,
+      });
+      await ctx.db.insert("notifications", {
+        type: "comment",
+        dedupeKey: `comment:${commentId}`,
+        postId,
+        commentId,
+        recipientId: "recipient",
+        actorId: identity.subject,
+        createdAt: 1,
+      });
+      await ctx.db.insert("stats", { totalPosts: 1 });
+      return { postId, commentId };
+    });
+    await t
+      .withIdentity(identity)
+      .mutation(api.comments.deleteComment, { commentId });
+    await t
+      .withIdentity(identity)
+      .mutation(api.posts.deletePublishedPost, { postId });
+    await t.finishAllScheduledFunctions(vi.runAllTimers);
+    const recipient = await t.run((ctx) =>
+      ctx.db
+        .query("users")
+        .withIndex("by_userId", (q) => q.eq("userId", "recipient"))
+        .unique(),
+    );
+    expect(recipient?.unreadNotificationCount).toBe(0);
+    expect(
+      await t.run((ctx) => ctx.db.query("notifications").collect()),
+    ).toEqual([]);
+  });
   it("rejects anonymous deletion without removing the published source", async () => {
     const t = convexTest(schema, modules);
     const postId = await t.run(async (ctx) =>
@@ -133,6 +199,7 @@ describe("published post deletion", () => {
         publishedCount: 1,
       });
       const commentId = await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId,
         authorId: "commenter",
         authorName: "Commenter",

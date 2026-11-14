@@ -7,6 +7,12 @@ evidence resolves them. The previous detailed delivery history remains in
 
 ## Accessibility and responsive behavior
 
+- Comment conversations have automated and managed Chromium coverage, plus
+  reported Android phone passes for navigation, reading, posting, notifications,
+  and themes/keyboard behavior. A real screen reader is unavailable. PK deferred
+  one-tap clipboard acceptance to the Vercel HTTPS deployment after testing on
+  local HTTP. Phone editing and deletion with a reply passed. See
+  [comment conversation evidence](COMMENT_CONVERSATIONS_EVIDENCE.md).
 - The revised workspace page-entry motion passed PK's visual review in light
   and dark themes, but the complete reduced-motion visual review remains
   unverified. PK agreed to proceed with this gap recorded; see

@@ -156,6 +156,26 @@ describe("NotificationRow", () => {
     );
   });
 
+  it("identifies a reply notification", () => {
+    const { container } = render(
+      <NotificationRow
+        notification={
+          {
+            ...base,
+            type: "comment",
+            postId: "post-1",
+            postTitle: "A post",
+            commentId: "comment-1",
+            excerpt: "An answer",
+            isReply: true,
+          } as NotificationRowData
+        }
+      />,
+    );
+    const { mobile } = layouts(container);
+    expect(mobile.getByText(/replied to your comment/)).toBeInTheDocument();
+  });
+
   it("renders a comment-like row", () => {
     const { container } = render(
       <NotificationRow

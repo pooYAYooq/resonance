@@ -213,11 +213,29 @@
 
 ### Comments
 
-- Paginated comments ("Load More"), auth required to post
-- Article comments share one bordered section with divider-separated messages;
-  their existing padding, anchors, likes and composer behaviour are preserved.
+- The article comment count opens `/blog/[postId]/comments`, a full conversation
+  with the same post context, composer, pagination, and expandable replies.
+- Comments support paginated top-level threads and replies to any message,
+  displayed one level deep with independently paginated replies. The article
+  count includes visible comments and replies. Signed-in authors can edit or
+  delete their messages; deleted messages retain an anonymous placeholder when
+  needed for conversation context.
+- The article and focused comment pages share one open conversation row. The
+  post author carries a quiet teal Author label; the viewer's own comment uses
+  a plain teal You label, and Reply is hidden there so the composer never
+  says "Replying to [your name]." Reply targets are named only for sibling
+  replies. The article timestamp is the comment permalink; Start from here opens
+  the selected comment’s focused conversation. Copy link, Edit, and
+  Delete live in the per-comment More menu, and the focused page owns a header
+  Copy link.
+- Comment timestamps use relative labels such as "2h ago" and "Nov 13", with
+  the full local date available on hover and to assistive technology.
+- Authors' current display names and avatars are resolved from profiles. A
+  composer shows the character limit, supports Ctrl/Command+Enter, and preserves
+  browser-session drafts across sign-in. Comment creation is limited per account.
+- Reply notifications go to the person directly addressed; top-level comments
+  notify the post author. Direct links open a bounded conversation context.
   Surface rules are documented in [the architecture](docs/ARCHITECTURE.md#surface-system).
-- Comment cards enriched with author avatars from the `users` table
 
 ### Follows
 
@@ -237,7 +255,7 @@
 - `toggleBookmark` — idempotent, one bookmark per user per post, records in a separate `bookmarks` table
 - `BookmarkButton` on post cards and the post detail page; private, so no denormalized count on `users` or `posts`
 - Reader bookmarks show outlined Save/Saved labels with reserved width alongside
-  Like, before discussion. Back to all posts follows discussion.
+  Like, before discussion.
 - Server-rendered post reads hydrate initial bookmark state with
   `fetchAuthQuery`; bookmark controls continue to reconcile with their private
   live query after auth resolution
@@ -302,8 +320,11 @@
   `/notifications` redirects there.
 - Comment and comment-like notification links open the shareable
   `/blog/[postId]/comments/[commentId]` conversation view. The selected comment
-  appears below a compact post title and author, with the shared reply form,
-  up to eight nearby comments, and links to the full article and all comments.
+  appears in the thread below the post title, byline, and a Copy link action.
+  A selected reply is labeled "Viewing this reply"; replies include their thread
+  root, a bounded nearby window and controls for earlier or later replies; a
+  selected top-level comment exposes its replies. Back to post and View the
+  full conversation links open the full conversation page.
   A direct bounded query supplies the initial server render; live updates follow
   after authentication resolves. On route entry, the selected comment receives
   focus without scrolling if present; otherwise an available recovery or page
@@ -391,9 +412,10 @@
 - The empty state names the missing list and recovers to Blog
 - Deleting a post removes its notifications in the bounded post-deletion
   cascade, decrementing each unread row's counter exactly once.
-- Missing or unpublished posts are filtered out of the list. A missing comment
-  removes its excerpt while retaining the history row and its missing-target
-  conversation state; comment deletion semantics are unchanged.
+- Missing or unpublished posts are filtered out of the list. Deleting a comment
+  hides its notification immediately and removes related notification rows and
+  unread counts through bounded cleanup. A separately missing comment retains
+  a missing-target conversation state.
 
 #### Notification retention
 

@@ -850,6 +850,7 @@ describe("notifications functions", () => {
         updatedAt: 1,
       });
       const commentId = await ctx.db.insert("comments", {
+        orderKey: crypto.randomUUID(),
         postId,
         authorId: identity.subject,
         authorName: "Reader",

@@ -68,8 +68,11 @@ hooks: independent fields use 24px, label/control and control/first support
 minimum. Auth, profile identity, username, selected-work and the shared comment
 composer use this treatment. Standard dialogs use 24px inset, 16px block gaps,
 8px title/description and 12px action gaps; Welcome and editor dialogs keep
-their authored geometry. Comment rows keep their 16px row gaps and existing
-insets; the composer uses 24px before its submit action. The notification
+their authored geometry. Comment rows now use the open conversation row; the
+earlier 16px row/inset measurement is superseded by the comment surface
+redesign. The composer keeps the scoped form rhythm; browser measurement is
+outstanding. See [comment evidence](COMMENT_CONVERSATIONS_EVIDENCE.md). The
+notification
 drawer uses 16px side inset, 24px bottom padding and a 16px header-to-first-row
 gap; its row gaps stay 8px. The notifications page keeps its existing
 toolbar/list and row spacing. Navigation, sidebar, menus, toasts and the

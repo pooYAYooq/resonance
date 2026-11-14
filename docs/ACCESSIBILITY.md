@@ -13,6 +13,9 @@ form/dialog/comment geometry checks and remaining acceptance live in
 [spacing evidence](SPACING_EVIDENCE.md).
 The V1-21 focus and interaction-state audit, repairs, and browser matrix live
 in [interaction states evidence](INTERACTION_STATES_EVIDENCE.md).
+The 2026-11-14 comment surface redesign supersedes earlier comment-row wording
+and geometry. Its current verification and outstanding checks live in
+[comment conversation verification](COMMENT_CONVERSATIONS_EVIDENCE.md).
 Earlier geometry measurements below remain evidence for their recorded
 revisions; changed spacing does not inherit those measurements as current
 results.

@@ -249,6 +249,7 @@ describe("recordEngagementNotification", () => {
       const postId = await seedPost(ctx, "recipient-1");
       const insert = (body: string) =>
         ctx.db.insert("comments", {
+          orderKey: crypto.randomUUID(),
           postId,
           authorId: "actor-1",
           authorName: "Actor",

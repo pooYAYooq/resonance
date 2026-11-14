@@ -90,9 +90,30 @@ export default defineSchema({
     body: v.string(),
     likeCount: v.number(),
     createdAt: v.number(),
+    rootId: v.optional(v.id("comments")),
+    replyToId: v.optional(v.id("comments")),
+    deletedAt: v.optional(v.number()),
+    editedAt: v.optional(v.number()),
+    replyCount: v.optional(v.number()),
+    directReplyCount: v.optional(v.number()),
+    hiddenAt: v.optional(v.number()),
+    orderKey: v.string(),
   })
     .index("by_postId", ["postId"])
-    .index("by_postId_and_createdAt", ["postId", "createdAt"]),
+    .index("by_postId_and_createdAt", ["postId", "createdAt"])
+    .index("by_rootId_and_hiddenAt_and_createdAt_and_orderKey", [
+      "rootId",
+      "hiddenAt",
+      "createdAt",
+      "orderKey",
+    ])
+    .index("by_postId_and_rootId_and_hiddenAt_and_createdAt_and_orderKey", [
+      "postId",
+      "rootId",
+      "hiddenAt",
+      "createdAt",
+      "orderKey",
+    ]),
 
   /**
    * Individual like records, one per user per post. Stored as a separate
@@ -217,6 +238,7 @@ export default defineSchema({
       "dedupeKey",
     ])
     .index("by_postId", ["postId"])
+    .index("by_commentId", ["commentId"])
     .index("by_readAt", ["readAt"])
     .index("by_readAt_and_createdAt", ["readAt", "createdAt"]),
 

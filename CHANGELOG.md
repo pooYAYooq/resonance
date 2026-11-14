@@ -12,6 +12,21 @@ work is tracked in `ROADMAP.md`.
 
 ### Added
 
+- Article discussions now support replies, targeted notifications, and
+  author editing and deletion, with bounded conversation links and posting
+  safeguards.
+
+- Comment conversations now use one open conversation row on the article and
+  focused comment pages. The row adds relative timestamps, a timestamp
+  permalink, a per-comment More menu with Start from here, Copy link, Edit, and
+  Delete, Author
+  and You badges, and a tinted own-comment row. Reply is hidden on your own
+  comments, sibling replies carry a target chip, and the focused composer never
+  targets you. The focused page adds a header Copy link and drops the separate
+  Nearby comments block. Copy is plainer throughout, including "Join the
+  conversation", "Post comment", "Show more comments", "Show earlier replies",
+  "Back to post", and "View the full conversation."
+
 - Public pages retain their navigation across Home and reader routes. Settings
   and profile editing now use workspace navigation at their existing URLs.
 

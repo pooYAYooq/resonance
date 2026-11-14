@@ -9,11 +9,18 @@ keep context-specific geometry and domain logic with the consumer.
   reader, collection, and icon treatments. Their state, labels, counts, and
   handlers remain separate. Bookmark retains its reader-specific minimum width and uses the square density
   target for its compact icon-only control.
+- Comment rows use one open treatment on the article and focused page: 36px
+  root avatar, 28px reply avatar, plain teal Author and You labels, equal body
+  text sizing for roots and replies, a relative timestamp permalink, and a More
+  menu containing Start from here, Copy link, Edit, and Delete. Start from here
+  opens the selected comment’s focused conversation. The focused page owns a header
+  Copy link and a compact post-cover thumbnail with the standard fallback. Warm thread controls and an inline selected-comment label provide
+  accents without row backgrounds or decorative thread rules.
 - Draft and published management rows share action-group, edit, and delete
   styling. Each row owns its links, deletion state, focus handling, and layout.
 - Linked tags and static tag labels retain their different link semantics;
-  card, notification, collection, and comment structures retain their existing
-  content and interaction contracts.
+  card, notification, and collection structures retain their existing content
+  and interaction contracts. The comment structure is described above.
 
 [Spacing](SPACING.md) and [Density](DENSITY.md) document protected reader and
 editor geometry, navigation optical offsets, Welcome dialog, and row-specific

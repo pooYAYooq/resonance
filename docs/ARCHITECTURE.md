@@ -111,7 +111,7 @@ resonance/
 │   │       │   ├── _components/    # Search, Topics, states, summaries, and paginated results
 │   │       │   └── [postId]/
 │   │       │       ├── page.tsx    # Post detail. fetchQuery + generateMetadata.
-│   │       │       └── comments/[commentId]/ # Server-loaded focused conversation + retry boundary.
+│   │       │       └── comments/             # Full conversation and server-loaded focused destinations.
 │   │       ├── u/[username]/
 │   │       │   ├── page.tsx        # Public author page. Server Component. Resolves the requested
 │   │       │   │                   # spelling via api.usernames.resolveUsername, redirects owned
@@ -256,11 +256,12 @@ resonance/
 │       ├── Footer.tsx           # Site-wide footer. Links from lib/constants/footer.ts.
 │       ├── FooterCTA.tsx        # Auth-aware CTA card rendered inside Footer
 │       ├── AuthCTA.tsx          # Auth-aware CTA button ("Write a Post" / "Get Started")
-│       ├── CommentSection.tsx   # Client: paginated comment list + shared composer
-│       ├── CommentComposer.tsx  # Shared authenticated post-level reply form
-│       ├── CommentDestination.tsx # Server initial comment data + auth-gated live query
-│       ├── CommentTimestamp.tsx # Hydration-safe UTC first render, then reader-local time
-│       ├── CommentCard.tsx      # Display of a single comment with timestamp + comment like button
+│       ├── CommentSection.tsx   # Client: open paginated conversation section + shared composer
+│       ├── CommentComposer.tsx  # Root/reply composer with target chip, drafts, and auth return
+│       ├── CommentDestination.tsx # Focused conversation layout with header Copy link
+│       ├── ConversationPostHeader.tsx # Shared post context for conversation pages
+│       ├── CommentTimestamp.tsx # Relative timestamp, permalink variant, accessible full date
+│       ├── CommentCard.tsx      # Open comment row with Author/You badges and More menu
 │       ├── LikeButton.tsx       # Client: heart toggle + count, auth-gated
 │       ├── LikeToggle.tsx      # Generic like-toggle primitive (auth redirect, transition,
 │       │                       # optimistic state sync, toasts) — wrapped by LikeButton/CommentLikeButton
@@ -361,6 +362,7 @@ resonance/
     ├── cover.ts                # Shared cover URL resolver; null renders the blank fallback.
     ├── collection-time-groups.ts # Rolling local-time buckets and labels for Saved/Liked.
     ├── collection-group-storage.ts # Session-scoped collapsed group keys per user and collection.
+    ├── comment-draft.ts        # Session-scoped comment drafts and account isolation.
     ├── use-list-focus-restore.ts # Shared list focus restoration after removal or pagination.
     ├── profile-identity.ts     # Profile identity types, code-point limits, and normalizer.
     ├── profile-socials.ts      # Social platform allowlists and URL validation/canonicalization.
@@ -450,10 +452,11 @@ resting shadows.
 
 Feed/Blog cards stay flat below 768px; Saved/Liked cards stay flat below 640px.
 Management keeps bordered mobile cards and divided wider rows. Auth containers
-stay flat below 640px. Article comments use one outer panel with flat,
-divider-separated comments at every width; padding/gaps, anchors, likes and
-composer behaviour stay unchanged. The separate conversation view retains its
-existing comment cards. Notification unread highlighting remains intact.
+stay flat below 640px. Article comments and the focused conversation use one
+open comment row with dividers between top-level threads; the old card-in-card split and
+the separate conversation card treatment are removed. Author and You badges, the
+plain ownership label, the timestamp permalink, and the More menu are shared across
+both surfaces. Notification unread highlighting remains intact.
 
 Create keeps its seamless muted/50 canvas. Its empty required-cover upload
 target keeps muted/30 fill, a dashed border and 12px corners. Other existing
@@ -595,18 +598,21 @@ components/
     │     transition, toasts) lives in LikeToggle.
     │
     ├── CommentSection.tsx
-    │     Client component. Displays the paginated comment thread for a single
-    │     post and mounts the shared CommentComposer for replies. Uses
-    │     usePaginatedQuery for "Load More" support.
+    │     Client component. Displays the open paginated conversation for a
+    │     single post and mounts the shared CommentComposer. Uses
+    │     usePaginatedQuery for "Show more comments" support.
     │
     ├── CommentComposer.tsx
-    │     Shared post-level reply form used by CommentSection and
+    │     Shared root and reply composer used by CommentSection and
     │     CommentDestination. Owns useMutation(api.comments.createComment),
-    │     React Hook Form + Zod validation, auth gating, and Sonner feedback.
+    │     React Hook Form + Zod validation, auth gating, the target chip,
+    │     draft recovery, and Sonner feedback.
     │
     ├── CommentCard.tsx
-    │     Stateless display of a single comment. Shows author name,
-    │     creation timestamp, body text, and a right-aligned comment like button.
+    │     Open comment row. Shows the author link, Author/You badges, relative
+    │     timestamp, body, and the Reply/Like/More actions. More contains Copy
+    │     link, Edit, and Delete. Reply is hidden on the viewer's own comment.
+    │     Own comments use a plain You label without a background.
     │
     ├── PostCard.tsx
     │     Reusable post card used on the landing and dashboard previews
@@ -1412,7 +1418,8 @@ deliberately does **not** fetch comments on the server. The page only passes
 the denormalized `post.commentCount` to `<CommentSection>` as
 `initialTotalCount`, and the client component takes it from there:
 `usePaginatedQuery(api.comments.getCommentsByPostId)` for the "Load More"
-list. Replies are submitted by the shared `<CommentComposer>`, which owns
+list of thread roots. Each root's replies use a separate bounded paginated
+query. Replies are submitted by the shared `<CommentComposer>`, which owns
 `useMutation(api.comments.createComment)` and React Hook Form + Zod
 validation. Trade-off: comments appear a beat after
 the post content, but the list is live — new comments from other readers
@@ -1423,13 +1430,21 @@ server round-trip would buy little.
 The focused conversation route is an exception: the selected comment is the
 primary content, so `fetchAuthQuery(comments.getCommentDestination)` resolves
 before the route renders. The query normalizes untrusted route IDs, checks the
-post is published and the comment belongs to it, and reads at most five rows
-at/before its timestamp plus four after it. It returns the target separately
-and at most eight nearby comments, using the same enrichment as the paginated
-reader. It does not fetch the article body or walk earlier pagination batches.
+post is published and the comment belongs to it. It returns the target, its
+thread root when applicable, and a bounded window around the target. The
+focused view can subscribe to additional bounded windows on either side. It
+does not fetch the article body or walk earlier pagination batches.
 The client skips its viewer-aware subscription while auth resolves and uses
 server data until the first live result (including a deletion `null`) arrives.
-Comments remain post-level; this route does not introduce nested replies.
+Replies record both their root and their direct target; absent root IDs identify
+legacy top-level comments. The visible post and root reply counts update with
+the source writes. Deletion clears the body immediately and keeps an anonymous
+placeholder while visible descendants need context; indexed, scheduled batches
+remove likes and notifications and adjust unread counts. Identity is resolved
+from current user profiles. A per-user token bucket limits root and reply writes
+to a burst of five and replenishes five per minute.
+Ordering keys and the staged backfill for existing deployments are described in
+[the comment ordering migration](COMMENT_ORDER_MIGRATION.md).
 
 ### 7. Why use `react.cache()` for `generateMetadata` + the page?
 
