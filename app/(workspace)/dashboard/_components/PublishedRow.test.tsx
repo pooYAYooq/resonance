@@ -51,6 +51,15 @@ describe("PublishedRow", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("wraps linked tags instead of clipping them on narrow cards", () => {
+    render(
+      <PublishedRow post={post} deleting={false} onDeleteAction={vi.fn()} />,
+    );
+    expect(
+      screen.getByRole("link", { name: "Art & Culture" }).parentElement,
+    ).toHaveClass("flex", "flex-wrap", "min-w-0");
+  });
+
   it("falls back to creation date and reserves the metadata line when tags are absent", () => {
     render(
       <PublishedRow

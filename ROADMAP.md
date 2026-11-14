@@ -33,7 +33,8 @@ deployed, or released. Estimates (S, M, L) are rough sizes, not commitments.
 
 ### Delivery order
 
-IDs identify scope, not execution. The remaining v1.0 work runs in this order:
+IDs identify scope, not execution. This sequence includes completed
+prerequisites and the remaining v1.0 work:
 
 | Order | Work                             | Gate                                                   |
 | ----- | -------------------------------- | ------------------------------------------------------ |
@@ -189,7 +190,7 @@ Source: `docs/PHASE_3A.md` 3A.5.
 | ----- | ---------------------------------------------------- | ------ | -------- |
 | V1-21 | Typography, color, surface, spacing, density systems | Done   | L        |
 | V1-22 | Shared page-state language                           | Done   | M        |
-| V1-23 | Responsive and interaction polish                    | Todo   | M        |
+| V1-23 | Responsive and interaction polish                    | Done   | M        |
 
 - Colour PR #130 is merged. Typography and the
   [surface system](docs/ARCHITECTURE.md#surface-system) are implemented in this
@@ -216,10 +217,18 @@ Source: `docs/PHASE_3A.md` 3A.5.
 - V1-22 page-state guidance and verification are recorded in
   [page-state guidance](docs/PAGE_STATES.md). Malformed editor-target recovery is
   already implemented in [PR #99](https://github.com/pooYAYooq/resonance/pull/99).
-- V1-23 retains broader responsive work and signed-out 320/375px acceptance.
-  The shared public layout is implemented and verified in this revision, with
-  remaining browser gaps recorded in
-  [known limitations](docs/KNOWN_LIMITATIONS.md).
+- V1-23 is complete in this revision. Signed-out public/auth, signed-in reader,
+  and workspace-shell matrices at 320/375 in Chromium, plus editor content at
+  320 and Review at both widths, are recorded in
+  [public mobile evidence](docs/PUBLIC_MOBILE_EVIDENCE.md),
+  [signed-in reader evidence](docs/SIGNED_IN_MOBILE_EVIDENCE.md),
+  [workspace mobile evidence](docs/WORKSPACE_MOBILE_EVIDENCE.md), and
+  [editor mobile evidence](docs/EDITOR_MOBILE_EVIDENCE.md). The workspace pass
+  fixed published-row tag clipping. PK accepted closing V1-23 with these gaps
+  recorded: cover-file selection, save/publish states, software-keyboard
+  transitions, physical devices, non-Chromium browsers, and real-screen readers;
+  see [known limitations](docs/KNOWN_LIMITATIONS.md).
+  The shared public layout is implemented.
   Shared responsive navigation and reader/Review parity are implemented in
   [PR #96](https://github.com/pooYAYooq/resonance/pull/96) and
   [#97](https://github.com/pooYAYooq/resonance/pull/97), with the accessible
@@ -296,8 +305,8 @@ V1-16 and V1-23. Optional enhancements:
 Comment conversations, targeted replies, author editing and deletion,
 notifications, posting safeguards, and bounded links are implemented in this
 revision. Managed Chromium and Android phone checks cover the conversation
-surfaces; the HTTPS clipboard retest and real-screen-reader verification remain open in
-[status](docs/status.md).
+surfaces; the HTTPS clipboard retest and real-screen-reader verification remain
+open in [comment conversation evidence](docs/COMMENT_CONVERSATIONS_EVIDENCE.md).
 
 ### Unscheduled
 

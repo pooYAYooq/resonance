@@ -6,21 +6,18 @@ a session history.
 
 ## Current focus
 
-A full conversation page is available from the article comment count. Its
-desktop browser checks cover 1280px light and 375px light/dark, reply expansion,
-and comment-link copying. Android phone checks passed for navigation, reading,
-posting, editing, deletion with a reply, notifications, and themes/keyboard
-behavior. Clipboard acceptance is
-deferred by PK to the Vercel HTTPS deployment; no real screen reader is available. Comment conversations and their editorial surface redesign are implemented in
-the working tree. The article and focused page now share one open conversation
-row with relative timestamps, a timestamp permalink, a per-comment More menu,
-plain teal Author and You labels, and equally readable root/reply text. Reply is hidden on your own
-comments, sibling replies carry a target label, and the focused composer never
-targets you. Automated comment checks pass. The full component suite has
-intermittent timeouts and input races in CreateRoute and MobileEditorToolbar; a
-standalone CreateRoute run and the full single-worker component suite passed.
-Remaining acceptance and the full PR
-checklist must remain visible. Automated results and remaining human checks are in
+V1-23 is complete in this revision. Signed-out public/auth, signed-in reader,
+and workspace shell have 320px and 375px browser matrices in both themes. The
+editor content was checked at 320px and Review at both widths. The workspace
+pass fixed published-row tag clipping. The accepted gaps are recorded in
+[known limitations](KNOWN_LIMITATIONS.md); evidence is in
+[public mobile evidence](PUBLIC_MOBILE_EVIDENCE.md),
+[signed-in reader evidence](SIGNED_IN_MOBILE_EVIDENCE.md),
+[workspace mobile evidence](WORKSPACE_MOBILE_EVIDENCE.md), and
+[editor mobile evidence](EDITOR_MOBILE_EVIDENCE.md).
+
+Comment conversations are implemented. Android checks and remaining clipboard
+and screen-reader gaps are recorded in
 [comment conversation evidence](COMMENT_CONVERSATIONS_EVIDENCE.md).
 
 V1-22 shared page-state language is complete in this revision. Its guidance,
@@ -36,11 +33,11 @@ before release readiness.
 
 ## Next action
 
-Prepare the PR checklist with the recorded screen-reader gap and approved
-post-deployment clipboard retest. Evidence and verification limitations are recorded in
-[comment conversation evidence](COMMENT_CONVERSATIONS_EVIDENCE.md).
-The shared public layout and its remaining browser gaps are recorded in
-[shared layout evidence](SHARED_LAYOUT_EVIDENCE.md) and
+Choose the next gated slice: the V1-28 Dashboard Overview design session or the
+V1-29 Landing design session. V1-28 is recommended first because it is next in
+the delivery order and may change the architecture. Do not reopen completed
+responsive or visual-system work. Physical-device, non-Chromium, and
+real-screen-reader gaps stay recorded in
 [known limitations](KNOWN_LIMITATIONS.md).
 
 V1-28 and V1-29 each need a design

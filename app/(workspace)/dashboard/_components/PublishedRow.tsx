@@ -95,12 +95,12 @@ export function PublishedRow({
           </div>
           <div className="flex min-h-5 flex-wrap items-center type-supporting text-muted-foreground">
             {post.tags.length > 0 ? (
-              <p className="break-words">
+              <p className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
                 {post.tags.map((tag) => (
                   <Link
                     key={tag}
                     href={`/blog?tag=${encodeURIComponent(tag)}`}
-                    className="mr-3 rounded-sm underline-offset-4 last:mr-0 hover:text-foreground hover:underline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     {tag}
                   </Link>

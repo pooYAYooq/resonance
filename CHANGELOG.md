@@ -295,6 +295,8 @@ work is tracked in `ROADMAP.md`.
 
 ### Fixed
 
+- Published management rows now wrap long tag lists instead of clipping them at
+  narrow widths.
 - Dashboard and Analytics now use the same workspace page gutters, maximum
   width, and vertical rhythm as the other workspace pages, so their headings and
   cards no longer sit against the viewport or sidebar edge.

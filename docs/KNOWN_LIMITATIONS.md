@@ -40,9 +40,15 @@ evidence resolves them. The previous detailed delivery history remains in
   region before its first update, not by a live screen-reader pass. The new
   loading statuses for Saved, Liked, drafts, published posts and notifications
   are likewise component-tested, not verified with a real screen reader.
-- Shared navigation corrected earlier narrow-layout overflow. The separate
-  signed-out responsive acceptance at 320/375 remains unverified under V1-23;
-  keyboard evidence does not close the broader responsive item.
+- V1-23 closed with signed-out public/auth, signed-in reader, and workspace-shell
+  matrices at 320/375 in Chromium, plus editor content at 320 and Review at
+  both widths. Evidence is in
+  [public mobile evidence](PUBLIC_MOBILE_EVIDENCE.md),
+  [signed-in reader evidence](SIGNED_IN_MOBILE_EVIDENCE.md),
+  [workspace mobile evidence](WORKSPACE_MOBILE_EVIDENCE.md), and
+  [editor mobile evidence](EDITOR_MOBILE_EVIDENCE.md). Cover-file selection,
+  save/publish states, software-keyboard transitions, physical devices,
+  non-Chromium browsers, and real-screen readers remain unverified.
 - Management pending/error/retry and empty-state deletion were component-tested
   rather than browser fault-injected. Draft pagination also had only automated
   coverage because there were insufficient drafts during its acceptance pass.
@@ -116,6 +122,10 @@ evidence resolves them. The previous detailed delivery history remains in
   software-keyboard transition and native selection matrix, and screen-reader
   use, remain unverified; see
   [density evidence](DENSITY_EVIDENCE.md#touch-writing-toolbar-2026-11-09).
+- The `/create` empty shell and unsaved content/Review pass at 320/375 in
+  Chromium are recorded in [editor mobile evidence](EDITOR_MOBILE_EVIDENCE.md).
+  Cover-file selection, save/publish, and software-keyboard transitions were
+  not part of that pass; the touch-toolbar limits above still apply.
 - An untouched new post can briefly count as dirty because the default empty
   paragraph differs from the empty-block baseline. Empty recovery snapshots
   are suppressed, but a blank target switch may show a transition notice.
@@ -179,6 +189,9 @@ evidence resolves them. The previous detailed delivery history remains in
   warning. Preserve negative authorization coverage when changing these paths.
 - Component runs can contend across workers. Use
   `pnpm test:component --maxWorkers=1` for reproducible local suite evidence.
+- The component suite must run under Node 22 or 24 in this environment. Node
+  26.13.1 leaves `window.localStorage` undefined in jsdom, failing unrelated
+  storage and editor tests; Node 22.18.0 passes the full 1,362-test suite.
 - The title's Enter-to-body behavior depends on a dynamically imported editor
   handle and is browser-verified rather than exercised by jsdom.
 
@@ -257,14 +270,6 @@ evidence resolves them. The previous detailed delivery history remains in
   so it has no remaining posts or selections. It remains as a recorded
   disposable fixture because account deletion is not reachable; see
   [visual-system evidence](VISUAL_SYSTEM_EVIDENCE.md).
-
-## Published management rows
-
-At 375px, long tag lists in published management rows can clip horizontally.
-The component consolidation retained the existing row layout; responsive
-polish is tracked under V1-23 in [the roadmap](../ROADMAP.md). During the
-2026-11-11 component check, one disposable fixture cover also failed to load;
-its source was not investigated. See [component verification](COMPONENTS.md#verification-2026-11-11).
 
 ### Shared public layout verification gaps
 
