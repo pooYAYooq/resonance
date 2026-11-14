@@ -71,8 +71,9 @@ A single full component run after the touch-target classes failed once without
 the failing test name captured; two consecutive full reruns then passed
 1,354/1,354. Retest if that flake recurs.
 
-They do not establish real screen-reader or physical-mobile acceptance. Those
-checks remain required before this work is marked complete; see
+Those automated tests do not establish real screen-reader or physical-mobile
+acceptance. The later Android results and remaining screen-reader and clipboard
+gaps are recorded in the physical-phone follow-up above; see also
 [known limitations](KNOWN_LIMITATIONS.md#accessibility-and-responsive-behavior).
 The tests also include legacy-like-link focus, notification dismissal before
 comment cleanup, overlapping comment/post cleanup without double-decrementing
@@ -118,4 +119,4 @@ reader, and result for each check. Remove only fixtures created for the pass.
 
 The focused conversation layout groups the link action with its heading, uses
 compact reply spacing, and separates the composer from the thread. Physical
-phone and real-screen-reader acceptance remain open.
+phone results and the remaining real-screen-reader gap are recorded above.

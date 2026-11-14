@@ -54,9 +54,9 @@ minimum, and the reader controls remain content-sized with a 96px Save minimum
 width. Keyboard Tab moved from Resume/Edit to Delete and reached each post
 action; every focused application control matched `:focus-visible` with the
 theme outline in both themes. No post actions or deletion were performed. The
-fixture's first published cover failed to load and long published-row tags
-clipped at 375px; the unchanged row layout and these observations are tracked in
-[known limitations](KNOWN_LIMITATIONS.md). The `collection` presentation has no
+2026-11-15 workspace pass confirmed that published-row tags now wrap at 320px
+and 375px; the earlier fixture cover loading failure was not reproduced. See
+[workspace mobile evidence](WORKSPACE_MOBILE_EVIDENCE.md). The `collection` presentation has no
 production call site, so only its source contract covers it. Management rows
 keep their pre-existing `min-h-11` / `sm:min-h-8` utilities, but the unlayered
 `.density-target` rule wins the cascade, so those utilities do not set the
