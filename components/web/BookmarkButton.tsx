@@ -39,6 +39,7 @@ interface BookmarkButtonProps {
   isBookmarked: boolean;
   presentation?: PostActionPresentation;
   postTitle?: string;
+  className?: string;
 }
 
 export function BookmarkButton({
@@ -47,6 +48,7 @@ export function BookmarkButton({
   isBookmarked,
   presentation = "compact",
   postTitle,
+  className,
 }: BookmarkButtonProps) {
   const [isPending, startTransition] = useTransition();
   const { isAuthenticated, isLoading } = useConvexAuth();
@@ -100,6 +102,7 @@ export function BookmarkButton({
         treatment.className,
         presentation === "compact" && "density-icon-standard",
         presentation === "reader" && "min-w-24",
+        className,
       )}
       onClick={handleClick}
       disabled={authPending}

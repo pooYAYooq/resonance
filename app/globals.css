@@ -1760,6 +1760,11 @@ pre.type-code code {
   .app-nav-link:focus-visible {
     outline-offset: -2px !important;
   }
+
+  /* Keep keyboard focus inside adjoining Dashboard cells. */
+  .dashboard-grid-control:focus-visible {
+    outline-offset: -2px !important;
+  }
 }
 
 @layer base {
@@ -1781,5 +1786,16 @@ pre.type-code code {
     html body[data-scroll-locked] {
       margin-right: 0 !important;
     }
+  }
+}
+
+@keyframes dashboard-reveal {
+  from {
+    opacity: 0;
+    transform: translateX(var(--reveal-distance));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }

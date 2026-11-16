@@ -12,6 +12,9 @@ work is tracked in `ROADMAP.md`.
 
 ### Added
 
+- The signed-in Dashboard brings together an editorial carousel, Blog search
+  and topics, and direct links to a draft, unread reply, or saved post.
+
 - Article discussions now support replies, targeted notifications, and
   author editing and deletion, with bounded conversation links and posting
   safeguards.

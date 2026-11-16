@@ -20,6 +20,24 @@
 
 ## Currently Implemented
 
+### Dashboard
+
+- `/dashboard` is a shared signed-in home with an optional carousel of up to
+  three manually selected published articles. Browse the articles using the
+  carousel dots or desktop arrows, or drag the cover horizontally. The
+  arrows occupy the ends of the row below the featured content when there is
+  room. Read and Save act on the article currently shown.
+- Search published posts and open a new post directly. Hot topics shows up to
+  four topics with their published post counts, using Blog’s ordering (most
+  posts first, then alphabetical for ties). The latest draft, a recent unread
+  reply, and the latest saved post appear when available. Opening the reply
+  marks it read.
+- Enable the editorial feature with `DASHBOARD_FEATURED_ARTICLES` in the
+  Next.js environment as shown in [.env.local.example](.env.local.example).
+  Supply the published post IDs from the same deployment. The first valid entry
+  leads, and the carousel shows a short excerpt from each post. With no valid
+  articles, the Dashboard starts with search, Blog, and New Post.
+
 ### Authentication
 
 - Email/password **and** Google/GitHub OAuth via Better Auth (runs inside Convex)
@@ -635,7 +653,7 @@
 - `FeedPostCard` for the feed; `BlogPostCard` for Blog; `CollectionPostCard`
   for Saved and Liked, composed with the shared cover, author-line, and tag
   primitives; `BlogTopicsMenu` for the sub-`xl` topic selector; `PostCard`
-  remains the legacy landing and dashboard preview card; `AuthorPostCard` for
+  remains the legacy landing card; `AuthorPostCard` for
   the author gallery and catalogue
 - All post cards share the same small `rounded-sm` corner radius across sizes
   and layouts

@@ -82,10 +82,9 @@ The remaining redesign is constrained by these repository facts:
   which replaces global site chrome with the workspace sidebar, mobile drawer,
   and utility cluster. `(site)` owns `/profile/edit` and `/settings`; the
   former `(app)` route group has been removed.
-- The dashboard root retains legacy author previews pending V1-28. Saved and
+- The Dashboard root shows editorial picks and actions for all members. Saved and
   Liked have separate workspace pages at `/dashboard/saved` and
   `/dashboard/liked`; Analytics remains a secondary workspace destination.
-  `/dashboard` must remain routed without becoming a premature Overview.
 - `PostCard` currently combines a reusable hydrated post shape with one visual
   presentation. The data shape is a reusable seam; the universal visual card is
   not the target.
@@ -121,21 +120,19 @@ site-shell surfaces, not workspace-mode pages.
 
 ### Navigation Responsibilities
 
-| Context                  | Primary destinations                                                                          | Utility behavior                                                                                                                                                    |
-| ------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Anonymous marketing/site | Home, Discover, Log In, Sign Up                                                               | No private data queries before auth resolves.                                                                                                                       |
-| Authenticated site       | Discover, Feed, New Post                                                                      | Logo -> Dashboard; bell/unread badge; account hub for Profile, Saved, Liked, Settings, and Sign Out.                                                                |
-| Workspace sidebar        | Dashboard, New Post, Drafts, My Posts, Analytics, Discover, Feed, Saved, Liked, Notifications | Discover may leave the workspace shell. Dashboard access is approved. Overview purpose and composition await the V1-28 design session and remain required for v1.0. |
-| Workspace utilities      | Notification bell and account actions                                                         | Desktop sidebar footer; mobile workspace header; shared behavior may use different presentation.                                                                    |
+| Context                  | Primary destinations                                                                          | Utility behavior                                                                                     |
+| ------------------------ | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Anonymous marketing/site | Home, Discover, Log In, Sign Up                                                               | No private data queries before auth resolves.                                                        |
+| Authenticated site       | Discover, Feed, New Post                                                                      | Logo -> Dashboard; bell/unread badge; account hub for Profile, Saved, Liked, Settings, and Sign Out. |
+| Workspace sidebar        | Dashboard, New Post, Drafts, My Posts, Analytics, Discover, Feed, Saved, Liked, Notifications | Discover may leave the workspace shell. Dashboard opens the shared member home.                      |
+| Workspace utilities      | Notification bell and account actions                                                         | Desktop sidebar footer; mobile workspace header; shared behavior may use different presentation.     |
 
 `Profile` always means public identity at `/u/<username>`. Its owner action opens
 `/profile/edit`. Settings is not an identity-editing form.
 The sidebar and mobile drawer share the Dashboard destination, explicitly
 approved after the late review of PR #96; see the Dashboard access clarification
-in `docs/PHASE_3A_DECISIONS.md`. This approves navigation access. Overview
-purpose and composition await the V1-28 design session and remain required for
-v1.0. No Overview navigation item is added before that decision
-([3A-038](PHASE_3A_DECISIONS.md#final-surfaces-and-portfolio-milestone-2026-10-31)).
+in `docs/PHASE_3A_DECISIONS.md`. The Dashboard Overview uses this entry point
+for the shared member home. See [Dashboard features](../FEATURES.md#dashboard).
 
 ### Data and Component Boundaries
 

@@ -1,9 +1,14 @@
+import { connection } from "next/server";
 import { DashboardOverview } from "./_components/DashboardOverview";
+import { parseFeaturedPostIds } from "@/lib/dashboard-featured";
 
-export default function DashboardOverviewRoute() {
+export default async function DashboardOverviewRoute() {
+  await connection();
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col px-page-gutter py-page-block sm:px-page-gutter-md sm:py-page-block-md lg:px-page-gutter-lg lg:py-page-block-lg">
-      <DashboardOverview />
-    </div>
+    <DashboardOverview
+      featuredPostIds={parseFeaturedPostIds(
+        process.env.DASHBOARD_FEATURED_ARTICLES,
+      )}
+    />
   );
 }

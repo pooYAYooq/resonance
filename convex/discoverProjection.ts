@@ -2,7 +2,11 @@ import { paginationOptsValidator } from "convex/server";
 import { ConvexError, v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import { internal } from "./_generated/api";
-import { internalMutation, type MutationCtx } from "./_generated/server";
+import {
+  internalMutation,
+  type MutationCtx,
+  type QueryCtx,
+} from "./_generated/server";
 import {
   isCanonicalPostTag,
   MAX_POST_TAGS,
@@ -255,7 +259,7 @@ export function diffPostTags(
 }
 
 export async function getDiscoverPostBySourceId(
-  ctx: Pick<MutationCtx, "db">,
+  ctx: Pick<QueryCtx, "db">,
   postId: Id<"posts">,
 ): Promise<Doc<"discoverPosts"> | null> {
   return await ctx.db

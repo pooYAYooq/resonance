@@ -76,7 +76,7 @@ resonance/
 │   │   ├── settings/page.tsx   # Appearance and Account configuration.
 │   │   ├── dashboard/
 │   │   │   ├── layout.tsx      # Metadata-only child layout under WorkspaceShell.
-│   │   │   ├── page.tsx        # Dashboard root with independent drafts and published-post previews.
+│   │   │   ├── page.tsx        # Dashboard route and editorial pick configuration.
 │   │   │   ├── feed/
 │   │   │   │   ├── page.tsx    # Private reader feed shell (static metadata, noindex).
 │   │   │   │   └── _components/FeedContent.tsx # Client auth gate, fixed cutoff, bounded cursor pagination.
@@ -92,7 +92,7 @@ resonance/
 │   │   │   ├── liked/
 │   │   │   │   ├── page.tsx    # Private Liked page under WorkspaceShell.
 │   │   │   │   └── _components/ # Paginated LikedSection, time grouping, and focus restoration.
-│   │   │   └── _components/    # Dashboard overview previews and management sections.
+│   │   │   └── _components/    # Dashboard overview, editorial carousel, and management sections.
 │   │   │       ├── DraftManagementRow.tsx # Responsive draft rows with cover and Resume/Delete.
 │   │   │       ├── PublishedRow.tsx     # Responsive published management presentation.
 │   │   │       └── DeletePostDialog.tsx # Controlled draft/post deletion confirmation.
@@ -267,7 +267,7 @@ resonance/
 │       │                       # optimistic state sync, toasts) — wrapped by LikeButton/CommentLikeButton
 │       ├── CommentLikeButton.tsx # Thin LikeToggle wrapper bound to toggleCommentLike;
 │       │                       # rendered on each CommentCard
-│       ├── PostCard.tsx         # Legacy landing/dashboard preview card, closed to new consumers.
+│       ├── PostCard.tsx         # Legacy landing card, closed to new consumers.
 │       │                        # Title is an <h2> so the page-level <h1> remains unique per page.
 │       │                        # Derives excerpts from stored bodies via lib/post-content.
 │       ├── FeedPostCard.tsx     # Feed row: stacked below lg, 50/50 at lg, 40/60 at xl;
@@ -465,8 +465,8 @@ established designs. Code-block roles cover reader, Review and BlockNote;
 syntax, fonts, wrapping and scroll behaviour stay unchanged. Inline code is
 outside the block-surface role.
 
-Landing and Dashboard Overview consume the shared card finish while their
-redesigns remain deferred. Dark ghost buttons have no resting border; disabled
+Landing consumes the shared card finish pending its redesign. Dark ghost
+buttons have no resting border; disabled
 ghost buttons use muted text without a border or background in both themes.
 Other interaction-state redesign is separate; keyboard focus remains visible.
 Verification and retest triggers live in [surface evidence](SURFACES_EVIDENCE.md).
@@ -615,7 +615,7 @@ components/
     │     Own comments use a plain You label without a background.
     │
     ├── PostCard.tsx
-    │     Reusable post card used on the landing and dashboard previews
+    │     Legacy post card used on the landing page
     │     and in the Feed, Liked, and Saved collections.
     │     Renders cover image (3:2), an author row (avatar + name
     │     → profile), title as an <h2>, body excerpt, and a single-row
@@ -1470,7 +1470,7 @@ Blog uses `BlogPostCard`, the feed uses `FeedPostCard`, the author pages use
 `AuthorPostCard`, and Saved and Liked use `CollectionPostCard`. The collection
 card composes `PostCardCover`, `PostAuthorLine`, and `PostTags` for the cover,
 byline, and tags that match the other surfaces. The legacy
-`PostCard` remains for the landing page and the dashboard preview. Each surface
+`PostCard` remains for the landing page. Each surface
 has a different density, pagination model, and action set, so shared primitives
 and data contracts provide consistency without forcing every surface into one
 visual card.

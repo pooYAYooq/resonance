@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: "Dashboard",
-  description: "Your private author workspace.",
+  description: "Your Resonance workspace.",
   robots: { index: false, follow: false },
 };
 

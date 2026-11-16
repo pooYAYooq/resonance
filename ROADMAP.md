@@ -242,13 +242,13 @@ V1-21/V1-23 and before release readiness.
 
 | ID    | Item                                       | Status                 | Estimate |
 | ----- | ------------------------------------------ | ---------------------- | -------- |
-| V1-28 | Dashboard Overview purpose and composition | Pending design session | TBD      |
+| V1-28 | Dashboard Overview purpose and composition | Done                   | M        |
 | V1-29 | Landing page content and presentation      | Pending design session | M        |
 
-- V1-28 reopens the Dashboard Overview boundary in 3A-015. Its purpose,
-  information architecture, and data needs must be settled before
-  implementation. The design session may change routes, data shapes, or schema;
-  the estimate is set after that session.
+- V1-28 delivers a shared signed-in home with manually curated articles and
+  direct actions. The design retains the workspace navigation and separates any
+  welcome tour from this slice. Verification and its limits are recorded in
+  [Dashboard evidence](docs/DASHBOARD_EVIDENCE.md).
 - V1-29 uses authored mock visuals rather than live user posts. It replaces the
   current uncurated landing section and adds no curation or admin backend. Its
   design session owns the mock content and layout.
