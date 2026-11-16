@@ -8,6 +8,7 @@ import type { QueryCtx } from "./_generated/server";
 import { query } from "./_generated/server";
 import { isCanonicalPostTag, POST_TAGS } from "../lib/constants/post-tags";
 import { usernamesForOwners } from "./usernameModel";
+import { getDiscoverPostBySourceId } from "./discoverProjection";
 
 const discoverSummaryValidator = v.object({
   _id: v.id("posts"),
@@ -200,6 +201,50 @@ export const getTopics = query({
       }
     }
     return topics;
+  },
+});
+
+export const getFeaturedPosts = query({
+  args: { postIds: v.array(v.string()) },
+  returns: v.array(
+    v.object({
+      _id: v.id("posts"),
+      title: v.string(),
+      authorName: v.string(),
+      excerpt: v.string(),
+      tags: v.array(v.string()),
+      imageUrl: v.union(v.string(), v.null()),
+    }),
+  ),
+  handler: async (ctx, { postIds }) => {
+    if (postIds.length > 3) {
+      throw new ConvexError("Choose up to three featured posts.");
+    }
+
+    const candidates = await Promise.all(
+      [...new Set(postIds)].map(async (value) => {
+        const postId = ctx.db.normalizeId("posts", value);
+        if (!postId) return null;
+
+        const post = await ctx.db.get("posts", postId);
+        if (post?.status !== "published") return null;
+
+        const summary = await getDiscoverPostBySourceId(ctx, postId);
+        if (!summary) return null;
+
+        return {
+          _id: postId,
+          title: summary.title,
+          authorName: summary.authorName,
+          excerpt: summary.bodyText,
+          tags: summary.tags,
+          imageUrl: summary.imageStorageId
+            ? await ctx.storage.getUrl(summary.imageStorageId)
+            : null,
+        };
+      }),
+    );
+    return candidates.filter((post) => post !== null);
   },
 });
 

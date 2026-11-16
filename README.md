@@ -152,7 +152,7 @@ app/
     settings/page.tsx         # Appearance and account configuration
     dashboard/
       layout.tsx              # Metadata-only child layout
-      page.tsx                # Dashboard root with drafts and published-post previews
+      page.tsx                # Shared Dashboard and editorial pick configuration
       feed/
         page.tsx              # Private reader feed inside the workspace shell
         _components/           # FeedContent and bounded pagination tests
@@ -168,7 +168,7 @@ app/
         _components/          # LikedSection (client gate, pagination, time grouping)
       drafts/page.tsx         # Full owner-scoped draft list
       published/page.tsx      # Current-author published management rows
-      _components/            # Dashboard overview previews and management sections
+      _components/            # Dashboard overview, editorial carousel, and management sections
         DraftManagementRow.tsx # Responsive draft rows with cover fallback and Resume/Delete
         PublishedRow.tsx       # Responsive cover, metadata, engagement, and author actions
         DeletePostDialog.tsx   # Confirmed draft and published deletion with pending/error and focus
@@ -256,7 +256,7 @@ components/
     NotificationBell.tsx      # Auth-only bell with unread badge; opens the notification drawer
     NotificationLink.tsx      # Guarded destinations, intent prefetch, and delayed status feedback
     Footer.tsx
-    PostCard.tsx              # Legacy post card (landing, dashboard preview); closed to new consumers
+    PostCard.tsx              # Legacy landing card; closed to new consumers
     FeedPostCard.tsx          # Feed row: 3:2 cover, author line, title, tags, engagement, Read
     BlogPostCard.tsx          # Blog row: 16:9 cover, title, author line, tags, static likes, Save, Read
     CollectionPostCard.tsx    # Saved/Liked card: 3:2 cover, byline after title, tags under cover,

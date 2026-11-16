@@ -76,6 +76,37 @@ async function insertPost(
   );
 }
 
+describe("Dashboard featured posts", () => {
+  it("preserves editorial order and excludes missing and private sources", async () => {
+    const t = convexTest(schema, modules);
+    const first = await insertPost(t, ["Design"]);
+    const second = await insertPost(t, ["Technology"]);
+    const privatePost = await insertPost(t);
+    await t.run(async (ctx) => {
+      for (const postId of [first, second, privatePost]) {
+        const post = await ctx.db.get("posts", postId);
+        const projection = post && getDiscoverSourceData(post, "Ada Lovelace");
+        if (projection) await upsertDiscoverPost(ctx, projection);
+      }
+      await ctx.db.patch("posts", privatePost, { status: "draft" });
+    });
+
+    const picks = await t.query(api.discover.getFeaturedPosts, {
+      postIds: [second, privatePost, first],
+    });
+    expect(picks.map((post) => post._id)).toEqual([second, first]);
+    expect(picks[0]?.excerpt).toBe("Plain body text");
+    expect(
+      await t.query(api.discover.getFeaturedPosts, {
+        postIds: ["invalid-id", second, second],
+      }),
+    ).toMatchObject([{ _id: second, authorName: "Ada Lovelace" }]);
+    expect(
+      await t.query(api.discover.getFeaturedPosts, { postIds: [] }),
+    ).toEqual([]);
+  });
+});
+
 type UpdateDiscoverPostEngagement = (
   ctx: Parameters<typeof getDiscoverPostBySourceId>[0],
   postId: Id<"posts">,
