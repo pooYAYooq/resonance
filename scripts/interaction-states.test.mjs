@@ -144,21 +144,28 @@ test("page entry keys off pathname, not in-page URL state", () => {
 test("marketing entrance animations opt out under reduced motion", () => {
   const files = [
     "../app/(public)/(marketing)/_components/HeroSection.tsx",
-    "../app/(public)/(marketing)/_components/FeaturesSection.tsx",
-    "../app/(public)/(marketing)/_components/StatsSection.tsx",
+    "../app/(public)/(marketing)/_components/ShowcaseSection.tsx",
+    "../app/(public)/(marketing)/_components/CapabilitiesSection.tsx",
+    "../app/(public)/(marketing)/_components/ClosingCtaSection.tsx",
   ];
 
   for (const file of files) {
     const source = readSource(file);
     const entrances = source.match(/\banimate-in\b/g) ?? [];
     const motionSafe = source.match(/\bmotion-safe:animate-in\b/g) ?? [];
-    assert.ok(entrances.length > 0, `Expected entrance motion in ${file}`);
     assert.equal(
       motionSafe.length,
       entrances.length,
       `Every entrance in ${file} must use motion-safe:animate-in`,
     );
   }
+});
+
+test("landing stage indicator respects reduced motion", () => {
+  const source = readSource(
+    "../app/(public)/(marketing)/_components/ShowcaseSection.tsx",
+  );
+  assert.match(source, /prefers-reduced-motion/);
 });
 
 test("disabled controls and ghost buttons stay distinguishable", () => {

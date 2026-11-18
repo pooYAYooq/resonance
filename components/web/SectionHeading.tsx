@@ -1,6 +1,6 @@
 /**
- * Shared heading primitive for surface sections like "Posts" on the
- * profile page and "Fresh from the community" on the landing page.
+ * Shared heading primitive for surface sections such as profile and
+ * collection lists.
  *
  * A pure presentational component, no Convex hooks, no auth. Callers
  * pass a title, optional count + label, and an optional right-side
