@@ -254,7 +254,8 @@ V1-21/V1-23 and before release readiness.
   The showcase uses authored preview content and the canonical Design and
   Culture tags; the public Blog remains the live reading path. Verification and
   its limits are recorded in [Landing evidence](docs/LANDING_EVIDENCE.md).
-- Both V1-28 and V1-29 are complete; V1-24 to V1-27 are next.
+- Both V1-28 and V1-29 are complete; V1-24 is complete and V1-25 to V1-27
+  remain.
 
 ### Release readiness
 
@@ -263,10 +264,14 @@ V1-28 and V1-29.
 
 | ID    | Item                            | Status | Estimate |
 | ----- | ------------------------------- | ------ | -------- |
-| V1-24 | FEATURES.md acceptance matrix   | Todo   | S        |
+| V1-24 | FEATURES.md acceptance matrix   | Done   | S        |
 | V1-25 | package.json release checks     | Todo   | S        |
 | V1-26 | Human review checklist          | Todo   | S        |
 | V1-27 | Release PR and worktree cleanup | Todo   | S        |
+
+V1-24 records each capability's acceptance state, evidence, and remaining gaps
+in [the Features acceptance matrix](FEATURES.md#acceptance). The release
+sequence continues with V1-25 to V1-27.
 
 ## Post-1.0, not committed
 

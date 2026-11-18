@@ -6,6 +6,9 @@ a session history.
 
 ## Current focus
 
+V1-24 is complete in this revision. Capability acceptance, evidence, and
+remaining gaps are recorded in [the acceptance matrix](../FEATURES.md#acceptance).
+
 V1-29 Landing is complete in this revision. The public Home has a hero, a
 selectable draft-to-published showcase, four product capabilities, and a
 closing CTA. The landing is static apart from the authenticated redirect; the
@@ -41,9 +44,10 @@ coverage is recorded in [accessibility evidence](ACCESSIBILITY.md#saved-and-like
 
 ## Next action
 
-Begin the release-readiness sequence with V1-24, the FEATURES acceptance
-matrix. The public Blog and signed-in feed matrices, plus search and responsive
-filter regressions, are recorded in
+The release-readiness sequence continues with V1-25, the `package.json` release
+checks. V1-24 is complete: [the acceptance matrix](../FEATURES.md#acceptance)
+records each capability's state, evidence, and remaining gaps, including the
+public Blog and signed-in feed matrices in
 [accessibility evidence](ACCESSIBILITY.md#feed-and-blog-cards-2026-10-30).
 The remaining physical-mobile verification for auth is recorded in
 [known limitations](KNOWN_LIMITATIONS.md#authentication-and-sessions).
