@@ -8,10 +8,19 @@ import { cn } from "@/lib/utils";
 /**
  * Auth-aware call-to-action button.
  *
- * Shows "Write a Post" when authenticated, "Get Started" otherwise.
- * Used across the landing page hero, CTA section, and blog hero.
+ * Shows "Write a Post" when authenticated and the caller's label otherwise.
+ * The anonymous destination defaults to login and can be overridden for
+ * surfaces that should lead with sign-up.
  */
-export function AuthCTA({ className }: { className?: string }) {
+export function AuthCTA({
+  className,
+  href = "/auth/login",
+  label = "Get Started",
+}: {
+  className?: string;
+  href?: string;
+  label?: string;
+}) {
   const { isAuthenticated, isLoading } = useConvexAuth();
 
   if (isLoading) {
@@ -30,7 +39,7 @@ export function AuthCTA({ className }: { className?: string }) {
         </Button>
       ) : (
         <Button asChild>
-          <Link href="/auth/login">Get Started</Link>
+          <Link href={href}>{label}</Link>
         </Button>
       )}
     </div>

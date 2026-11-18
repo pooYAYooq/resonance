@@ -1,28 +1,24 @@
 /**
  * Resonance landing page.
  *
- * Composes a full-page marketing experience from dedicated section
- * components: Hero, Features, Recent Posts (with Suspense skeleton),
- * and Community Stats.
- *
- * All section components are React Server Components where possible.
- * Dynamic data (recent posts, stats) is fetched server-side via Convex.
+ * Composes the marketing home from the hero, the draft-to-published
+ * showcase, the four product capabilities, and the closing call to action.
+ * The landing is static apart from the authenticated redirect; the showcase
+ * uses authored preview content rather than live posts.
  */
 
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { isAuthenticated } from "@/lib/auth-server";
 import { HeroSection } from "@/app/(public)/(marketing)/_components/HeroSection";
-import { FeaturesSection } from "@/app/(public)/(marketing)/_components/FeaturesSection";
-import { RecentPostsSection } from "@/app/(public)/(marketing)/_components/RecentPostsSection";
-import { RecentPostsSkeleton } from "@/app/(public)/(marketing)/_components/RecentPostsSkeleton";
-import { StatsSection } from "@/app/(public)/(marketing)/_components/StatsSection";
+import { ShowcaseSection } from "@/app/(public)/(marketing)/_components/ShowcaseSection";
+import { CapabilitiesSection } from "@/app/(public)/(marketing)/_components/CapabilitiesSection";
+import { ClosingCtaSection } from "@/app/(public)/(marketing)/_components/ClosingCtaSection";
 
 export const metadata: Metadata = {
-  title: "RESONANCE | Write, Share, Connect",
+  title: "RESONANCE | A publishing platform for thoughtful writing",
   description:
-    "A blog platform for sharing thoughts, ideas, and stories that echo. Join a community of curious minds.",
+    "A publishing platform for writing that deserves more than a timeline: a structured editor, deliberate publishing, and conversation that stays with the work.",
 };
 
 export default async function Home() {
@@ -33,11 +29,9 @@ export default async function Home() {
   return (
     <div className="flex flex-col">
       <HeroSection />
-      <FeaturesSection />
-      <Suspense fallback={<RecentPostsSkeleton />}>
-        <RecentPostsSection />
-      </Suspense>
-      <StatsSection />
+      <ShowcaseSection />
+      <CapabilitiesSection />
+      <ClosingCtaSection />
     </div>
   );
 }
