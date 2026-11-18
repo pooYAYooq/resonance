@@ -2,11 +2,21 @@
   "name": "resonance",
   "version": "0.1.0",
   "private": true,
+  "description": "A full-stack blogging platform built with Next.js, Convex, and Better Auth.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pooYAYooq/resonance.git"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+  },
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
     "check:artifacts": "node scripts/check-artifacts.mjs",
     "test:tooling": "node --test scripts/*.test.mjs",
     "format": "prettier . --write",
@@ -79,10 +89,6 @@
         }
       }
     },
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "msw"
-    ],
     "overrides": {
       "prosemirror-model": "1.25.13"
     }
