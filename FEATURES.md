@@ -748,7 +748,7 @@ Use `pnpm shadcn add <component>` to add new primitives. Do not edit `components
 ### CI Before PR
 
 ```
-pnpm lint → pnpm exec tsc --noEmit → pnpm test:ci → pnpm test:component → pnpm build
+pnpm lint → pnpm typecheck → pnpm test:ci → pnpm test:component → pnpm build
 ```
 
 ### Sessions

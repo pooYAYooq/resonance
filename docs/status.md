@@ -6,6 +6,10 @@ a session history.
 
 ## Current focus
 
+V1-25 is complete in this revision. Release metadata, the supported Node range,
+the canonical `typecheck` script, and the effective pnpm build-script allowlist
+are aligned, and the full local CI order passed.
+
 V1-24 is complete in this revision. Capability acceptance, evidence, and
 remaining gaps are recorded in [the acceptance matrix](../FEATURES.md#acceptance).
 
@@ -44,10 +48,14 @@ coverage is recorded in [accessibility evidence](ACCESSIBILITY.md#saved-and-like
 
 ## Next action
 
-The release-readiness sequence continues with V1-25, the `package.json` release
-checks. V1-24 is complete: [the acceptance matrix](../FEATURES.md#acceptance)
-records each capability's state, evidence, and remaining gaps, including the
-public Blog and signed-in feed matrices in
+The release-readiness sequence continues with V1-26, the human review checklist.
+V1-25 is complete: `package.json` declares the supported Node range, the
+canonical `typecheck` script, and release metadata, while
+`pnpm-workspace.yaml` owns the effective build-script allowlist. The full local
+CI order passed on this revision. V1-24's
+[acceptance matrix](../FEATURES.md#acceptance) records each capability's state,
+evidence, and remaining gaps, including the public Blog and signed-in feed
+matrices in
 [accessibility evidence](ACCESSIBILITY.md#feed-and-blog-cards-2026-10-30).
 The remaining physical-mobile verification for auth is recorded in
 [known limitations](KNOWN_LIMITATIONS.md#authentication-and-sessions).
