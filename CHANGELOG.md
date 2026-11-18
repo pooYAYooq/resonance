@@ -5,10 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-11-19
 
-Not released yet. The v1.0 release boundary is Phase 3A complete; remaining
-work is tracked in `ROADMAP.md`.
+The first complete release covers authoring, reading, profiles, engagement,
+notifications, private collections, and the workspace, with the landing page and
+Dashboard as the public and signed-in entry points. The release boundary is
+Phase 3A complete; capability acceptance and accepted limits are recorded in
+[FEATURES.md](FEATURES.md) and
+[docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md). Resonance v1.0 is a
+portfolio-ready milestone, not a public launch, and public-content moderation
+and reporting remain post-1.0 work.
 
 ### Added
 
@@ -392,5 +398,5 @@ work is tracked in `ROADMAP.md`.
 - Dark/light theme support powered by `next-themes`.
 - Form validation using React Hook Form and Zod.
 
-[Unreleased]: https://github.com/pooYAYooq/resonance/compare/v0.1.0...HEAD
+[1.0.0]: https://github.com/pooYAYooq/resonance/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/pooYAYooq/resonance/releases/tag/v0.1.0
