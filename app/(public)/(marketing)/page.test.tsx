@@ -14,17 +14,14 @@ vi.mock("next/navigation", () => ({ redirect: redirectMock }));
 vi.mock("./_components/HeroSection", () => ({
   HeroSection: () => <section>Hero</section>,
 }));
-vi.mock("./_components/FeaturesSection", () => ({
-  FeaturesSection: () => <section>Features</section>,
+vi.mock("./_components/ShowcaseSection", () => ({
+  ShowcaseSection: () => <section>Showcase</section>,
 }));
-vi.mock("./_components/RecentPostsSection", () => ({
-  RecentPostsSection: () => <section>Recent posts</section>,
+vi.mock("./_components/CapabilitiesSection", () => ({
+  CapabilitiesSection: () => <section>Capabilities</section>,
 }));
-vi.mock("./_components/RecentPostsSkeleton", () => ({
-  RecentPostsSkeleton: () => <section>Loading posts</section>,
-}));
-vi.mock("./_components/StatsSection", () => ({
-  StatsSection: () => <section>Stats</section>,
+vi.mock("./_components/ClosingCtaSection", () => ({
+  ClosingCtaSection: () => <section>Closing CTA</section>,
 }));
 import Home from "./page";
 
@@ -41,21 +38,13 @@ describe("Home", () => {
     expect(screen.queryByText("Hero")).toBeNull();
   });
 
-  it("renders the marketing page for an anonymous visitor", async () => {
+  it("renders the four landing sections for an anonymous visitor", async () => {
     isAuthenticatedMock.mockResolvedValue(false);
     render(await Home());
 
-    for (const claim of [
-      "Explore Topics",
-      "Coming soon",
-      "Active Writers",
-      "Growing",
-      "Conversations",
-      "Daily",
-    ]) {
-      expect(screen.queryByText(claim)).toBeNull();
-    }
-
     expect(screen.getByText("Hero")).toBeInTheDocument();
+    expect(screen.getByText("Showcase")).toBeInTheDocument();
+    expect(screen.getByText("Capabilities")).toBeInTheDocument();
+    expect(screen.getByText("Closing CTA")).toBeInTheDocument();
   });
 });

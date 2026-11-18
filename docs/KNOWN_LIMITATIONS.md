@@ -195,6 +195,15 @@ evidence resolves them. The previous detailed delivery history remains in
 - The title's Enter-to-body behavior depends on a dynamically imported editor
   handle and is browser-verified rather than exercised by jsdom.
 
+## Landing
+
+- The Showcase is authored preview content, not live posts; the public Blog is
+  the live reading path. It illustrates the Draft, Review, and Published
+  surfaces rather than providing a working editor or reader.
+- Browser verification used server Chromium at the recorded widths, not
+  physical mobile devices. A real screen reader was not used. See
+  [landing evidence](LANDING_EVIDENCE.md).
+
 ## Usernames
 
 - The one-time welcome is dashboard-scoped. An undismissed account that never
@@ -250,8 +259,6 @@ evidence resolves them. The previous detailed delivery history remains in
 - A single-post author at tablet width renders one tile in a two-column grid,
   leaving the second column empty. This follows the no-lead-below-`lg` rule and
   was not changed by the approved card pass.
-- Landing still renders the four most recent published posts with no editorial
-  selection. V1-29 replaces that section with authored mock visuals.
 - Dashboard reply shortcuts consider the most recent notification page only.
   Earlier unread replies are accessible through Notifications.
 - Public published content has no moderation, reporting, or publication policy.

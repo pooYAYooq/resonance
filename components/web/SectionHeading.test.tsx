@@ -35,7 +35,7 @@ describe("SectionHeading", () => {
   it("renders the action on the right when provided", () => {
     render(
       <SectionHeading
-        title="Fresh from the community"
+        title="Selected articles"
         action={<Link href="/blog">View All Posts</Link>}
       />,
     );

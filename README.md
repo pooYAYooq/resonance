@@ -9,7 +9,7 @@
 
 | Feature              | Description                                                                                                                                                                                |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Landing Page**     | Animated hero, feature highlights, live recent posts, community stats, and conversion CTA                                                                                                  |
+| **Landing Page**     | Hero, a selectable draft-to-published showcase, four product capabilities, and a closing CTA; the public Blog is the live reading path                                                     |
 | **Blog**             | All published posts, full-text Search over title/body/author, active canonical Topics, bounded paginated rows with author metadata, and Feed recovery                                      |
 | **Blog and Posts**   | Create structured posts with cover images and block-level inline images, save drafts, publish intentionally, edit published posts in place, and read individual posts                      |
 | **Likes**            | Like/unlike posts with live counts on cards and post pages                                                                                                                                 |
@@ -181,10 +181,10 @@ app/
       page.tsx                  # Landing page (public, auth-aware redirect)
       _components/              # Landing page sections
         HeroSection.tsx
-        FeaturesSection.tsx
-        RecentPostsSection.tsx
-        RecentPostsSkeleton.tsx
-        StatsSection.tsx
+        ShowcaseSection.tsx
+        ShowcasePreview.tsx
+        CapabilitiesSection.tsx
+        ClosingCtaSection.tsx
     (site)/                   # Reader routes and compact footer
       layout.tsx                # Selects the compact footer
       blog/
@@ -249,14 +249,13 @@ convex/
 components/
   ui/                         # shadcn/ui primitives
   web/                        # App-level components
-    AuthCTA.tsx               # Auth-aware CTA button ("Write a Post" / "Get Started")
+    AuthCTA.tsx               # Auth-aware CTA button ("Write a Post" / configurable anonymous label and destination)
     FooterCTA.tsx             # Auth-aware CTA card for Footer
     Navbar.tsx                # Top nav with reader/workspace links, notifications, and account hub actions
     MobileNavMenu.tsx         # Mobile drawer and shared AppNavigation for the workspace sidebar
     NotificationBell.tsx      # Auth-only bell with unread badge; opens the notification drawer
     NotificationLink.tsx      # Guarded destinations, intent prefetch, and delayed status feedback
     Footer.tsx
-    PostCard.tsx              # Legacy landing card; closed to new consumers
     FeedPostCard.tsx          # Feed row: 3:2 cover, author line, title, tags, engagement, Read
     BlogPostCard.tsx          # Blog row: 16:9 cover, title, author line, tags, static likes, Save, Read
     CollectionPostCard.tsx    # Saved/Liked card: 3:2 cover, byline after title, tags under cover,
@@ -361,12 +360,14 @@ account as `users.welcomeDismissedAt`; see
 
 ### Data Fetching Patterns
 
-| Section       | Query                                                                | Pattern                                          |
-| ------------- | -------------------------------------------------------------------- | ------------------------------------------------ |
-| Landing stats | `fetchQuery(api.posts.countPosts)`                                   | Live total post count                            |
-| Recent posts  | `fetchQuery(api.posts.getPosts, { numItems: 4 })`                    | Paginated, wrapped in `<Suspense>`               |
-| Blog          | `usePaginatedQuery(api.discover.getDiscoverPosts)` / `getTopicPosts` | Reactive All posts/Search/Topic projection reads |
-| Post detail   | `fetchQuery(api.posts.getPostById)`                                  | Single post + cover/inline image URL resolution  |
+| Section         | Query                                                                | Pattern                                          |
+| --------------- | -------------------------------------------------------------------- | ------------------------------------------------ |
+| Blog            | `usePaginatedQuery(api.discover.getDiscoverPosts)` / `getTopicPosts` | Reactive All posts/Search/Topic projection reads |
+| Blog hero count | `fetchQuery(api.posts.countPosts)`                                   | O(1) published-post total                        |
+| Post detail     | `fetchQuery(api.posts.getPostById)`                                  | Single post + cover/inline image URL resolution  |
+
+The landing makes no Convex content queries; its showcase is authored preview
+content.
 
 ---
 

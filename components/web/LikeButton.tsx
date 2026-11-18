@@ -2,7 +2,7 @@
  * LikeButton — thin wrapper over the shared LikeToggle primitive for posts.
  *
  * Keeps the existing props (`postId`, `isLiked`, `likeCount`) so consumers
- * (PostCard, post detail page) need no changes. Owns the `useMutation` call so
+ * (post cards, post detail page) need no changes. Owns the `useMutation` call so
  * the mutation arg name (`postId`) stays correct and type-safe.
  */
 

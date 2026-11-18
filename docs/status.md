@@ -6,6 +6,12 @@ a session history.
 
 ## Current focus
 
+V1-29 Landing is complete in this revision. The public Home has a hero, a
+selectable draft-to-published showcase, four product capabilities, and a
+closing CTA. The landing is static apart from the authenticated redirect; the
+showcase uses authored preview content and the canonical Design and Culture
+tags. See [landing evidence](LANDING_EVIDENCE.md).
+
 V1-28 Dashboard Overview is implemented in this revision. The shared Dashboard
 includes curated published articles and direct actions that adapt to member
 activity. See [Dashboard behavior and configuration](../FEATURES.md#dashboard).
@@ -35,9 +41,9 @@ coverage is recorded in [accessibility evidence](ACCESSIBILITY.md#saved-and-like
 
 ## Next action
 
-Run the V1-29 Landing design session.
-V1-29 uses authored mock visuals, not live posts. The public Blog and signed-in feed
-matrices, plus search and responsive filter regressions, are recorded in
+Begin the release-readiness sequence with V1-24, the FEATURES acceptance
+matrix. The public Blog and signed-in feed matrices, plus search and responsive
+filter regressions, are recorded in
 [accessibility evidence](ACCESSIBILITY.md#feed-and-blog-cards-2026-10-30).
 The remaining physical-mobile verification for auth is recorded in
 [known limitations](KNOWN_LIMITATIONS.md#authentication-and-sessions).
@@ -54,9 +60,9 @@ reopen the relevant checks under the evidence document's retest triggers.
 
 ## Blockers and constraints
 
-- V1-29 uses authored mock visuals, not live posts. The current landing still
-  renders uncurated latest posts until that slice; the gap is recorded in
-  [known limitations](KNOWN_LIMITATIONS.md).
+- The landing showcase is authored preview content, not live posts; the Blog
+  remains the live reading path. The browser and screen-reader gaps are
+  recorded in [known limitations](KNOWN_LIMITATIONS.md#landing).
 - Public-content moderation and reporting are post-v1.0. Resonance v1.0 is a
   portfolio milestone, not a public launch.
 - Feed and Blog pagination status regions are component-tested, not verified

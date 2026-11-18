@@ -85,9 +85,9 @@ The remaining redesign is constrained by these repository facts:
 - The Dashboard root shows editorial picks and actions for all members. Saved and
   Liked have separate workspace pages at `/dashboard/saved` and
   `/dashboard/liked`; Analytics remains a secondary workspace destination.
-- `PostCard` currently combines a reusable hydrated post shape with one visual
-  presentation. The data shape is a reusable seam; the universal visual card is
-  not the target.
+- The former `PostCard` combined a reusable hydrated post shape with one visual
+  presentation. Per-surface cards now share data contracts and primitives
+  instead of one universal visual card.
 - Liked and Saved both have authenticated, paginated dashboard collection access
   paths. Their grouped, collapsible presentation is implemented; collection
   search, filters, and exact timestamps remain deferred.

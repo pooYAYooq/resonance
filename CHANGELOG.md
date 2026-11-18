@@ -12,6 +12,14 @@ work is tracked in `ROADMAP.md`.
 
 ### Added
 
+- The landing home now uses a hero, a selectable Draft/Review/Published
+  showcase, four product capabilities, and a single-action closing CTA. The
+  showcase uses authored preview content with a shared waves cover and canonical
+  tags; the public Blog remains the live reading path. The legacy recent-posts
+  and stats sections are retired.
+
+- The Blog hero shows the live count of published posts.
+
 - The signed-in Dashboard brings together an editorial carousel, Blog search
   and topics, and direct links to a draft, unread reply, or saved post.
 
