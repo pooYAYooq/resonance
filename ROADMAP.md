@@ -266,15 +266,17 @@ V1-28 and V1-29.
 | ----- | ------------------------------- | ------ | -------- |
 | V1-24 | FEATURES.md acceptance matrix   | Done   | S        |
 | V1-25 | package.json release checks     | Done   | S        |
-| V1-26 | Human review checklist          | Todo   | S        |
+| V1-26 | Human review checklist          | Done   | S        |
 | V1-27 | Release PR and worktree cleanup | Todo   | S        |
 
 V1-24 records each capability's acceptance state, evidence, and remaining gaps
 in [the Features acceptance matrix](FEATURES.md#acceptance). V1-25 adds the
 release metadata and supported Node range to `package.json`, makes
 `pnpm typecheck` the canonical command, and keeps the effective build-script
-allowlist in `pnpm-workspace.yaml`. The release sequence continues with V1-26
-and V1-27.
+allowlist in `pnpm-workspace.yaml`. V1-26 defines the release-critical human
+pass in [release review](docs/RELEASE_REVIEW.md), with breadth delegated to the
+evidence documents; its 2026-11-19 run passed all 23 `Verify` items with no new
+gap accepted. The release sequence then continues with V1-27.
 
 ## Post-1.0, not committed
 
