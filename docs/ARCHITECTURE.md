@@ -1470,8 +1470,8 @@ visual card.
 Convex has no built-in count operation, and `.collect().length` loads every
 post into memory. The published counter is kept in a single `stats` row so a
 total can be read in O(1); `publishPost` increments it in the same transaction
-and `posts.countPosts` reads that row. The landing no longer renders a stats
-section, but the count remains available. Writes are where we pay; reads stay
+and `posts.countPosts` reads that row. The Blog hero shows that total; the
+landing no longer renders a stats section. Writes are where we pay; reads stay
 cheap.
 
 ### 11. Why is `likes` a separate table instead of an array on posts?

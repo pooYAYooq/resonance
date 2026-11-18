@@ -360,10 +360,11 @@ account as `users.welcomeDismissedAt`; see
 
 ### Data Fetching Patterns
 
-| Section     | Query                                                                | Pattern                                          |
-| ----------- | -------------------------------------------------------------------- | ------------------------------------------------ |
-| Blog        | `usePaginatedQuery(api.discover.getDiscoverPosts)` / `getTopicPosts` | Reactive All posts/Search/Topic projection reads |
-| Post detail | `fetchQuery(api.posts.getPostById)`                                  | Single post + cover/inline image URL resolution  |
+| Section         | Query                                                                | Pattern                                          |
+| --------------- | -------------------------------------------------------------------- | ------------------------------------------------ |
+| Blog            | `usePaginatedQuery(api.discover.getDiscoverPosts)` / `getTopicPosts` | Reactive All posts/Search/Topic projection reads |
+| Blog hero count | `fetchQuery(api.posts.countPosts)`                                   | O(1) published-post total                        |
+| Post detail     | `fetchQuery(api.posts.getPostById)`                                  | Single post + cover/inline image URL resolution  |
 
 The landing makes no Convex content queries; its showcase is authored preview
 content.

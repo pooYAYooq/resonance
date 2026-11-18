@@ -453,6 +453,8 @@
 
 ### Blog
 
+- The Blog hero shows the live total of published posts from the O(1) stats
+  row.
 - `/blog` provides All posts, published-post and author-name Search, and active
   canonical Topics with bounded pagination
 - Published posts maintain bounded `discoverPosts`, `discoverPostTopics`, and

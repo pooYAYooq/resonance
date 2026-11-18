@@ -1,22 +1,31 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { api } from "@/convex/_generated/api";
 import BlogPage from "./page";
 
 vi.mock("@/components/web/AuthCTA", () => ({
   AuthCTA: () => <div data-testid="auth-cta" />,
 }));
-const { push, discoverTopics, blogTopicsMenu, blogPostList, topics } =
-  vi.hoisted(() => ({
-    push: vi.fn(),
-    discoverTopics: vi.fn(() => <div data-testid="discover-topics" />),
-    blogTopicsMenu: vi.fn(() => <div data-testid="blog-topics-menu" />),
-    blogPostList: vi.fn(() => <div data-testid="blog-post-list" />),
-    topics: [
-      { tag: "Technology", publishedCount: 12 },
-      { tag: "Design", publishedCount: 3 },
-    ],
-  }));
+const {
+  push,
+  discoverTopics,
+  blogTopicsMenu,
+  blogPostList,
+  fetchQueryMock,
+  topics,
+} = vi.hoisted(() => ({
+  push: vi.fn(),
+  discoverTopics: vi.fn(() => <div data-testid="discover-topics" />),
+  blogTopicsMenu: vi.fn(() => <div data-testid="blog-topics-menu" />),
+  blogPostList: vi.fn(() => <div data-testid="blog-post-list" />),
+  fetchQueryMock: vi.fn(),
+  topics: [
+    { tag: "Technology", publishedCount: 12 },
+    { tag: "Design", publishedCount: 3 },
+  ],
+}));
+vi.mock("convex/nextjs", () => ({ fetchQuery: fetchQueryMock }));
 vi.mock("@/lib/auth-server", () => ({
   fetchAuthQuery: vi.fn().mockResolvedValue(topics),
 }));
@@ -39,6 +48,8 @@ describe("BlogPage", () => {
     discoverTopics.mockClear();
     blogTopicsMenu.mockClear();
     blogPostList.mockClear();
+    fetchQueryMock.mockReset();
+    fetchQueryMock.mockResolvedValue(12);
   });
 
   it("passes topic mode to focused children", async () => {
@@ -118,6 +129,10 @@ describe("BlogPage", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Stories that echo" }),
     ).toHaveClass("text-4xl", "sm:text-5xl", "md:text-6xl", "lg:text-7xl");
+    const count = screen.getByTestId("blog-post-count");
+    expect(count).toHaveTextContent(/12\s*published\s*posts/);
+    expect(count).toHaveClass("border-l-2", "border-primary");
+    expect(fetchQueryMock).toHaveBeenCalledWith(api.posts.countPosts, {});
     expect(
       screen.getByText(
         "Ideas, experiments, and conversations from curious minds.",
@@ -161,6 +176,14 @@ describe("BlogPage", () => {
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
     expect(container.textContent).not.toMatch(/hot/i);
+  });
+
+  it("uses the singular label for one published post", async () => {
+    fetchQueryMock.mockResolvedValue(1);
+    render(await BlogPage({ searchParams: Promise.resolve({}) }));
+    expect(screen.getByTestId("blog-post-count")).toHaveTextContent(
+      /1\s*published\s*post/,
+    );
   });
 
   it("renders mode-switch links without incompatible parameters", async () => {

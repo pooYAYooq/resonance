@@ -3,7 +3,9 @@
 > The Home rows in this baseline predate the V1-29 landing redesign. Use
 > [landing evidence](LANDING_EVIDENCE.md) for the current landing coverage. The
 > Blog, post, author, login, and sign-up coverage below remains the historical
-> record for the `2876d92` revision.
+> record for the `2876d92` revision. The Blog hero published-post count was
+> added after this baseline; the Blog page tests cover its copy and query, but a
+> new mobile browser pass for the count line has not been recorded.
 
 ## Partial baseline
 

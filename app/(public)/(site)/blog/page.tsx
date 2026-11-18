@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { AuthCTA } from "@/components/web/AuthCTA";
 import Link from "next/link";
 import { fetchAuthQuery } from "@/lib/auth-server";
+import { fetchQuery } from "convex/nextjs";
 import { api } from "@/convex/_generated/api";
 import {
   buildDiscoverLatestLink,
@@ -40,6 +41,7 @@ export default async function BlogPost({ searchParams }: BlogPageProps) {
   const params = await searchParams;
   const mode = normalizeDiscoverParams(params);
   const topics = await fetchAuthQuery(api.discover.getTopics, {});
+  const totalPosts = await fetchQuery(api.posts.countPosts, {});
   const modeKey =
     mode.mode === "topic"
       ? `topic:${mode.tag}`
@@ -70,6 +72,17 @@ export default async function BlogPost({ searchParams }: BlogPageProps) {
               <span className="hidden sm:inline">
                 A collection of ideas, experiments, and conversations from
                 people who see patterns in the noise.
+              </span>
+            </p>
+            <p
+              data-testid="blog-post-count"
+              className="mt-4 flex items-baseline gap-2 border-l-2 border-primary pl-3"
+            >
+              <span className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                {totalPosts}
+              </span>
+              <span className="type-supporting uppercase tracking-widest text-muted-foreground">
+                published {totalPosts === 1 ? "post" : "posts"}
               </span>
             </p>
             <AuthCTA className="mt-6 sm:mt-8" />
