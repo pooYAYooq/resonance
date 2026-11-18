@@ -240,19 +240,21 @@ Source: `docs/PHASE_3A.md` 3A.5.
 Source: decision 3A-038. Both are final v1.0 design slices; they run after
 V1-21/V1-23 and before release readiness.
 
-| ID    | Item                                       | Status                 | Estimate |
-| ----- | ------------------------------------------ | ---------------------- | -------- |
-| V1-28 | Dashboard Overview purpose and composition | Done                   | M        |
-| V1-29 | Landing page content and presentation      | Pending design session | M        |
+| ID    | Item                                       | Status | Estimate |
+| ----- | ------------------------------------------ | ------ | -------- |
+| V1-28 | Dashboard Overview purpose and composition | Done   | M        |
+| V1-29 | Landing page content and presentation      | Done   | M        |
 
 - V1-28 delivers a shared signed-in home with manually curated articles and
   direct actions. The design retains the workspace navigation and separates any
   welcome tour from this slice. Verification and its limits are recorded in
   [Dashboard evidence](docs/DASHBOARD_EVIDENCE.md).
-- V1-29 uses authored mock visuals rather than live user posts. It replaces the
-  current uncurated landing section and adds no curation or admin backend. Its
-  design session owns the mock content and layout.
-- Both must be complete before V1-24 to V1-27.
+- V1-29 delivers a static landing with a hero, a selectable
+  draft-to-published showcase, four product capabilities, and a closing CTA.
+  The showcase uses authored preview content and the canonical Design and
+  Culture tags; the public Blog remains the live reading path. Verification and
+  its limits are recorded in [Landing evidence](docs/LANDING_EVIDENCE.md).
+- Both V1-28 and V1-29 are complete; V1-24 to V1-27 are next.
 
 ### Release readiness
 

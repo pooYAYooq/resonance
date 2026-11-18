@@ -103,7 +103,7 @@ resonance/
 │   │   ├── (marketing)/        # Marketing footer and Home
 │   │   │   ├── layout.tsx          # Selects the marketing footer.
 │   │   │   ├── page.tsx            # Landing page. Authenticated visitors redirect to /dashboard.
-│   │   │   └── _components/        # Hero, Features, Recent Posts, and Stats sections.
+│   │   │   └── _components/        # Hero, Showcase, Capabilities, and Closing CTA sections.
 │   │   └── (site)/             # Reader routes and compact footer
 │   │       ├── layout.tsx          # Selects the compact footer.
 │   │       ├── blog/
@@ -267,9 +267,6 @@ resonance/
 │       │                       # optimistic state sync, toasts) — wrapped by LikeButton/CommentLikeButton
 │       ├── CommentLikeButton.tsx # Thin LikeToggle wrapper bound to toggleCommentLike;
 │       │                       # rendered on each CommentCard
-│       ├── PostCard.tsx         # Legacy landing card, closed to new consumers.
-│       │                        # Title is an <h2> so the page-level <h1> remains unique per page.
-│       │                        # Derives excerpts from stored bodies via lib/post-content.
 │       ├── FeedPostCard.tsx     # Feed row: stacked below lg, 50/50 at lg, 40/60 at xl;
 │       │                        # 3:2 cover fills the row at lg+, author line, title, tags,
 │       │                        # engagement, and Read. No excerpt.
@@ -331,7 +328,7 @@ resonance/
 │       │                       # mirrors FollowButton's structure (own useMutation +
 │       │                       # useQuery(isBookmarked)). Auth-gated redirect;
 │       │                       # no count (bookmarks are private). Rendered on
-│       │                       # PostCard footer and the post detail action row.
+│       │                       # post-card footer and the post detail action row.
 │       ├── ProfileActionButton.tsx # Owns the profile's single rightAction slot. Renders
 │       │                       # Edit Profile (own profile), FollowButton (someone else),
 │       │                       # or a redirect-to-login Follow (anonymous). Consolidates
@@ -355,7 +352,7 @@ resonance/
     ├── heading.ts              # Shared H2-H6 normalization; H1 belongs to the page title.
     ├── post-content.ts         # Dependency-free blocknote@1 envelope types, parser,
     │                           # structural validator, extraction, and compact excerpts.
-    │                           # Imported by Convex (saveDraft/publishPost), Zod (postSchema), PostCard, metadata, and
+    │                           # Imported by Convex (saveDraft/publishPost), Zod (postSchema), post cards, metadata, and
     │                           # PostBody. Never imports BlockNote packages.
     ├── code-languages.ts       # Canonical code-block IDs, labels, aliases, and Shiki grammars.
     ├── safe-link.ts            # Shared http/https/mailto author-link validator.
@@ -465,7 +462,8 @@ established designs. Code-block roles cover reader, Review and BlockNote;
 syntax, fonts, wrapping and scroll behaviour stay unchanged. Inline code is
 outside the block-surface role.
 
-Landing consumes the shared card finish pending its redesign. Dark ghost
+The landing preview surface uses a tight 2px radius; the marketing hero and
+closing CTA retain the bordered gradient panel treatment. Dark ghost
 buttons have no resting border; disabled
 ghost buttons use muted text without a border or background in both themes.
 Other interaction-state redesign is separate; keyboard focus remains visible.
@@ -574,7 +572,9 @@ components/
     │     FooterCTA is the auth-aware CTA card inside it, and AuthCTA
     │     is the same pattern as a standalone button used on the
     │     landing and blog heroes: authenticated → "Write a Post"
-    │     (/create), unauthenticated → "Get Started" (/auth/login).
+    │     (/create), unauthenticated → the caller's label and destination
+    │     (default "Get Started" → /auth/login; the landing passes
+    │     "Start writing" → /auth/sign-up).
     │
     ├── LikeButton.tsx
     │     Heart toggle with like count, rendered on post cards and
@@ -614,16 +614,6 @@ components/
     │     link, Edit, and Delete. Reply is hidden on the viewer's own comment.
     │     Own comments use a plain You label without a background.
     │
-    ├── PostCard.tsx
-    │     Legacy post card used on the landing page
-    │     and in the Feed, Liked, and Saved collections.
-    │     Renders cover image (3:2), an author row (avatar + name
-    │     → profile), title as an <h2>, body excerpt, and a single-row
-    │     footer with comment count, date, and a "Read More" link. The
-    │     card has a hover-lift treatment (`-translate-y-0.5` + shadow).
-    │     The title is intentionally <h2> so each page keeps a single
-    │     <h1> for screen-reader / SEO consistency.
-    │
     ├── EmptyState.tsx
     │     Shared "no content yet" primitive. Icon + title + optional
     │     description + optional CTA. Used by the author catalogue's
@@ -632,8 +622,8 @@ components/
     │
     ├── SectionHeading.tsx
     │     Shared heading primitive. Title with optional inline count +
-    │     label and a right-side action slot. Used for "Fresh from the
-    │     community" on the landing page's `RecentPostsSection`.
+    │     label and a right-side action slot. Used by profile and
+    │     collection sections.
     │
     ├── AuthorPostCard.tsx
     │     Reader-facing card for the author page and catalogue: a bounded
@@ -1167,7 +1157,7 @@ daily buckets, and returns current follower count with a dense chronological
 values as four private summary cards and a presentation-only bar chart; the
 new-follower card derives its value from the same series passed to the chart.
 
-- **Card vs. detail boundary** — `PostCard` and Open Graph / Twitter
+- **Card vs. detail boundary** — post cards and Open Graph / Twitter
   metadata use `extractPlainText` for safe excerpts so serialized JSON never
   leaks into card text; only `/blog/[postId]` renders the full body through
   `PostBody`. The same parsed text feeds `truncateForDescription` for
@@ -1469,8 +1459,8 @@ because each `imageStorageId` is unique — that one stays in the map.
 Blog uses `BlogPostCard`, the feed uses `FeedPostCard`, the author pages use
 `AuthorPostCard`, and Saved and Liked use `CollectionPostCard`. The collection
 card composes `PostCardCover`, `PostAuthorLine`, and `PostTags` for the cover,
-byline, and tags that match the other surfaces. The legacy
-`PostCard` remains for the landing page. Each surface
+byline, and tags that match the other surfaces. The landing no longer uses a
+post card; its Showcase is authored preview content. Each surface
 has a different density, pagination model, and action set, so shared primitives
 and data contracts provide consistency without forcing every surface into one
 visual card.
@@ -1478,10 +1468,11 @@ visual card.
 ### 10. Why a single-row `stats` table for the total post count?
 
 Convex has no built-in count operation, and `.collect().length` loads every
-post into memory. The landing page stats section needs an O(1) read, so
-`publishPost` increments the published counter in the same transaction and
-`posts.countPosts` simply reads the single `stats` row. Writes
-are where we pay; reads stay cheap.
+post into memory. The published counter is kept in a single `stats` row so a
+total can be read in O(1); `publishPost` increments it in the same transaction
+and `posts.countPosts` reads that row. The landing no longer renders a stats
+section, but the count remains available. Writes are where we pay; reads stay
+cheap.
 
 ### 11. Why is `likes` a separate table instead of an array on posts?
 
@@ -1553,7 +1544,7 @@ Phase 1.5 Bookmarks mirrors `likes` (separate `bookmarks` table,
 idempotent `toggleBookmark` mutation, one row per user per post) but
 diverges on how the button knows its initial state. `LikeButton` and
 `CommentLikeButton` receive their initial `isLiked` state from the
-server-rendered `PostCard`/`CommentCard` props, which are hydrated by the
+server-rendered post cards/`CommentCard` props, which are hydrated by the
 page-level queries (`getPosts`, `getPostById`, `getCommentsByPostId`).
 
 `BookmarkButton` instead subscribes client-side to

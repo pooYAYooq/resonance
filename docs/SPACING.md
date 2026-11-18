@@ -58,11 +58,12 @@ stay intact.
 
 Dashboard Overview uses 32px between its preview groups and 16px within each
 preview; its management rows keep their existing density and the Welcome dialog
-is unchanged. Marketing Hero, Features, Recent Posts and Stats use 64px vertical
-section insets, the shared page gutters, and their existing 48/64px heading and
-decorative-panel spacing. The shared marketing/dashboard post card uses 16px
-inset and 12px block gaps; the footer uses 32/64px column separation and 8px
-link gaps. Participating application forms opt into the scoped `spacing-form`
+is unchanged. Marketing Hero, Showcase, Capabilities, and Closing CTA use 64px
+vertical section insets. The landing sections rely on the `SiteContent` page
+gutters rather than adding a second gutter layer. The Showcase preview surface
+uses a tight 2px radius. The dashboard preview card uses 16px inset
+and 12px block gaps; the footer uses 32/64px column separation and 8px link
+gaps. Participating application forms opt into the scoped `spacing-form`
 hooks: independent fields use 24px, label/control and control/first support
 8px, successive support 4px, and the reserved error region keeps its 20px
 minimum. Auth, profile identity, username, selected-work and the shared comment
@@ -101,8 +102,9 @@ These contracts are independent of the general interface scale:
   8.5px, 11px, 5.25px and 2.5px), 20px group gaps, 2px workspace row gaps and
   safe-area padding. Sidebar widths stay 312px expanded and 54px collapsed.
 - WelcomeDialog retains its authored 44px/38px inset, 10px title separation
-  and art/close-button positioning. Landing and Dashboard Overview keep their
-  existing composition; their redesigns remain separate from spacing adoption.
+  and art/close-button positioning. The landing and Dashboard Overview retain
+  their completed composition; see [landing evidence](LANDING_EVIDENCE.md) and
+  [Dashboard evidence](DASHBOARD_EVIDENCE.md).
 - Vendor popup items, tooltip/toast geometry, anchor/scroll offsets and
   decorative positioning retain their existing fit/interaction contracts.
 

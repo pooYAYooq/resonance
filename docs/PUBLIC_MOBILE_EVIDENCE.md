@@ -1,5 +1,10 @@
 # Signed-out mobile responsive evidence
 
+> The Home rows in this baseline predate the V1-29 landing redesign. Use
+> [landing evidence](LANDING_EVIDENCE.md) for the current landing coverage. The
+> Blog, post, author, login, and sign-up coverage below remains the historical
+> record for the `2876d92` revision.
+
 ## Partial baseline
 
 On 2026-11-15, Playwright-managed Chromium on Linux checked the local Next.js

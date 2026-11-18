@@ -648,15 +648,19 @@
 - Compact sticky navbar with a 20px mobile wordmark and 24px from `md`, while
   keeping the 44px mobile menu and 32px account avatar comfortable; the menu
   space is reserved during auth loading so the navbar does not shift
-- Landing page sections in `app/(public)/(marketing)/_components/`: Hero, Features,
-  Recent Posts (Suspense + content-shaped skeleton), Stats
+- Landing page sections in `app/(public)/(marketing)/_components/`: Hero,
+  Showcase, Capabilities, and Closing CTA. The landing is static apart from the
+  authenticated redirect and makes no Convex content queries.
+- The Showcase presents one authored draft-to-published post in three selectable
+  stages: Draft, Review, and Published. All three share the waves cover and the
+  canonical Design and Culture tags. The stage selector is vertical in the
+  desktop sidebar and horizontal below `xl`.
 - `FeedPostCard` for the feed; `BlogPostCard` for Blog; `CollectionPostCard`
   for Saved and Liked, composed with the shared cover, author-line, and tag
-  primitives; `BlogTopicsMenu` for the sub-`xl` topic selector; `PostCard`
-  remains the legacy landing card; `AuthorPostCard` for
-  the author gallery and catalogue
+  primitives; `BlogTopicsMenu` for the sub-`xl` topic selector; `AuthorPostCard`
+  for the author gallery and catalogue
 - All post cards share the same small `rounded-sm` corner radius across sizes
-  and layouts
+  and layouts. The landing preview surface uses a tighter 2px radius
 - `EmptyState` and `SectionHeading` primitives; `FooterCTA` remains limited to
   the legacy footer variant and is not rendered by the workspace shell
 - Dark/light/system theme toggle; toast notifications (Sonner)
