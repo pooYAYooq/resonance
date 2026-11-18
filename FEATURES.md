@@ -680,7 +680,9 @@
 
 This matrix is the release-readiness summary for the capabilities above. The
 linked evidence documents remain authoritative for tested revisions, methods,
-and detailed results; the matrix does not replace them.
+and detailed results; the matrix does not replace them. The
+[release review](docs/RELEASE_REVIEW.md) owns the human acceptance pass and its
+recorded run.
 
 **Accepted** means the agreed scope is implemented and the recorded browser and
 automated checks passed. **Accepted with gaps** adds one or more

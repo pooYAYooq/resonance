@@ -6,6 +6,10 @@ a session history.
 
 ## Current focus
 
+V1-26 is complete in this revision. [Release review](RELEASE_REVIEW.md) records
+the maintainer's 2026-11-19 pass: all 23 release-critical checks passed, with
+only the existing accepted gaps.
+
 V1-25 is complete in this revision. Release metadata, the supported Node range,
 the canonical `typecheck` script, and the effective pnpm build-script allowlist
 are aligned, and the full local CI order passed.
@@ -48,16 +52,14 @@ coverage is recorded in [accessibility evidence](ACCESSIBILITY.md#saved-and-like
 
 ## Next action
 
-The release-readiness sequence continues with V1-26, the human review checklist.
-V1-25 is complete: `package.json` declares the supported Node range, the
-canonical `typecheck` script, and release metadata, while
-`pnpm-workspace.yaml` owns the effective build-script allowlist. The full local
-CI order passed on this revision. V1-24's
-[acceptance matrix](../FEATURES.md#acceptance) records each capability's state,
-evidence, and remaining gaps, including the public Blog and signed-in feed
-matrices in
-[accessibility evidence](ACCESSIBILITY.md#feed-and-blog-cards-2026-10-30).
-The remaining physical-mobile verification for auth is recorded in
+V1-27 is next: prepare the release PR and worktree cleanup. The signed-off run
+in [release review](RELEASE_REVIEW.md) covers the candidate and accepts only the
+existing limitations. The release PR must record the full automated check
+sequence on the same revision. V1-25 remains complete: package metadata, the
+supported Node range, the canonical `typecheck` script, and the build-script
+allowlist are aligned. V1-24's
+[acceptance matrix](../FEATURES.md#acceptance) records each capability's state
+and gaps, including the remaining physical-mobile auth check in
 [known limitations](KNOWN_LIMITATIONS.md#authentication-and-sessions).
 
 Saved and Liked behavior remains documented in
@@ -89,6 +91,8 @@ reopen the relevant checks under the evidence document's retest triggers.
 ## Read when relevant
 
 - [Roadmap](../ROADMAP.md): scope, estimates, dependencies, and deferrals.
+- [Release review](RELEASE_REVIEW.md): release-candidate acceptance and its
+  recorded runs.
 - [Known limitations](KNOWN_LIMITATIONS.md): runtime and verification constraints.
 - [Product direction](PHASE_3A.md) and [decisions](PHASE_3A_DECISIONS.md).
 - [Capabilities](../FEATURES.md), [architecture](ARCHITECTURE.md), and

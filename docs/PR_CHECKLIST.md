@@ -91,6 +91,8 @@ claiming this is enforced; changing those settings needs maintainer approval.
 
 Repeat this gate after the last relevant review change, not just at PR creation:
 
+- For a release candidate, confirm that [release review](RELEASE_REVIEW.md) has
+  a recorded run covering the revision being handed off.
 - The agreed scope is implemented and verified; remaining findings have an
   explicit disposition. No required acceptance is silently deferred.
 - All affected docs are accurate for the branch and will be accurate on `main`
