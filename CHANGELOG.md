@@ -398,5 +398,5 @@ and reporting remain post-1.0 work.
 - Dark/light theme support powered by `next-themes`.
 - Form validation using React Hook Form and Zod.
 
-[1.0.0]: https://github.com/pooYAYooq/resonance/compare/v0.1.0...v1.0.0
-[0.1.0]: https://github.com/pooYAYooq/resonance/releases/tag/v0.1.0
+[1.0.0]: https://github.com/pooYAYooq/resonance/compare/1acc23d87ae0623327ce533d8c70d4a6e224436f...v1.0.0
+[0.1.0]: https://github.com/pooYAYooq/resonance/commit/1acc23d87ae0623327ce533d8c70d4a6e224436f
