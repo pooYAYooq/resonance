@@ -329,21 +329,20 @@ describe("Navbar", () => {
     );
   });
 
-  it("marks Feed as current for signed-in readers", () => {
-    pathnameState.mockReturnValue("/dashboard/feed");
+  it("renders the signed-in Dashboard action outside the animated tab cluster", () => {
+    pathnameState.mockReturnValue("/blog");
     useConvexAuthState.mockReturnValue({
       isAuthenticated: true,
       isLoading: false,
     });
     currentQueryValue = currentUser;
-    render(<Navbar />);
-    expect(screen.getByRole("link", { name: "Feed" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-    expect(screen.getByRole("link", { name: "Blog" })).not.toHaveAttribute(
-      "aria-current",
-    );
+    const { container } = render(<Navbar />);
+
+    const dashboard = screen.getByRole("link", { name: "Dashboard" });
+    expect(dashboard).toHaveAttribute("href", "/dashboard");
+    expect(dashboard).not.toHaveClass("site-nav-link");
+    expect(container.querySelector("[data-site-nav-indicator]")).toBeNull();
+    expect(screen.queryByRole("link", { name: "Blog" })).toBeNull();
   });
 
   it("does not show auth buttons while auth is loading", () => {
@@ -386,21 +385,7 @@ describe("Navbar", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows the Feed navigation link only in the authenticated branch", () => {
-    currentQueryValue = currentUser;
-    useConvexAuthState.mockReturnValue({
-      isAuthenticated: true,
-      isLoading: false,
-    });
-    render(<Navbar />);
-
-    expect(screen.getByRole("link", { name: "Feed" })).toHaveAttribute(
-      "href",
-      "/dashboard/feed",
-    );
-  });
-
-  it("links the authenticated logo to /dashboard", () => {
+  it("links the authenticated public logo to the public home", () => {
     currentQueryValue = currentUser;
     useConvexAuthState.mockReturnValue({
       isAuthenticated: true,
@@ -410,8 +395,24 @@ describe("Navbar", () => {
 
     expect(screen.getByRole("link", { name: "RESONANCE" })).toHaveAttribute(
       "href",
+      "/blog",
+    );
+  });
+
+  it("links the workspace logo to the dashboard", () => {
+    currentQueryValue = currentUser;
+    useConvexAuthState.mockReturnValue({
+      isAuthenticated: true,
+      isLoading: false,
+    });
+    render(<Navbar surface="workspace" />);
+
+    expect(screen.getByRole("link", { name: "RESONANCE" })).toHaveAttribute(
+      "href",
       "/dashboard",
     );
+    expect(screen.queryByRole("link", { name: "Blog" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Dashboard" })).toBeNull();
   });
 
   it("renders the avatar with the current user's initials in the trigger", () => {
@@ -503,7 +504,7 @@ describe("Navbar", () => {
     expect(trigger).toHaveFocus();
   });
 
-  it("shows Blog, Feed, Write a Post, and notifications when authenticated", () => {
+  it("shows the Dashboard action and notifications when authenticated", () => {
     currentQueryValue = currentUser;
     useConvexAuthState.mockReturnValue({
       isAuthenticated: true,
@@ -511,17 +512,16 @@ describe("Navbar", () => {
     });
     render(<Navbar />);
 
-    expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
       "href",
-      "/blog",
+      "/dashboard",
     );
-    expect(screen.getByRole("link", { name: "Write a Post" })).toHaveAttribute(
-      "href",
-      "/create",
-    );
+    expect(screen.queryByRole("link", { name: "Blog" })).toBeNull();
     expect(
       screen.getByRole("button", { name: "Notifications" }),
     ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Feed" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Write a Post" })).toBeNull();
   });
 
   it("calls authClient.signOut and shows a toast on logout click", async () => {

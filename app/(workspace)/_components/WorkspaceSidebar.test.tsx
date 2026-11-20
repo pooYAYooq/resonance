@@ -65,8 +65,8 @@ describe("WorkspaceSidebar", () => {
       ["Drafts", "/dashboard/drafts"],
       ["My Posts", "/dashboard/published"],
       ["Analytics", "/dashboard/analytics"],
-      ["Blog", "/blog"],
       ["Feed", "/dashboard/feed"],
+      ["Blog", "/blog"],
       ["Saved", "/dashboard/saved"],
       ["Liked", "/dashboard/liked"],
     ]) {
@@ -76,6 +76,34 @@ describe("WorkspaceSidebar", () => {
     expect(
       screen.queryByRole("link", { name: "Overview" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("keeps Blog outside Reading without a visible section label", () => {
+    render(<WorkspaceSidebar />);
+
+    const reading = screen.getByRole("navigation", { name: "Reading" });
+    const publicSite = screen.getByRole("navigation", { name: "Public site" });
+    const blog = within(publicSite).getByRole("link", { name: "Blog" });
+
+    expect(blog).toHaveAttribute("href", "/blog");
+    expect(blog).toHaveAttribute("data-external", "true");
+    expect(reading).not.toContainElement(blog);
+    expect(screen.queryByText("Public site")).toBeNull();
+    expect(
+      within(reading).getByRole("link", { name: "Feed" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the public Blog destination accessible in the collapsed rail", async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(storageKey, "collapsed");
+    render(<WorkspaceSidebar />);
+
+    const blog = screen.getByRole("link", { name: "Blog" });
+    expect(blog).toHaveAttribute("href", "/blog");
+    expect(blog).toHaveAttribute("data-external", "true");
+    await user.hover(blog);
+    expect(await screen.findByRole("tooltip", { name: "Blog" })).toBeVisible();
   });
 
   it("places creation in the writing group and keeps dashboard separate", async () => {

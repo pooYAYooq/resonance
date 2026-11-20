@@ -63,17 +63,26 @@
   light dialog; unsaved editor work keeps the strong save/discard guard.
 - Sessions have a hard 30-day absolute limit. Activity cannot extend the
   expiry, so users sign in again after 30 days.
-- Below 768px, the site and workspace use a full-width hamburger drawer. Signed-in
-  users get the same Writing and Reading destinations as the desktop sidebar,
-  with a profile link at the top, a shared Settings and Theme row, and Sign Out
-  below the navigation. Accounts without a username link to profile setup. The
-  navbar bell provides access to notifications. Anonymous users get Home,
-  Blog, Log In, Sign Up, and theme controls.
+- The public navbar keeps reading navigation. Visitors see Home and Blog.
+  Signed-in readers get a Dashboard action; the public brand opens the public
+  Blog, which is the reading home. Feed and Write a Post belong to the workspace
+  sidebar and drawer. The workspace brand opens the Dashboard.
+- Below 768px, each surface has its own full-width hamburger drawer. The public
+  drawer offers Dashboard for signed-in readers, with the profile identity,
+  Settings, Sign Out, and theme controls; the brand opens the Blog. Anonymous
+  visitors get Home, Blog, Log In, Sign Up, and theme. The workspace drawer keeps
+  the Writing and Reading destinations from the desktop sidebar, divides Blog
+  out of Reading with an external marker and no visible section label, and shares
+  the Settings and Theme row and Sign Out. Accounts without a username link to
+  profile setup. The navbar bell provides access to notifications.
 - The desktop workspace sidebar collapses from 312px to a 54px icon rail with
   hover and keyboard-focus labels, active destination styling, and an unread
-  notification dot. Its expand control is visible on devices that cannot hover.
-  It starts expanded and remembers the choice in browser-local storage across
-  reloads. The toggle still works in memory when storage is unavailable.
+  notification dot. Blog is divided out of the Reading group with an external
+  marker for the public site, and the sidebar adds no visible section label.
+  Feed, Saved, and Liked remain Reading. Its expand control is visible on
+  devices that cannot hover. It starts expanded and remembers the choice in
+  browser-local storage across reloads. The toggle still works in memory when
+  storage is unavailable.
 
 ### Blog Posts
 
