@@ -7,7 +7,7 @@ import { PublicNavigationFocus } from "./PublicNavigationFocus";
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      <Navbar surface="public" />
       <PublicNavigationFocus />
       {children}
     </div>

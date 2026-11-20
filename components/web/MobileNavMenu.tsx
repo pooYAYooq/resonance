@@ -17,6 +17,7 @@ import {
   Bookmark,
   ChevronRight,
   Compass,
+  ExternalLink,
   FileText,
   Heart,
   Home,
@@ -59,15 +60,20 @@ const writingLinks = [
 
 const readingLinks = [
   { href: "/dashboard/feed", label: "Feed", icon: Rss },
-  { href: "/blog", label: "Blog", icon: Compass },
   { href: "/dashboard/saved", label: "Saved", icon: Bookmark },
   { href: "/dashboard/liked", label: "Liked", icon: Heart },
 ];
 
+/** A destination that leaves the workspace for the public site. */
+const publicSiteLinks = [{ href: "/blog", label: "Blog", icon: Compass }];
+
 export function MobileNavMenu({
   isAuthenticated,
+  surface = "public",
 }: {
   isAuthenticated: boolean;
+  /** Which navigation surface owns the drawer. */
+  surface?: "public" | "workspace";
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -75,6 +81,12 @@ export function MobileNavMenu({
   const outsideDismissal = useRef(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const isWorkspace = surface === "workspace";
+  const brandHref = isWorkspace
+    ? "/dashboard"
+    : isAuthenticated
+      ? "/blog"
+      : "/";
   const lastPath = useRef(pathname);
   useEffect(() => {
     if (lastPath.current !== pathname) {
@@ -149,17 +161,14 @@ export function MobileNavMenu({
       >
         <SheetHeader className="h-14 justify-center pr-16">
           <SheetTitle className="text-xl font-extrabold">
-            <Link
-              href={isAuthenticated ? "/dashboard" : "/"}
-              onClick={() => setOpen(false)}
-            >
+            <Link href={brandHref} onClick={() => setOpen(false)}>
               RESONANCE
             </Link>
           </SheetTitle>
         </SheetHeader>
         <AppNavigation
           isAuthenticated={isAuthenticated}
-          workspaceMode={isAuthenticated}
+          workspaceMode={isWorkspace}
           mobileDrawer
           showNotifications={false}
           onNavigateAction={() => setOpen(false)}
@@ -221,10 +230,13 @@ export function AppNavigation({
     href,
     label,
     icon: Icon,
+    external = false,
   }: {
     href: string;
     label: string;
     icon: LucideIcon;
+    /** Marks a link that leaves the workspace for the public site. */
+    external?: boolean;
   }) {
     const active = pathname === href;
     return (
@@ -234,6 +246,7 @@ export function AppNavigation({
           href={href}
           onClick={close}
           aria-current={active ? "page" : undefined}
+          data-external={external ? "true" : undefined}
         >
           {active && (
             <span
@@ -259,6 +272,12 @@ export function AppNavigation({
           <span className={cn("min-w-0 break-words", collapsed && "sr-only")}>
             {label}
           </span>
+          {external && !collapsed && (
+            <ExternalLink
+              className="ml-auto size-3.5 shrink-0 text-muted-foreground"
+              aria-hidden="true"
+            />
+          )}
         </Link>
       </NavigationTooltip>
     );
@@ -303,9 +322,12 @@ export function AppNavigation({
         </NavigationTooltip>
       )}
       {isAuthenticated && user && !user.username && (
-        <div
+        <Link
+          href="/profile/edit"
+          onClick={close}
+          aria-label="Set up your profile"
           className={cn(
-            "flex min-w-0 items-center gap-3 rounded-lg bg-muted/50 p-3",
+            "app-nav-link flex min-w-0 items-center gap-3 rounded-lg bg-muted/50 p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
             collapsed && "justify-center bg-transparent p-0",
           )}
         >
@@ -325,7 +347,7 @@ export function AppNavigation({
               </p>
             )}
           </div>
-        </div>
+        </Link>
       )}
     </>
   );
@@ -434,32 +456,6 @@ export function AppNavigation({
           </div>
         </div>
       )}
-      {isAuthenticated && !workspaceMode && (
-        <nav aria-label="Create">
-          <NavigationTooltip collapsed={collapsed} label="Write a Post">
-            <Button
-              asChild
-              className={cn(
-                "min-h-11 w-full justify-start gap-3 px-3",
-                collapsed && "justify-center px-0",
-              )}
-            >
-              <Link
-                href="/create"
-                onClick={close}
-                aria-current={pathname === "/create" ? "page" : undefined}
-              >
-                <PenLine
-                  className={cn(workspaceMode && "size-5")}
-                  data-icon={collapsed ? undefined : "inline-start"}
-                  aria-hidden="true"
-                />
-                <span className={cn(collapsed && "sr-only")}>Write a Post</span>
-              </Link>
-            </Button>
-          </NavigationTooltip>
-        </nav>
-      )}
       {isAuthenticated && (
         <nav aria-label="Workspace">
           {navLink({
@@ -479,7 +475,7 @@ export function AppNavigation({
           aria-hidden="true"
         />
       )}
-      {isAuthenticated && (
+      {workspaceMode && isAuthenticated && (
         <nav
           aria-label="Writing"
           className={cn(
@@ -525,20 +521,47 @@ export function AppNavigation({
           aria-hidden="true"
         />
       )}
-      <nav
-        aria-label="Reading"
-        className={cn(
-          "flex flex-col gap-1",
-          workspaceMode && "relative gap-0.5",
-        )}
-      >
-        {!workspaceMode && <p className={sectionClass}>Reading</p>}
-        {!isAuthenticated && navLink({ href: "/", label: "Home", icon: Home })}
-        {(isAuthenticated
-          ? readingLinks
-          : readingLinks.filter(({ href }) => href === "/blog")
-        ).map(navLink)}
-      </nav>
+      {(!workspaceMode && !isAuthenticated) || workspaceMode ? (
+        <nav
+          aria-label="Reading"
+          className={cn(
+            "flex flex-col gap-1",
+            workspaceMode && "relative gap-0.5",
+          )}
+        >
+          {!workspaceMode && <p className={sectionClass}>Reading</p>}
+          {!isAuthenticated &&
+            navLink({ href: "/", label: "Home", icon: Home })}
+          {workspaceMode && isAuthenticated
+            ? readingLinks.map(navLink)
+            : !isAuthenticated
+              ? navLink({ href: "/blog", label: "Blog", icon: Compass })
+              : null}
+        </nav>
+      ) : null}
+      {workspaceMode && isAuthenticated && (
+        <>
+          <div
+            className={cn(
+              "mx-auto -my-2.5 h-px w-[26.5px] bg-border",
+              !collapsed && "ml-[5.25px]",
+              mobileDrawer && "mx-0 w-full",
+            )}
+            aria-hidden="true"
+          />
+          <nav
+            aria-label="Public site"
+            className={cn(
+              "flex flex-col gap-1",
+              workspaceMode && "relative gap-0.5",
+            )}
+          >
+            {publicSiteLinks.map((link) =>
+              navLink({ ...link, external: true }),
+            )}
+          </nav>
+        </>
+      )}
       {workspaceMode && isAuthenticated && showNotifications && (
         <div
           className={cn(

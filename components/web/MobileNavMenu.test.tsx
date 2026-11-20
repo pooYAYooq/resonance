@@ -229,10 +229,10 @@ describe("MobileNavMenu", () => {
     window.history.replaceState(null, "", "/");
   });
 
-  it("exposes Write a Post, Blog, and Feed links for authenticated users", async () => {
+  it("exposes Write a Post, Blog, and Feed links in the workspace drawer", async () => {
     const user = userEvent.setup();
 
-    render(<MobileNavMenu isAuthenticated />);
+    render(<MobileNavMenu isAuthenticated surface="workspace" />);
     await user.click(
       screen.getByRole("button", { name: "Open navigation menu" }),
     );
@@ -241,19 +241,22 @@ describe("MobileNavMenu", () => {
       "href",
       "/create",
     );
-    expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute(
-      "href",
-      "/blog",
-    );
     expect(screen.getByRole("link", { name: "Feed" })).toHaveAttribute(
       "href",
       "/dashboard/feed",
     );
+    const reading = screen.getByRole("navigation", { name: "Reading" });
+    const publicSite = screen.getByRole("navigation", { name: "Public site" });
+    expect(within(reading).queryByRole("link", { name: "Blog" })).toBeNull();
+    expect(
+      within(publicSite).getByRole("link", { name: "Blog" }),
+    ).toHaveAttribute("href", "/blog");
+    expect(screen.queryByText("Public site")).toBeNull();
   });
 
   it("places Write a Post in Writing and Dashboard in Workspace", async () => {
     const user = userEvent.setup();
-    render(<MobileNavMenu isAuthenticated />);
+    render(<MobileNavMenu isAuthenticated surface="workspace" />);
     await user.click(
       screen.getByRole("button", { name: "Open navigation menu" }),
     );
@@ -302,12 +305,63 @@ describe("MobileNavMenu", () => {
     );
   });
 
+  it("shows only public destinations in the signed-in public drawer", async () => {
+    const user = userEvent.setup();
+    useQueryState.mockImplementation((query: unknown) =>
+      query === "getUnreadCount"
+        ? 0
+        : {
+            userId: "auth-user-1",
+            displayName: "Ada Lovelace",
+            username: "ada",
+            email: "ada@example.com",
+            avatarUrl: null,
+          },
+    );
+
+    render(<MobileNavMenu isAuthenticated />);
+    await user.click(
+      screen.getByRole("button", { name: "Open navigation menu" }),
+    );
+
+    expect(screen.getByRole("link", { name: "RESONANCE" })).toHaveAttribute(
+      "href",
+      "/blog",
+    );
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+      "href",
+      "/dashboard",
+    );
+    expect(screen.queryByRole("link", { name: "Home" })).toBeNull();
+    expect(screen.queryByRole("navigation", { name: "Reading" })).toBeNull();
+    for (const name of [
+      "Blog",
+      "Feed",
+      "Write a Post",
+      "Drafts",
+      "My Posts",
+      "Analytics",
+      "Saved",
+      "Liked",
+    ]) {
+      expect(screen.queryByRole("link", { name })).toBeNull();
+    }
+    expect(screen.getByRole("link", { name: "Settings" })).toHaveAttribute(
+      "href",
+      "/settings",
+    );
+    expect(
+      screen.getByRole("button", { name: "Sign Out" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Theme" })).toBeVisible();
+  });
+
   it("keeps the mobile drawer expanded when the desktop rail is preferred", async () => {
     const user = userEvent.setup();
     window.localStorage.setItem("resonance:workspace-sidebar", "collapsed");
 
     try {
-      render(<MobileNavMenu isAuthenticated />);
+      render(<MobileNavMenu isAuthenticated surface="workspace" />);
       await user.click(
         screen.getByRole("button", { name: "Open navigation menu" }),
       );
@@ -336,7 +390,7 @@ describe("MobileNavMenu", () => {
           },
     );
 
-    render(<MobileNavMenu isAuthenticated />);
+    render(<MobileNavMenu isAuthenticated surface="workspace" />);
     await user.click(
       screen.getByRole("button", { name: "Open navigation menu" }),
     );
@@ -344,13 +398,17 @@ describe("MobileNavMenu", () => {
     expect(
       screen.getByRole("dialog", { name: "RESONANCE" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "RESONANCE" })).toHaveAttribute(
+      "href",
+      "/dashboard",
+    );
     for (const [name, href] of [
       ["Write a Post", "/create"],
       ["Drafts", "/dashboard/drafts"],
       ["My Posts", "/dashboard/published"],
       ["Analytics", "/dashboard/analytics"],
-      ["Blog", "/blog"],
       ["Feed", "/dashboard/feed"],
+      ["Blog", "/blog"],
       ["Saved", "/dashboard/saved"],
       ["Liked", "/dashboard/liked"],
     ]) {
@@ -392,7 +450,21 @@ describe("MobileNavMenu", () => {
     const themes = screen.getByRole("group", { name: "Theme" });
     const workspace = screen.getByRole("navigation", { name: "Workspace" });
     const reading = screen.getByRole("navigation", { name: "Reading" });
+    const publicSite = screen.getByRole("navigation", { name: "Public site" });
+    const publicBlog = within(publicSite).getByRole("link", { name: "Blog" });
     const signOut = screen.getByRole("button", { name: "Sign Out" });
+    expect(publicBlog).toHaveAttribute("href", "/blog");
+    expect(publicBlog).toHaveAttribute("data-external", "true");
+    expect(reading).not.toContainElement(publicBlog);
+    expect(screen.queryByText("Public site")).toBeNull();
+    expect(
+      reading.compareDocumentPosition(publicSite) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      publicSite.compareDocumentPosition(signOut) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(
       identity.compareDocumentPosition(account) &
         Node.DOCUMENT_POSITION_FOLLOWING,
@@ -425,7 +497,7 @@ describe("MobileNavMenu", () => {
           },
     );
 
-    render(<MobileNavMenu isAuthenticated />);
+    render(<MobileNavMenu isAuthenticated surface="workspace" />);
     await user.click(
       screen.getByRole("button", { name: "Open navigation menu" }),
     );
@@ -483,14 +555,14 @@ describe("MobileNavMenu", () => {
     expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
 
-  it("closes after selecting a workspace destination", async () => {
+  it("closes after selecting a navigation destination", async () => {
     const user = userEvent.setup();
     render(<MobileNavMenu isAuthenticated />);
 
     await user.click(
       screen.getByRole("button", { name: "Open navigation menu" }),
     );
-    await user.click(screen.getByRole("link", { name: "Blog" }));
+    await user.click(screen.getByRole("link", { name: "Dashboard" }));
 
     expect(
       screen.queryByRole("dialog", { name: "RESONANCE" }),

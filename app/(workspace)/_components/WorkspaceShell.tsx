@@ -79,7 +79,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
         <div className="flex min-w-0 flex-1 flex-col">
           {!isPreview && (
             <div ref={navbarRef} className="sticky top-0 z-20 md:hidden">
-              <Navbar />
+              <Navbar surface="workspace" />
             </div>
           )}
           <main className="flex flex-1 flex-col">{children}</main>

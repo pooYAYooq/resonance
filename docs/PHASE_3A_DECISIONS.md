@@ -3,6 +3,24 @@
 This log records cross-cutting Phase 3A decisions that future slices must not
 silently reverse. Product details live in `docs/PHASE_3A.md`.
 
+## Public and workspace navigation amendment (2026-11-21)
+
+The maintainer split public reading navigation from workspace navigation. The
+public Navbar exposes Home and Blog for visitors; signed-in readers get a
+Dashboard action, while the brand opens the public Blog. Feed and Write a Post
+remain workspace destinations. The workspace brand opens `/dashboard`. Each
+mobile drawer follows its own surface: the public drawer keeps the Dashboard
+entry, account, and theme controls, while the workspace drawer keeps Writing,
+Reading, Notifications, and workspace account controls. The workspace sidebar
+and drawer divide Blog out of Reading with an external marker and no visible
+section label; Feed, Saved, and Liked remain reading destinations.
+
+This supersedes the authenticated-logo sentence in the 2026-10-07 Dashboard
+access clarification and the authenticated-logo clause of 3A-004. The anonymous
+logo behavior is unchanged. [Features](../FEATURES.md#authentication) and
+[architecture](ARCHITECTURE.md#4-why-separate-route-layouts) own current
+behavior.
+
 ## Dashboard access clarification (2026-10-07)
 
 Following the late review of merged PR #96, the maintainer explicitly approved

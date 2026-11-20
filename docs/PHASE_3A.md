@@ -118,6 +118,10 @@ Route groups do not change the approved URLs. `/feed` and
 `/profile/edit` and `/settings` remain authenticated
 site-shell surfaces, not workspace-mode pages.
 
+See the public and workspace navigation amendment (2026-11-21) in
+[the decision log](PHASE_3A_DECISIONS.md#public-and-workspace-navigation-amendment-2026-11-21)
+for the current Navbar and brand split.
+
 ### Navigation Responsibilities
 
 | Context                  | Primary destinations                                                                          | Utility behavior                                                                                     |

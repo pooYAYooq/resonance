@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Separate public and workspace navigation. The public navbar now shows Home
+  and Blog for visitors; signed-in readers get a Dashboard action, and the
+  RESONANCE brand opens the public Blog. Feed and Write a Post remain in the
+  workspace sidebar and drawer, and each mobile drawer follows its own surface.
+- The workspace sidebar and mobile drawer now divide Blog out of the Reading
+  group with an external icon and no visible section label. Feed, Saved, and
+  Liked remain Reading.
+
 ## [1.0.0] - 2026-11-19
 
 The first complete release covers authoring, reading, profiles, engagement,

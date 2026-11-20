@@ -7,6 +7,13 @@
  * prevent page content from showing through. Content is constrained to
  * `max-w-7xl` to align with the page footer grid.
  *
+ * Two surfaces share this bar:
+ * - `public` is the reading surface. Visitors get Home and Blog tabs;
+ *   signed-in readers get a Dashboard action, and the brand opens the public
+ *   Blog.
+ * - `workspace` is the mobile top bar for the authenticated workspace. It
+ *   renders no public desktop links; the drawer owns workspace navigation.
+ *
  * When authenticated, the user's avatar opens the shared account menu. The
  * unauthenticated state shows Sign up + Login links as before.
  */
@@ -20,6 +27,7 @@ import {
   type MouseEvent,
   type TransitionEvent,
 } from "react";
+import { LayoutDashboard } from "lucide-react";
 import { Button } from "../ui/button";
 import { ThemeToggle } from "./theme-toggle";
 import { useConvexAuth } from "convex/react";
@@ -27,9 +35,22 @@ import { NotificationBell } from "./NotificationBell";
 import { MobileNavMenu } from "./MobileNavMenu";
 import { AccountMenu } from "./AccountMenu";
 
-export function Navbar() {
+export type NavbarSurface = "public" | "workspace";
+
+export function Navbar({
+  surface = "public",
+}: {
+  /** Which navigation surface owns this bar. */
+  surface?: NavbarSurface;
+}) {
   const { isAuthenticated, isLoading } = useConvexAuth();
   const pathname = usePathname();
+  const isWorkspace = surface === "workspace";
+  const brandHref = isWorkspace
+    ? "/dashboard"
+    : isAuthenticated
+      ? "/blog"
+      : "/";
   const linksRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const pendingPathRef = useRef<string | null>(null);
@@ -138,44 +159,18 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto w-full px-3 sm:px-4 md:px-6 lg:px-8 flex items-center justify-between py-2.5">
         {/* Logo */}
         <div className="flex items-center gap-4 md:gap-8">
-          <Link
-            className="density-navbar-action"
-            href={isAuthenticated ? "/dashboard" : "/"}
-          >
+          <Link className="density-navbar-action" href={brandHref}>
             <h1 className="text-xl font-extrabold md:text-2xl">RESONANCE</h1>
           </Link>
 
-          {/* Navigation Links */}
-          <div
-            ref={linksRef}
-            className="relative hidden items-center gap-2 md:flex"
-          >
-            {!isLoading &&
-              (isAuthenticated ? (
-                <>
-                  <Link
-                    className="site-nav-link"
-                    onClick={handleNavClick}
-                    href="/blog"
-                    aria-current={pathname === "/blog" ? "page" : undefined}
-                  >
-                    Blog
-                  </Link>
-                  <Link
-                    className="site-nav-link"
-                    onClick={handleNavClick}
-                    href="/dashboard/feed"
-                    aria-current={
-                      pathname === "/dashboard/feed" ? "page" : undefined
-                    }
-                  >
-                    Feed
-                  </Link>
-                  <Button asChild className="density-navbar-action">
-                    <Link href="/create">Write a Post</Link>
-                  </Button>
-                </>
-              ) : (
+          {/* Public reading tabs. The animated indicator never crosses into
+              the workspace, so signed-in navigation uses a separate action. */}
+          {!isWorkspace && !isAuthenticated && (
+            <div
+              ref={linksRef}
+              className="relative hidden items-center gap-2 md:flex"
+            >
+              {!isLoading && (
                 <>
                   <Link
                     className="site-nav-link"
@@ -194,15 +189,24 @@ export function Navbar() {
                     Blog
                   </Link>
                 </>
-              ))}
-            <span
-              ref={indicatorRef}
-              className="site-nav-indicator"
-              onTransitionEnd={handleIndicatorTransitionEnd}
-              data-site-nav-indicator
-              aria-hidden="true"
-            />
-          </div>
+              )}
+              <span
+                ref={indicatorRef}
+                className="site-nav-indicator"
+                onTransitionEnd={handleIndicatorTransitionEnd}
+                data-site-nav-indicator
+                aria-hidden="true"
+              />
+            </div>
+          )}
+          {!isWorkspace && isAuthenticated && !isLoading && (
+            <Button asChild variant="ghost" className="max-md:hidden">
+              <Link href="/dashboard">
+                <LayoutDashboard className="size-4" aria-hidden="true" />
+                Dashboard
+              </Link>
+            </Button>
+          )}
         </div>
 
         {/* Auth Buttons */}
@@ -222,7 +226,10 @@ export function Navbar() {
               className="size-[44px] shrink-0 md:hidden"
             />
           ) : (
-            <MobileNavMenu isAuthenticated={isAuthenticated} />
+            <MobileNavMenu
+              isAuthenticated={isAuthenticated}
+              surface={surface}
+            />
           )}
           <div className="hidden items-center gap-2 md:flex">
             {isLoading ? null : isAuthenticated ? (

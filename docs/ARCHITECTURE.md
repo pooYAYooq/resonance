@@ -44,7 +44,7 @@ resonance/
 │   ├── globals.css
 │   ├── fonts/                  # JetBrainsMono Nerd Font Propo WOFF2 + OFL text
 │   ├── (workspace)/            # Authenticated author workspace; no global Footer
-│   │   ├── layout.tsx          # WorkspaceShell auth boundary: sidebar at md+, site Navbar below md
+│   │   ├── layout.tsx          # WorkspaceShell auth boundary: sidebar at md+, workspace Navbar below md
 │   │   ├── _components/WorkspaceLoading.tsx # Shared workspace loading placeholders
 │   │   ├── create/
 │   │   │   ├── layout.tsx      # Metadata-only child layout.
@@ -246,8 +246,8 @@ resonance/
 │       │                       # with a recoverable retry banner on failure
 │       ├── WelcomeDialog.tsx    # Dashboard-scoped one-time welcome; account-persisted dismissal
 │       ├── PostViewTracker.tsx  # Non-visual signed-in post-detail view recorder
-│       ├── Navbar.tsx           # Top nav. Dashboard actions and account dropdown.
-│       ├── MobileNavMenu.tsx    # Mobile drawer and shared AppNavigation for the workspace sidebar.
+│       ├── Navbar.tsx           # Public reading nav and workspace mobile bar; account dropdown.
+│       ├── MobileNavMenu.tsx    # Surface-aware mobile drawer and shared AppNavigation.
 │       ├── NotificationBell.tsx  # Auth-only self-subscribing bell with unread badge;
 │       │                          # opens a Radix Sheet containing NotificationsList.
 │       │                          # Visible beside the mobile hamburger as well.
@@ -666,8 +666,9 @@ app/
 │
 ├── (workspace)/
 │   └── layout.tsx      WorkspaceShell owns the auth boundary and renders
-│                       the sidebar at md+ and the site Navbar below md around
-│                       /dashboard/*, /create, /settings and /profile/edit, without a site Footer.
+│                       the sidebar at md+ and the workspace Navbar below md
+│                       around /dashboard/*, /create, /settings and /profile/edit,
+│                       without a site Footer.
 │                       Review temporarily replaces both navigation surfaces.
 │
 └── auth/
@@ -1370,12 +1371,17 @@ everything (posts, users, sessions) lives in one place. Fewer moving parts.
 Marketing Home and reader routes share a persistent public `SiteShell` and
 select marketing and compact footer variants in child layouts. Public pathname
 changes focus a destination or main fallback; query and fragment changes retain
-their own focus behavior. `(workspace)` owns
+their own focus behavior. The public Navbar exposes Home and Blog for visitors.
+Signed-in readers get a Dashboard action, while the public brand opens the Blog.
+The workspace brand opens the Dashboard. The workspace sidebar and drawer divide
+Blog out of Reading with an external marker and no visible section label; Feed,
+Saved, and Liked remain reading destinations.
+`(workspace)` owns
 Create and Dashboard under `WorkspaceShell`, which supplies the authenticated
-workspace sidebar at 768px and above and the site Navbar below 768px, without a
-site Footer. `AppNavigation` in `MobileNavMenu.tsx` supplies shared drawer and
-sidebar content; `WorkspacePreviewContext.tsx` suppresses both navigation
-surfaces while Review owns the page.
+workspace sidebar at 768px and above and the workspace-variant Navbar below
+768px, without a site Footer. `AppNavigation` in `MobileNavMenu.tsx` supplies
+surface-aware drawer and sidebar content; `WorkspacePreviewContext.tsx`
+suppresses both navigation surfaces while Review owns the page.
 The shell measures the mobile Navbar wrapper with `ResizeObserver` and exposes
 `--workspace-navbar-height` to the editing toolbar. The toolbar uses that sticky
 offset below 768px and resets to zero on desktop; the Preview toolbar also uses

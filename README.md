@@ -127,7 +127,7 @@ pnpm lint && pnpm typecheck && pnpm test:ci && pnpm test:component && pnpm build
 ```text
 app/
   fonts/                      # JetBrainsMono Nerd Font Propo WOFF2, OFL license, provenance
-  (workspace)/                # Authenticated workspace: sidebar at md+, site Navbar below md; no Footer
+  (workspace)/                # Authenticated workspace: sidebar at md+, workspace Navbar below md; no Footer
     layout.tsx                # WorkspaceShell auth boundary and responsive navigation chrome
     _components/WorkspaceLoading.tsx # Accessible row, card, and metric loading placeholders
     create/
