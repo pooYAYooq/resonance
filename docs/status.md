@@ -14,13 +14,18 @@ worktree inventory are part of this release. Capability acceptance is
 summarized in [the acceptance matrix](../FEATURES.md#acceptance), and accepted
 verification limits remain in [known limitations](KNOWN_LIMITATIONS.md).
 
+A portfolio demo deployment is live at
+[https://resonance-sand-phi.vercel.app/](https://resonance-sand-phi.vercel.app/).
+The demo community uses three fictional profiles and six sample posts. The
+public site shell and the README both state that the community content is
+fictional sample data.
+
 ## Next action
 
 No v1.0 work remains. Public-content moderation, reporting, and publication
 policy are the first post-v1.0 priority; the remaining uncommitted scope is in
-[the roadmap](../ROADMAP.md#post-10-not-committed). Resonance v1.0 is a
-portfolio milestone, not a deployment, so a production rollout would need its
-own plan.
+[the roadmap](../ROADMAP.md#post-10-not-committed). The demo deployment is a
+portfolio showcase, not a public launch.
 
 ## Blockers and constraints
 
@@ -35,8 +40,9 @@ own plan.
   retained test posts are described in [notifications evidence](NOTIFICATIONS_EVIDENCE.md).
   Browser checks delete only what they create unless the maintainer explicitly
   asks to retain fixtures.
-- The app is not deployed; v1.0 is a portfolio milestone, so development data
-  is disposable. A production migration would need its own rollout plan.
+- The public demo is a portfolio showcase, not a public launch. Its profiles,
+  posts, comments, and interactions are fictional sample data, and
+  public-content moderation and reporting remain post-v1.0.
 
 ## Read when relevant
 

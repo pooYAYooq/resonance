@@ -22,12 +22,15 @@ describe("public layouts", () => {
     );
     const navbar = screen.getByText("Navbar");
     expect(screen.getByText("marketing footer")).toBeInTheDocument();
+    const notice = screen.getByText(/fictional sample content/i);
+    expect(notice).toBeInTheDocument();
     rerender(
       <PublicLayout>
         <SiteLayout>Blog</SiteLayout>
       </PublicLayout>,
     );
     expect(screen.getByText("Navbar")).toBe(navbar);
+    expect(screen.getByText(/fictional sample content/i)).toBe(notice);
     expect(screen.getAllByRole("navigation")).toHaveLength(1);
     expect(screen.getByText("compact footer")).toBeInTheDocument();
     const entry = container.querySelector("[data-page-entry]");

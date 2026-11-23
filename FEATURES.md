@@ -656,6 +656,8 @@
   below 40rem and scrolls horizontally at wider widths
 - Home and public reader routes share a persistent Navbar; route changes focus
   the destination while query and fragment interactions retain their own focus.
+- Public reader routes carry a persistent notice that the live demo's profiles,
+  posts, comments, and interactions are fictional sample content.
 - Compact sticky navbar with a 20px mobile wordmark and 24px from `md`, while
   keeping the 44px mobile menu and 32px account avatar comfortable; the menu
   space is reserved during auth loading so the navbar does not shift

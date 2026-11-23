@@ -5,6 +5,16 @@
 
 ---
 
+## Live demo
+
+Live demo: [https://resonance-sand-phi.vercel.app/](https://resonance-sand-phi.vercel.app/).
+The community content is fictional sample data for demonstration. The demo
+community uses three fictional profiles, six sample posts, and their
+interactions to show the product working; they are not real people or real
+writing.
+
+---
+
 ## Features
 
 | Feature              | Description                                                                                                                                                                                |
