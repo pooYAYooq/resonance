@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Public reader routes now carry a persistent notice that the live demo's
+  profiles, posts, comments, and interactions are fictional sample content.
 - Separate public and workspace navigation. The public navbar now shows Home
   and Blog for visitors; signed-in readers get a Dashboard action, and the
   RESONANCE brand opens the public Blog. Feed and Write a Post remain in the
