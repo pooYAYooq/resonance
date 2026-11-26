@@ -676,7 +676,8 @@
   and layouts. The landing preview surface uses a tighter 2px radius
 - `EmptyState` and `SectionHeading` primitives; `FooterCTA` remains limited to
   the legacy footer variant and is not rendered by the workspace shell
-- Dark/light/system theme toggle; toast notifications (Sonner)
+- The navbar theme menu preserves reading position when switching between dark, light, and system appearance.
+- Toast notifications (Sonner)
 - Accessibility verification across the five v1.0 journeys: keyboard, focus,
   names, and mobile navigation checked in both themes at the tiered widths on
   Chromium, with fixes, owner handoffs, and limitations recorded in
