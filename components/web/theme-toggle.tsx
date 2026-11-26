@@ -15,10 +15,19 @@ import {
 export function ThemeToggle() {
   const { setTheme } = useTheme();
 
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const selectedTheme = React.useRef(false);
+
+  function selectTheme(theme: string) {
+    selectedTheme.current = true;
+    setTheme(theme);
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
+          ref={triggerRef}
           variant="outline"
           size="icon"
           className="density-navbar-bell bg-transparent dark:bg-transparent"
@@ -28,14 +37,23 @@ export function ThemeToggle() {
           <span className="sr-only">Toggle theme</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="density-menu">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
+      <DropdownMenuContent
+        align="end"
+        className="density-menu"
+        onCloseAutoFocus={(event) => {
+          if (!selectedTheme.current) return;
+          selectedTheme.current = false;
+          event.preventDefault();
+          triggerRef.current?.focus({ preventScroll: true });
+        }}
+      >
+        <DropdownMenuItem onSelect={() => selectTheme("light")}>
           Light
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
+        <DropdownMenuItem onSelect={() => selectTheme("dark")}>
           Dark
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
+        <DropdownMenuItem onSelect={() => selectTheme("system")}>
           System
         </DropdownMenuItem>
       </DropdownMenuContent>

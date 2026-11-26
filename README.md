@@ -388,6 +388,10 @@ content.
 | Convex | `pnpm test:ci`        | Edge    | Functions, queries, mutations |
 | UI     | `pnpm test:component` | jsdom   | React components, forms       |
 
+For the theme scroll regression, install Chromium with
+`pnpm exec playwright install chromium`, start the app with `pnpm dev`, and run
+`pnpm exec playwright test tests/browser/theme-scroll.spec.ts --workers=1`.
+
 ---
 
 ## Contributing
