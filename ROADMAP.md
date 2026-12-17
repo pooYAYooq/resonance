@@ -280,14 +280,20 @@ the release PR, which records the full automated check sequence on the release
 revision. The repository held no additional worktrees or unmerged task branches
 for cleanup.
 
+## Active post-1.0 work
+
+- In progress. Shared local image cropping and custom profile photos precede
+  moderation. See [verification gaps](docs/KNOWN_LIMITATIONS.md#custom-profile-photos).
+  Cover and inline image integrations remain separate.
+
 ## Post-1.0, not committed
 
 Each item keeps its original condition or note.
 
 ### Phase 3 Platform
 
-- Public-content moderation, reporting, and publication policy. First post-v1.0
-  priority.
+- Public-content moderation, reporting, and publication policy. Follows custom
+  profile photos.
 - Admin role and broader platform administration. Later, High.
 - AI features. Later, High.
 - Subscriptions and tipping. Later, High.
@@ -312,7 +318,7 @@ V1-16 and V1-23. Optional enhancements:
 - Hot ranking formula and time window.
 - Server autosave, unpublish, revision history, and detailed Create/Edit composition.
   Silent local recovery is implemented instead.
-- Avatar upload, custom storage, and new public identity fields.
+- New public identity fields.
 - Follower/following directories, activity feeds, recommendation infrastructure,
   semantic/AI search, and broader analytics or notification infrastructure.
 
@@ -335,7 +341,6 @@ Other uncommitted work:
 - Optional `EmptyState` rollout audit for comments and remaining search/pagination
   states. Profiles, Discover, feed, liked, saved, notifications, drafts, and
   published lists already use it. Separate from required V1-22 page-state work.
-- Custom avatar upload with `avatarStorageId`; provider/DiceBear avatars already work.
 - SEO phase 2: JSON-LD, `sitemap.xml`, and `robots.ts`.
 - Content-shaped skeletons for `/blog` and comments.
 

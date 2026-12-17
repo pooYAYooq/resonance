@@ -3,6 +3,15 @@
 This log records cross-cutting Phase 3A decisions that future slices must not
 silently reverse. Product details live in `docs/PHASE_3A.md`.
 
+## Custom profile photos
+
+Reopen the avatar deferral in 3A-015 ahead of moderation. Save a single
+cropped photo with profile identity, retaining provider synchronization for
+removal. Keep an optimized uncropped copy and framing private to the owner
+so later edits can zoom back out. Only the final crop is public. The original
+file stays local. Cover and inline cropping have separate
+acceptance boundaries.
+
 ## Public and workspace navigation amendment (2026-11-21)
 
 The maintainer split public reading navigation from workspace navigation. The

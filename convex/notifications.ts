@@ -1,3 +1,4 @@
+import { avatarUrl } from "./avatars";
 /**
  * Convex queries and mutations for the notifications list, per-row
  * read, and mark-all-read flow.
@@ -242,7 +243,21 @@ export const getNotifications = query({
         ],
       ),
     );
-    const actorById = new Map<string, Doc<"users"> | null>(actorDocs);
+    const actorById = new Map(
+      await Promise.all(
+        actorDocs.map(
+          async ([id, user]) =>
+            [
+              id,
+              user && {
+                displayName: user.displayName,
+                username: user.username,
+                avatarUrl: await avatarUrl(ctx, user),
+              },
+            ] as const,
+        ),
+      ),
+    );
 
     const rows = await Promise.all(
       result.page.map(async (notification) => {

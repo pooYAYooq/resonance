@@ -1,3 +1,4 @@
+import { avatarUrl } from "./avatars";
 /**
  * Convex query and mutation for blog post comments.
  *
@@ -139,7 +140,7 @@ async function enrichComments(
         authorName: user?.displayName?.trim() || "Unknown",
         likeCount: comment.likeCount,
         authorUsername: usernames.get(comment.authorId) ?? null,
-        authorAvatarUrl: user?.avatarUrl ?? null,
+        authorAvatarUrl: await avatarUrl(ctx, user),
         isLiked,
         isPostAuthor: comment.authorId === postAuthorId,
       };

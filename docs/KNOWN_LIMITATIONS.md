@@ -5,6 +5,39 @@ priorities belong in [ROADMAP.md](../ROADMAP.md). Remove or revise entries when
 evidence resolves them. The previous detailed delivery history remains in
 [the PR #103 revision](https://github.com/pooYAYooq/resonance/blob/d2d5fed/docs/status.md).
 
+## Custom profile photos
+
+A local Chromium fixture verified rotated and mirrored JPEG orientation,
+transparent PNG and WebP input, keyboard movement, zoom, off-centre cropping
+without upscaling and square WebP export. At 375 × 667 the dialog fit in both themes and
+Escape restored focus. Cancelling during delayed encoding ignored the result.
+Corrupt input and failed encoding surfaced errors.
+
+An isolated development account verified authenticated upload, editing before
+save, cancellation, saving, page reload, reopening a 1400 px source at 1.1×,
+zooming back to 1×, saving again and removal. The development deployment ran
+Sharp successfully. The fixture was removed.
+
+The Edit Profile action menu was checked in Chromium in both themes. With a
+12 px scrollbar gutter the sheet switched to a side menu between 579 and
+580 px. The menu opened left at 800 px and right at 1280 px. Live resizing,
+the 505 × 665 reference size, a 375 px mobile viewport, keyboard navigation,
+Escape, Cancel, focus return, file selection and reopening the cropper were
+checked. The switch depends on available space, including sidebar layout.
+
+Firefox 162 verified upload, sign-out and sign-in, restored zoom and orientation,
+Escape focus return and removal on the development deployment. Interrupting
+the upload WebSocket before delivery preserved the local preview. After retry,
+a signed-out reader saw a 512 × 512 crop on the public author page. During a
+concurrent save in Firefox, Chromium retained its unconfirmed selection,
+blocked saving after confirmation and offered reload. Repeat these checks
+after changes to crop state, authentication, revision handling or focus.
+
+Older crop-only photos require replacement to recover missing pixels. The
+optimized source can have less detail than the original. Physical touch
+devices, real screen readers and rendering across all secondary surfaces
+such as comments and notifications still need browser verification.
+
 ## Accessibility and responsive behavior
 
 - Comment conversations have automated and managed Chromium coverage, plus

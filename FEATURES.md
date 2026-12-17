@@ -523,6 +523,16 @@
 
 ### Profiles & Settings
 
+- Select the centred photo or pencil in Edit Profile to upload a still JPEG,
+  PNG or WebP up to 10 MiB and 32 megapixels. Custom photos offer Edit,
+  Replace and Remove. Actions open beside the avatar, preferring the right.
+  When neither side fits, a bottom sheet offers the same actions and Cancel.
+  Edit restores the previous framing from a private,
+  optimized copy, including before saving. Only the square crop is public.
+  Cancel preserves the previous selection. Save commits the photo with profile
+  details. A conflict keeps the local selection until reload. Removal restores
+  the provider image or a generated avatar, with initials as a fallback.
+
 - Public author page at `/u/<username>`: a hero band with static harmonic-wave
   artwork carrying the country and join date above the display name, an
   introduction, the fixed secure social links, follower/following counts as

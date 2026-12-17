@@ -668,3 +668,32 @@ describe("pending upload functions", () => {
     vi.useRealTimers();
   });
 });
+
+it("rejects a claimed avatar as post media without destroying the photo", async () => {
+  const t = convexTest(schema, modules);
+  const identity = await createAuthenticatedTestUser(t, "avatar@example.com");
+  const own = t.withIdentity(identity);
+  const { sessionId } = await own.mutation(
+    api.pendingUploads.createPendingUpload,
+    {},
+  );
+  const storageId = await t.run((ctx) =>
+    storeTestImage(
+      ctx,
+      new Blob([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])], {
+        type: "image/png",
+      }),
+    ),
+  );
+  await t.mutation(internal.avatars.register, {
+    storageId,
+    owner: identity.subject,
+  });
+  await expect(
+    own.action(api.pendingUploads.finalizePendingUpload, {
+      sessionId,
+      storageId,
+    }),
+  ).resolves.toEqual({ accepted: false });
+  expect(await t.run((ctx) => ctx.storage.getUrl(storageId))).toBeTruthy();
+});

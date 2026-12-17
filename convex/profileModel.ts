@@ -3,6 +3,7 @@
  * revision-checked identity write helper. This module registers no public
  * functions; `convex/profiles.ts` exposes the API.
  */
+import { changeAvatar } from "./avatars";
 import { ConvexError, v } from "convex/values";
 import type { PaginationOptions } from "convex/server";
 import { internal } from "./_generated/api";
@@ -108,6 +109,7 @@ export async function saveIdentity(
   user: Doc<"users">,
   expectedRevision: number,
   identity: IdentityInput,
+  avatar?: Id<"avatarClaims"> | null,
 ): Promise<RevisionSave> {
   assertExpectedRevision(expectedRevision);
   const revision = user.identityRevision ?? 0;
@@ -122,6 +124,7 @@ export async function saveIdentity(
       message: normalized.message,
     });
   }
+  if (avatar !== undefined) await changeAvatar(ctx, user, avatar);
   const value = normalized.value;
   const hasSocials = Object.keys(value.socialProfiles).length > 0;
 

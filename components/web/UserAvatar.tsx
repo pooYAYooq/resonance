@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { hashUserId } from "@/lib/avatar";
 
@@ -60,11 +61,20 @@ export function UserAvatar({
   const seed = hashUserId(userId);
 
   const diceBearUrl = `https://api.dicebear.com/9.x/thumbs/svg?seed=${encodeURIComponent(seed)}&scale=90`;
-  const imageSrc = avatarUrl ?? diceBearUrl;
+  const [failed, setFailed] = useState<string>();
+  const imageSrc = avatarUrl && avatarUrl !== failed ? avatarUrl : diceBearUrl;
 
   return (
     <Avatar className={className}>
-      <AvatarImage src={imageSrc} alt={`${displayName} avatar`} />
+      <AvatarImage
+        key={imageSrc}
+        onLoadingStatusChange={(status) => {
+          if (status === "error" && imageSrc !== diceBearUrl)
+            setFailed(imageSrc);
+        }}
+        src={imageSrc}
+        alt={`${displayName} avatar`}
+      />
       <AvatarFallback className="font-extrabold text-foreground">
         {initials}
       </AvatarFallback>

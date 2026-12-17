@@ -149,6 +149,7 @@ reopening deferrals, and small verifiable changes.
 - Write clear, human-sounding commit and PR messages. PR descriptions include
   what changed, why, verification with actual results, relevant links, and any
   limitations or approved deferrals. Omit empty boilerplate sections.
+- End every PR description with the standalone final line `@codex review`.
 - PR titles must describe the actual product, system, documentation, or engineering outcome.
 - Do not include roadmap or planning identifiers such as phase, step, task, or slice numbers in PR titles.
 - Completion of the PR checklist does not authorize staging, committing, pushing, or opening a PR. Follow the repository's human approval gates for each Git action.

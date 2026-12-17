@@ -1,3 +1,4 @@
+import { avatarOwned } from "./avatars";
 import { v, ConvexError } from "convex/values";
 import { internalMutation, type MutationCtx } from "./_generated/server";
 import { internal } from "./_generated/api";
@@ -47,6 +48,7 @@ async function deleteStorageIfUnclaimed(
   retainedStorageIds?: Set<string>,
 ): Promise<void> {
   if (storageId === undefined || retainedStorageIds?.has(storageId)) return;
+  if (await avatarOwned(ctx, storageId)) return;
   if (await hasActiveSessionMediaClaim(ctx, storageId)) return;
   const claims = await ctx.db
     .query("pendingUploads")

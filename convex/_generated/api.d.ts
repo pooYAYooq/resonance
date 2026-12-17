@@ -11,6 +11,9 @@
 import type * as accountProvisioning from "../accountProvisioning.js";
 import type * as analytics from "../analytics.js";
 import type * as auth from "../auth.js";
+import type * as avatarSource from "../avatarSource.js";
+import type * as avatarUpload from "../avatarUpload.js";
+import type * as avatars from "../avatars.js";
 import type * as bookmarks from "../bookmarks.js";
 import type * as commentOrder from "../commentOrder.js";
 import type * as comments from "../comments.js";
@@ -53,6 +56,9 @@ declare const fullApi: ApiFromModules<{
   accountProvisioning: typeof accountProvisioning;
   analytics: typeof analytics;
   auth: typeof auth;
+  avatarSource: typeof avatarSource;
+  avatarUpload: typeof avatarUpload;
+  avatars: typeof avatars;
   bookmarks: typeof bookmarks;
   commentOrder: typeof commentOrder;
   comments: typeof comments;

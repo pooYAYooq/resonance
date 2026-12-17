@@ -189,10 +189,13 @@ export default function EditProfileRoute() {
           data-testid="settings-form"
         >
           <ProfileIdentityForm
+            username={editorProfile.username}
             key={editorProfile.userId}
             userId={editorProfile.userId}
             email={editorProfile.email}
             avatarUrl={editorProfile.avatarUrl}
+            hasCustomAvatar={editorProfile.hasCustomAvatar}
+            providerAvatarUrl={editorProfile.providerAvatarUrl}
             initialIdentity={editorProfile.identity}
             revision={editorProfile.identityRevision}
             saveRequest={saveRequest}

@@ -4,7 +4,7 @@ import { register } from "@convex-dev/better-auth/test";
 import { register as registerRateLimiter } from "@convex-dev/rate-limiter/test";
 import { convexTest } from "convex-test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { api, components } from "./_generated/api";
+import { api, components, internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import schema from "./schema";
 import { storeTestImage } from "./testUtils/storage";
@@ -22,6 +22,12 @@ async function createAuthIdentity(
 ) {
   register(t);
   registerRateLimiter(t);
+  return addAuthIdentity(t, options);
+}
+async function addAuthIdentity(
+  t: ReturnType<typeof convexTest>,
+  options: { name: string; email: string; createdAt?: number; image?: string },
+) {
   const now = Date.now();
   return await t.run(async (ctx) => {
     const user = await ctx.runMutation(components.betterAuth.adapter.create, {
@@ -1260,4 +1266,163 @@ describe("profiles API edge coverage", () => {
       }),
     ).rejects.toMatchObject({ data: { field: "displayName" } });
   });
+});
+
+describe("custom profile photos", () => {
+  it("keeps the current photo on conflicts, consumes a replacement once and restores the provider on removal", async () => {
+    const t = convexTest(schema, modules);
+    const identity = await createAuthIdentity(t, {
+      name: "Ada",
+      email: "photo@example.com",
+      image: "https://example.org/provider.png",
+    });
+    const own = t.withIdentity(identity);
+    await own.mutation(api.users.syncUser, {});
+    const before = await own.query(api.profiles.getEditorProfile, {});
+    const save = (
+      avatar: Id<"avatarClaims"> | null,
+      revision = before!.identityRevision,
+    ) =>
+      own.mutation(api.profiles.updateIdentity, {
+        expectedRevision: revision,
+        avatar,
+        identity: identityInput(),
+      });
+    const claim = async (owner: string) => {
+      const storageId = await t.run((ctx) => storeTestImage(ctx));
+      const id = await t.mutation(internal.avatars.register, {
+        owner,
+        storageId,
+      });
+      return { id, storageId };
+    };
+    const foreign = await claim("someone else");
+    await expect(save(foreign.id)).rejects.toThrow(/unavailable/);
+    // A two-pixel square WebP exercises the actual authenticated upload.
+    const bytes = Uint8Array.from(
+      atob(
+        "UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoCAAIAAUAmJaACdLoB+AADsAD+8ut//NgVzXPv9//S4P0uD9Lg/9KQAAA=",
+      ),
+      (c) => c.charCodeAt(0),
+    ).buffer;
+    const source = {
+      bytes,
+      type: "image/webp",
+      framing: { x: 10, y: 10, width: 80, height: 80 },
+    };
+    const id = await own.action(api.avatarUpload.upload, { bytes, source });
+    const edit = (expectedRevision: number) =>
+      own.query(api.profiles.getAvatarSource, { expectedRevision });
+    expect(await edit(0)).toBeNull();
+    const first = {
+      id,
+      storageId: (await t.run((ctx) => ctx.db.get(id)))!.storageId,
+    };
+    await expect(save(first.id)).resolves.toMatchObject({ kind: "saved" });
+    expect(await edit(1)).toEqual(source);
+    await expect(edit(0)).rejects.toThrow(/Reload/);
+    await expect(
+      t.query(api.profiles.getAvatarSource, { expectedRevision: 1 }),
+    ).rejects.toThrow(/Unauthorized/);
+    const other = t.withIdentity(
+      await addAuthIdentity(t, {
+        name: "Other",
+        email: "other-photo@example.com",
+      }),
+    );
+    await other.mutation(api.users.syncUser, {});
+    await other.mutation(api.profiles.updateIdentity, {
+      expectedRevision: 0,
+      identity: identityInput({ displayName: "Other" }),
+    });
+    expect(
+      await other.query(api.profiles.getAvatarSource, { expectedRevision: 1 }),
+    ).toBeNull();
+    expect(
+      await other.query(api.profiles.getPublicIdentity, {
+        userId: identity.subject,
+      }),
+    ).not.toHaveProperty("source");
+    const read = () =>
+      t.query(api.profiles.getPublicIdentity, { userId: identity.subject });
+    const profile = await read();
+    const current = await own.query(api.users.getCurrentUser, {});
+    await t.run((ctx) =>
+      ctx.db.patch(current!._id, { avatarUrl: "https://example.org/old.png" }),
+    );
+    await own.mutation(api.users.syncUser, {});
+    expect(await own.query(api.profiles.getEditorProfile, {})).toMatchObject({
+      identityRevision: before!.identityRevision + 1,
+      avatarUrl: profile?.avatarUrl,
+      providerAvatarUrl: before?.avatarUrl,
+    });
+    expect(profile?.avatarUrl).toEqual(
+      await t.run((ctx) => ctx.storage.getUrl(first.storageId)),
+    );
+    expect(profile).not.toHaveProperty("avatarStorageId");
+    expect(await own.query(api.users.getCurrentUser, {})).not.toHaveProperty(
+      "avatarStorageId",
+    );
+    const second = await claim(identity.subject);
+    await expect(save(second.id)).resolves.toEqual({ kind: "conflict" });
+    expect((await read())?.avatarUrl).toBe(profile?.avatarUrl);
+    const next = before!.identityRevision + 1;
+    await expect(save(first.id, next)).rejects.toThrow(/unavailable/);
+    expect(await edit(next)).toEqual(source);
+    await save(second.id, next);
+    // A cropped-only replacement cannot reconstruct the discarded pixels.
+    expect(await edit(next + 1)).toBeNull();
+    expect(
+      await t.run((ctx) => ctx.db.query("avatarSources").first()),
+    ).toBeNull();
+    expect(
+      await t.run((ctx) => ctx.storage.getUrl(first.storageId)),
+    ).toBeNull();
+    await save(null, next + 1);
+    expect((await read())?.avatarUrl).toBe(before?.avatarUrl);
+    expect(
+      await t.run((ctx) => ctx.storage.getUrl(second.storageId)),
+    ).toBeNull();
+  });
+  it("rejects expired claims and reclaims abandoned photos idempotently", async () => {
+    const t = convexTest(schema, modules);
+    const identity = await createAuthIdentity(t, {
+      name: "Ada",
+      email: "expired@example.com",
+    });
+    const own = t.withIdentity(identity);
+    await own.mutation(api.users.syncUser, {});
+    const storageId = await t.run((ctx) => storeTestImage(ctx));
+    const id = await t.mutation(internal.avatars.register, {
+      owner: identity.subject,
+      storageId,
+      source: {
+        bytes: new ArrayBuffer(1),
+        type: "image/png",
+        framing: { x: 0, y: 0, width: 100, height: 100 },
+      },
+    });
+    await t.run((ctx) => ctx.db.patch(id, { expiresAt: Date.now() - 1 }));
+    await expect(
+      own.mutation(api.profiles.updateIdentity, {
+        expectedRevision: 0,
+        identity: identityInput(),
+        avatar: id,
+      }),
+    ).rejects.toThrow(/unavailable/);
+    await t.mutation(internal.avatars.expire, { id });
+    await t.mutation(internal.avatars.expire, { id });
+    expect(await t.run((ctx) => ctx.storage.getUrl(storageId))).toBeNull();
+    expect(
+      await t.run((ctx) => ctx.db.query("avatarSources").first()),
+    ).toBeNull();
+  });
+});
+
+it("requires authentication before accepting avatar bytes", async () => {
+  const t = convexTest(schema, modules);
+  register(t);
+  await expect(
+    t.action(api.avatarUpload.upload, { bytes: new ArrayBuffer(1) }),
+  ).rejects.toThrow("Unauthorized");
 });

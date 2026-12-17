@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Authors can crop, reframe, replace and remove their profile photo. Only the
+  confirmed crop is public.
+
 ### Changed
 
 - Public reader routes now carry a persistent notice that the live demo's

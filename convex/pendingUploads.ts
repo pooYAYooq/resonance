@@ -1,3 +1,4 @@
+import { avatarOwned } from "./avatars";
 import { internal } from "./_generated/api";
 import {
   action,
@@ -31,6 +32,7 @@ async function deleteStorageIfUnclaimed(
   storageId: Id<"_storage"> | undefined,
 ): Promise<void> {
   if (storageId === undefined) return;
+  if (await avatarOwned(ctx, storageId)) return;
   if (await hasActiveSessionMediaClaim(ctx, storageId)) return;
   const claims = await ctx.db
     .query("pendingUploads")
@@ -97,6 +99,7 @@ const getStorageObjectForSession = async (
   createdAt: number,
   now: number,
 ) => {
+  if (await avatarOwned(ctx, storageId)) return null;
   const metadata = await ctx.db.system.get("_storage", storageId);
   return metadata &&
     metadata._creationTime >= createdAt &&

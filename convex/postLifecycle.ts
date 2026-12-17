@@ -1,3 +1,4 @@
+import { avatarOwned } from "./avatars";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { ConvexError, getDocumentSize, type Value } from "convex/values";
@@ -216,6 +217,8 @@ export async function validateDraftUploadClaims(
   for (const storageId of storageIds) {
     if (seen.has(storageId)) continue;
     seen.add(storageId);
+    if (await avatarOwned(ctx, storageId))
+      throw new ConvexError("Invalid post media");
 
     const claims = await ctx.db
       .query("pendingUploads")
@@ -269,6 +272,8 @@ export async function validatePublishedEditUploadClaims(
   for (const storageId of submittedStorageIds) {
     if (existing.has(storageId) || seen.has(storageId)) continue;
     seen.add(storageId);
+    if (await avatarOwned(ctx, storageId))
+      throw new ConvexError("Invalid post media");
 
     const claims = await ctx.db
       .query("pendingUploads")

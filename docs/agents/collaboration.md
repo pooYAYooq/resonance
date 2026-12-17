@@ -32,3 +32,18 @@ The maintainer works solo and wants a teammate, not a yes-machine.
   just outcomes.
 - When you were wrong, say so plainly and correct it; no long apologies.
 - Report evidence, not enthusiasm: actual command results, failures included.
+
+## Behaviour-focused testing
+
+Write automated tests for meaningful behaviour, security boundaries, data
+integrity and regressions. Prefer observable outcomes over implementation
+details. A new test should protect a specific failure that would matter to a
+user or maintainer.
+
+Avoid tests whose primary purpose is to assert static copy, styling classes,
+component structure or third-party implementation details. Use browser
+verification for visual quality, responsive layouts, real browser APIs and
+interactions that test environments cannot faithfully reproduce.
+
+Keep the existing CI checks green and record acceptance gaps honestly. Test
+count and coverage percentage alone do not establish confidence.

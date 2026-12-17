@@ -60,6 +60,8 @@ vi.mock("convex/react", () => ({
     }
     return queryArgsMock(args);
   },
+  useConvex: () => ({}),
+  useAction: () => vi.fn(),
   useMutation: (mutation: unknown) =>
     mutation === "updateSelection" ? updateSelectionMock : updateIdentityMock,
   usePaginatedQuery: () => ({
@@ -72,6 +74,7 @@ vi.mock("convex/react", () => ({
 
 vi.mock("@/convex/_generated/api", () => ({
   api: {
+    avatarUpload: { upload: "upload" },
     profiles: {
       getEditorProfile: "getEditorProfile",
       updateIdentity: "updateIdentity",

@@ -1,3 +1,5 @@
+import { sourceValidator } from "./avatarSource";
+import { avatarUrl } from "./avatars";
 /**
  * Public author identity APIs.
  *
@@ -60,6 +62,8 @@ const editorProfileValidator = v.object({
   }),
   email: v.union(v.string(), v.null()),
   avatarUrl: v.union(v.string(), v.null()),
+  hasCustomAvatar: v.boolean(),
+  providerAvatarUrl: v.union(v.string(), v.null()),
   identity: identityInputValidator,
   joinedAt: v.union(v.number(), v.null()),
   identityRevision: v.number(),
@@ -79,7 +83,7 @@ export const getPublicIdentity = query({
       displayName: user.displayName,
       username: user.username ?? null,
       bio: user.bio ?? null,
-      avatarUrl: user.avatarUrl ?? null,
+      avatarUrl: await avatarUrl(ctx, user),
       countryCode: user.countryCode ?? null,
       socialProfiles: user.socialProfiles ?? {},
       joinedAt: user.joinedAt ?? null,
@@ -113,7 +117,9 @@ export const getEditorProfile = query({
     return {
       userId: user.userId,
       email: user.email ?? null,
-      avatarUrl: user.avatarUrl ?? null,
+      avatarUrl: await avatarUrl(ctx, user),
+      hasCustomAvatar: !!user.avatarStorageId,
+      providerAvatarUrl: user.avatarUrl ?? null,
       identity: storedIdentity(user),
       username: user.username ?? null,
       usernameRevision: user.usernameRevision ?? 0,
@@ -134,6 +140,7 @@ export const getEditorProfile = query({
 export const updateIdentity = mutation({
   args: {
     expectedRevision: v.number(),
+    avatar: v.optional(v.union(v.null(), v.id("avatarClaims"))),
     identity: identityInputValidator,
   },
   returns: revisionSaveValidator,
@@ -142,7 +149,13 @@ export const updateIdentity = mutation({
     if (!authUser) throw new ConvexError("Unauthorized");
     const user = await getOwnProfile(ctx, authUser._id);
     if (!user) throw new ConvexError("Unauthorized");
-    return await saveIdentity(ctx, user, args.expectedRevision, args.identity);
+    return await saveIdentity(
+      ctx,
+      user,
+      args.expectedRevision,
+      args.identity,
+      args.avatar,
+    );
   },
 });
 
@@ -302,5 +315,28 @@ export const updateSelection = mutation({
     const user = await getOwnProfile(ctx, authUser._id);
     if (!user) throw new ConvexError("Unauthorized");
     return await saveSelection(ctx, user, args.expectedRevision, args.postIds);
+  },
+});
+
+// No caller-supplied user or storage identifier can select the source.
+export const getAvatarSource = query({
+  args: { expectedRevision: v.number() },
+  returns: v.union(v.null(), sourceValidator),
+  handler: async (ctx, { expectedRevision }) => {
+    const auth = await authComponent.safeGetAuthUser(ctx);
+    if (!auth) throw new ConvexError("Unauthorized");
+    const user = await getOwnProfile(ctx, auth._id);
+    if (!user || (user.identityRevision ?? 0) !== expectedRevision)
+      throw new ConvexError("Reload your profile before editing this photo.");
+    const storageId = user.avatarStorageId;
+    if (!storageId) return null;
+    return (
+      (
+        await ctx.db
+          .query("avatarSources")
+          .withIndex("by_storage", (q) => q.eq("storageId", storageId))
+          .unique()
+      )?.source ?? null
+    );
   },
 });

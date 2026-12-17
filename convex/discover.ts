@@ -1,3 +1,4 @@
+import { avatarUrl } from "./avatars";
 import {
   paginationOptsValidator,
   paginationResultValidator,
@@ -78,7 +79,7 @@ async function avatarsForOwners(
         .query("users")
         .withIndex("by_userId", (q) => q.eq("userId", userId))
         .unique();
-      return [userId, user?.avatarUrl ?? null] as const;
+      return [userId, await avatarUrl(ctx, user)] as const;
     }),
   );
   return new Map(entries);
