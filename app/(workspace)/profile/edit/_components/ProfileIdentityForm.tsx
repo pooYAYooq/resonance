@@ -14,7 +14,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useMutation } from "convex/react";
+import dynamic from "next/dynamic";
+import { PhotoActions } from "./PhotoActions";
+import { Pencil } from "lucide-react";
+import type { Area } from "react-easy-crop";
+import { useConvex, useAction, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import {
   countCodePoints,
@@ -89,9 +93,16 @@ const SOCIAL_ICONS: Record<SocialPlatform, IconSvgElement> = {
   x: NewTwitterIcon,
 };
 
+const ImageCropDialog = dynamic(
+  () => import("@/components/web/ImageCropDialog"),
+  { ssr: false },
+);
 export type ProfileIdentityFormProps = {
   userId: string;
   email: string | null;
+  username?: string | null;
+  hasCustomAvatar?: boolean;
+  providerAvatarUrl?: string | null;
   avatarUrl: string | null;
   initialIdentity: IdentityInput;
   revision: number;
@@ -141,18 +152,86 @@ export function ProfileIdentityForm({
   userId,
   email,
   avatarUrl,
+  username,
+  hasCustomAvatar,
+  providerAvatarUrl,
   initialIdentity,
   revision,
   saveRequest,
   onSaveRequest,
   onSaveStateChange,
 }: ProfileIdentityFormProps) {
+  const upload = useAction(api.avatarUpload.upload);
+  const picker = useRef<HTMLInputElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const convex = useConvex();
+  const [loadingPhoto, setLoadingPhoto] = useState(false);
+  const [source, setSource] = useState<{ file: File; framing?: Area }>();
+  async function editPhoto() {
+    if (photo) {
+      setSource({ file: photo.original, framing: photo.framing });
+      return;
+    }
+    setLoadingPhoto(true);
+    try {
+      const saved = await convex.query(api.profiles.getAvatarSource, {
+        expectedRevision: state.revision,
+      });
+      if (!saved) {
+        toast.error(
+          "Only the cropped photo is available. Replace it with the original to adjust the crop.",
+        );
+        return;
+      }
+      setSource({
+        file: new File([saved.bytes], "source", { type: saved.type }),
+        framing: saved.framing,
+      });
+    } catch {
+      toast.error(
+        "Could not load this photo. Reload your profile and try again.",
+      );
+    } finally {
+      setLoadingPhoto(false);
+    }
+  }
+  const [photo, setPhoto] = useState<{
+    file: File;
+    url: string;
+    original: File;
+    framing: Area;
+  } | null>();
+  useEffect(
+    () => () => {
+      if (photo) URL.revokeObjectURL(photo.url);
+    },
+    [photo],
+  );
+  const preview =
+    photo === null ? providerAvatarUrl : (photo?.url ?? avatarUrl);
+  // Native modal dialogs keep the page inert until unmount. The saved
+  // photo fetch may also have temporarily disabled the opener.
+  const restorePhotoFocus = useRef(false);
+  function closeCrop() {
+    restorePhotoFocus.current = true;
+    setSource(undefined);
+  }
+  useEffect(() => {
+    if (!source && restorePhotoFocus.current) {
+      restorePhotoFocus.current = false;
+      trigger.current?.focus();
+    }
+  }, [source]);
   const updateIdentity = useMutation(api.profiles.updateIdentity);
   const [state, setState] = useState<EditState<IdentityInput>>(() =>
     initialEditState(initialIdentity, revision),
   );
   const [processedRevision, setProcessedRevision] = useState(revision);
-  const [pending, setPending] = useState(false);
+  const [saving, setSaving] = useState(false);
+  // Keep the starting revision until the crop is confirmed or cancelled.
+  // Confirmation makes a concurrent update a conflict. Cancellation lets a
+  // clean form adopt it without discarding any existing local edits.
+  const pending = saving || loadingPhoto || !!source;
   const [fieldErrors, setFieldErrors] = useState<
     Partial<Record<keyof IdentityInput, string>>
   >({});
@@ -199,12 +278,14 @@ export function ProfileIdentityForm({
   if (revision !== processedRevision && !pending) {
     setProcessedRevision(revision);
     setState((current) =>
-      receiveSaved(current, initialIdentity, revision, identityEquals),
+      photo !== undefined && revision > current.revision
+        ? markConflict(current)
+        : receiveSaved(current, initialIdentity, revision, identityEquals),
     );
   }
 
   const { value, conflict } = state;
-  const dirty = !identityEquals(value, state.baseline);
+  const dirty = photo !== undefined || !identityEquals(value, state.baseline);
   const nameCount = countCodePoints(value.displayName.trim());
   const bioCount = countCodePoints(value.bio);
   function patch<K extends keyof IdentityInput>(
@@ -263,6 +344,7 @@ export function ProfileIdentityForm({
   }
 
   function handleReload() {
+    setPhoto(undefined);
     setState(initialEditState(initialIdentity, revision));
     setProcessedRevision(revision);
     setFieldErrors({});
@@ -315,14 +397,27 @@ export function ProfileIdentityForm({
     }
     const savedValue = normalized.value;
 
-    setPending(true);
+    setSaving(true);
     try {
+      const avatar = photo
+        ? await upload({
+            bytes: await photo.file.arrayBuffer(),
+            source: {
+              bytes: await photo.original.arrayBuffer(),
+              type: photo.original.type,
+              framing: photo.framing,
+            },
+          })
+        : photo;
+      if (!mounted.current) return;
       const result = await updateIdentity({
+        ...(avatar !== undefined ? { avatar } : {}),
         expectedRevision: state.revision,
         identity: savedValue,
       });
       if (!mounted.current) return;
       if (result.kind === "saved") {
+        setPhoto(undefined);
         setSocialStatus("");
         setState((current) =>
           identityEquals(current.value, submitted)
@@ -343,9 +438,18 @@ export function ProfileIdentityForm({
         setFormError("Failed to save your profile. Try again.");
       }
     } finally {
-      if (mounted.current) setPending(false);
+      if (mounted.current) setSaving(false);
     }
-  }, [conflict, dirty, pending, state.revision, state.value, updateIdentity]);
+  }, [
+    conflict,
+    dirty,
+    pending,
+    state.revision,
+    state.value,
+    updateIdentity,
+    photo,
+    upload,
+  ]);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -386,13 +490,70 @@ export function ProfileIdentityForm({
       noValidate
     >
       <FieldGroup data-spacing-group>
-        <div className="flex flex-col items-start gap-3">
-          <UserAvatar
-            userId={userId}
-            name={value.displayName || "User"}
-            avatarUrl={avatarUrl}
-            className="size-24 shrink-0 ring-1 ring-border ring-offset-4 ring-offset-background"
+        <div className="flex flex-col items-center gap-1 text-center">
+          <input
+            hidden
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            ref={picker}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) setSource({ file });
+              e.target.value = "";
+            }}
           />
+          <PhotoActions
+            custom={!!photo || (!!hasCustomAvatar && photo !== null)}
+            edit={editPhoto}
+            pick={() => picker.current?.click()}
+            remove={() => setPhoto(hasCustomAvatar ? null : undefined)}
+          >
+            <button
+              type="button"
+              ref={trigger}
+              aria-label="Profile photo options"
+              disabled={saving || loadingPhoto}
+              aria-busy={loadingPhoto}
+              className="group relative cursor-pointer rounded-full outline-none ring-offset-background motion-safe:transition-shadow hover:ring-2 hover:ring-border hover:ring-offset-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 disabled:opacity-60"
+            >
+              <UserAvatar
+                userId={userId}
+                name={value.displayName || "User"}
+                avatarUrl={preview}
+                className="size-32 text-3xl"
+              />
+              <span className="absolute top-0 right-0 grid size-9 place-items-center rounded-full bg-zinc-600 text-white shadow-sm ring-2 ring-background motion-safe:transition-colors group-data-[state=open]:bg-zinc-800 dark:group-data-[state=open]:bg-zinc-500 group-hover:bg-zinc-800 group-focus-visible:bg-zinc-800 dark:group-hover:bg-zinc-500">
+                <Pencil size={18} aria-hidden />
+              </span>
+            </button>
+          </PhotoActions>
+          <p className="max-w-full text-xl font-semibold break-words">
+            {value.displayName || "User"}
+          </p>
+          {username && (
+            <p className="text-sm text-muted-foreground">@{username}</p>
+          )}
+          {source && (
+            <ImageCropDialog
+              title="Crop profile photo"
+              file={source.file}
+              initialFraming={source.framing}
+              retainSource
+              aspect={1}
+              round
+              maxEdge={512}
+              onCancel={closeCrop}
+              onConfirm={(file, original, framing) => {
+                setPhoto({
+                  file,
+                  original,
+                  framing,
+                  url: URL.createObjectURL(file),
+                });
+                closeCrop();
+              }}
+            />
+          )}
           {email && (
             <p className="break-all type-supporting text-muted-foreground">
               Signed in as {email}

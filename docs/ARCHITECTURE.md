@@ -6,6 +6,36 @@ the task, following the progressive documentation loading rule in `AGENTS.md`.
 
 ---
 
+## Custom profile photos
+
+The lazy ImageCropDialog and image-crop utilities operate on local files.
+The browser normalizes orientation and optimizes the uncropped frame once.
+Crop percentages restore position and zoom across viewport sizes. Each edit
+renders from that same source. Save sends both images to the authenticated
+avatarUpload Node action. Sharp decodes and validates the square public crop
+(up to 512 × 512 and 1 MiB) and private source (up to 2048 px and 768 KiB).
+
+Only the crop enters file storage. The avatarSources table holds the optimized
+bytes and framing indexed by the crop's storage ID. It has no source URL or
+source file ID. getAvatarSource accepts only the expected identity revision
+and looks up the authenticated owner's active photo. The editor fetches those
+bytes on demand. Public identity reads never fetch them.
+
+The owner-bound avatarClaims row expires after one hour. Expiry, replacement
+and removal reclaim the associated source together with the unreferenced
+crop. Identity saves accept an optional claim ID (replace), null (remove)
+or omission (keep).
+
+The revision check, claim consumption, users.avatarStorageId update and
+unreferenced file deletion share a Convex transaction. Active and temporary
+references protect photos from post media operations. The provider-owned
+users.avatarUrl remains synchronized. Readers resolve storage first, falling
+back to the provider when storage is missing. The editor alone receives the
+provider URL separately and a custom photo flag.
+
+Roll out backend support first. For rollback disable editing first and keep
+the optional fields, ownership guards and expiry handler for existing data.
+
 ## Stack
 
 | Layer     | Technology                                | Notes                                                   |

@@ -244,6 +244,9 @@ convex/
   postDeletion.ts             # Internal bounded deletion continuations, draft upload cleanup, and stale-job recovery
   profilePostCount.ts         # Transactional profile count adjustment helper
   users.ts                    # User sync, profile queries, Discover rename repair
+  avatarSource.ts             # Private source bytes and crop framing validator
+  avatarUpload.ts             # Node action for bounded photo decoding and storage
+  avatars.ts                  # Avatar URLs, claims and transactional cleanup
   profileModel.ts             # Shared profile validators, revision-checked identity/selection helpers
   profiles.ts                 # Public identity/showcase/catalogue reads; authenticated identity and selection edits
   usernameModel.ts            # Transactional username claim lookup, classification, revision checks, and rate-limiter enforcement
@@ -299,6 +302,7 @@ components/
     ProfileActionButton.tsx    # Owns profile rightAction: Edit Profile / FollowButton / anon-redirect
     SectionHeading.tsx
     EmptyState.tsx
+    ImageCropDialog.tsx       # Shared local crop controls
     UserAvatar.tsx
     AuthSync.tsx              # Syncs Better Auth identity → users table, with a recoverable retry banner
     WelcomeDialog.tsx         # Dashboard-scoped one-time welcome; dismissal persisted on the account
@@ -312,6 +316,8 @@ scripts/                      # Dependency-free Git artifact check and tooling t
 
 lib/
   constants/                  # Site-wide constants (seo, footer, canonical post tags)
+  still-image.ts              # Shared animation rejection for crops and private sources
+  image-crop.ts               # Oriented preview and crop export
   avatar.ts                   # DiceBear fallback + initials helpers
   utils.ts                    # cn() and other helpers
   post-capacity.ts            # Shared Unicode, structural, source/document, Search-corpus, and author-name limits

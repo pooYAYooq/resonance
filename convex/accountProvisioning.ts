@@ -52,7 +52,7 @@ export function normalizeProviderDisplayName(
  * and whichever runs second converges on the record the first one wrote. The
  * author owns their display name, so an existing record keeps it; only email,
  * provider avatar, and a missing join date are refreshed. A provider avatar
- * change advances `identityRevision` so an open editor notices the new record.
+ * change advances `identityRevision` only while the provider photo is in use.
  */
 export async function ensureAppProfile(
   ctx: MutationCtx,
@@ -73,9 +73,10 @@ export async function ensureAppProfile(
         typeof authUser.createdAt === "number" && {
           joinedAt: authUser.createdAt,
         }),
-      ...(avatarChanged && {
-        identityRevision: (existing.identityRevision ?? 0) + 1,
-      }),
+      ...(avatarChanged &&
+        !existing.avatarStorageId && {
+          identityRevision: (existing.identityRevision ?? 0) + 1,
+        }),
     });
     const refreshed = await ctx.db.get(existing._id);
     const user = await ensureUsername(ctx, refreshed ?? existing);

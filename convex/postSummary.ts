@@ -1,3 +1,4 @@
+import { avatarUrl } from "./avatars";
 import { v } from "convex/values";
 import type { QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -89,7 +90,7 @@ export async function hydratePostSummary(
     imageUrl,
     authorName: author?.displayName ?? null,
     authorUsername,
-    authorAvatarUrl: author?.avatarUrl ?? null,
+    authorAvatarUrl: await avatarUrl(ctx, author),
     isLiked,
     isBookmarked,
   };

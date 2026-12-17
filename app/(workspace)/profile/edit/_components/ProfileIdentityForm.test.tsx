@@ -20,11 +20,16 @@ const { updateIdentityMock, toastSuccessMock, toastErrorMock } = vi.hoisted(
 );
 
 vi.mock("convex/react", () => ({
+  useConvex: () => ({}),
+  useAction: () => uploadPhoto,
   useMutation: () => updateIdentityMock,
 }));
 
 vi.mock("@/convex/_generated/api", () => ({
-  api: { profiles: { updateIdentity: "updateIdentity" } },
+  api: {
+    avatarUpload: { upload: "upload" },
+    profiles: { updateIdentity: "updateIdentity" },
+  },
 }));
 
 vi.mock("sonner", () => ({
@@ -57,6 +62,8 @@ function ProfileIdentityHarness({
       <ProfileIdentityForm
         userId="auth-user-1"
         email="ada@example.com"
+        hasCustomAvatar
+        providerAvatarUrl="https://example.com/provider.png"
         avatarUrl="https://example.com/ada.png"
         initialIdentity={identity}
         revision={revision}
@@ -394,4 +401,125 @@ describe("ProfileIdentityForm", () => {
       screen.queryByRole("button", { name: /load saved version/i }),
     ).not.toBeInTheDocument();
   });
+});
+
+it("keeps removal local until save and restores the saved photo on conflict reload", async () => {
+  const user = userEvent.setup();
+  updateIdentityMock.mockReset().mockResolvedValueOnce({ kind: "conflict" });
+  renderForm();
+  await user.click(
+    screen.getByRole("button", { name: "Profile photo options" }),
+  );
+  await user.click(screen.getByRole("menuitem", { name: "Remove photo" }));
+  expect(updateIdentityMock).not.toHaveBeenCalled();
+  await user.click(
+    screen.getByRole("button", { name: "Save profile details" }),
+  );
+  expect(updateIdentityMock).toHaveBeenCalledWith(
+    expect.objectContaining({ avatar: null, expectedRevision: 0 }),
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "Load saved version" }),
+  );
+  await user.click(
+    screen.getByRole("button", { name: "Profile photo options" }),
+  );
+  expect(screen.getByRole("menuitem", { name: "Remove photo" })).toBeEnabled();
+});
+
+const uploadPhoto = vi.fn();
+vi.mock("@/components/web/ImageCropDialog", () => ({
+  default: ({
+    onCancel,
+    onConfirm,
+  }: {
+    onCancel: () => void;
+    onConfirm: (file: File, original: File, framing: object) => void;
+  }) => (
+    <>
+      <button type="button" onClick={onCancel}>
+        Cancel crop
+      </button>
+      <button
+        type="button"
+        onClick={() =>
+          onConfirm(
+            new File(["crop"], "crop.webp", { type: "image/webp" }),
+            new File(["source"], "source.webp", { type: "image/webp" }),
+            { x: 0, y: 0, width: 50, height: 50 },
+          )
+        }
+      >
+        Confirm crop
+      </button>
+    </>
+  ),
+}));
+
+it("uploads only the confirmed crop on save and retains it after an interrupted upload", async () => {
+  const user = userEvent.setup();
+  uploadPhoto
+    .mockRejectedValueOnce(Error("Offline"))
+    .mockResolvedValueOnce("claim");
+  updateIdentityMock
+    .mockReset()
+    .mockResolvedValue({ kind: "saved", revision: 1 });
+  const { container } = renderForm();
+  const select = () =>
+    fireEvent.change(container.querySelector("input[type=file]")!, {
+      target: {
+        files: [new File(["original"], "photo.jpg", { type: "image/jpeg" })],
+      },
+    });
+  const save = () =>
+    user.click(screen.getByRole("button", { name: "Save profile details" }));
+  select();
+  await user.click(await screen.findByText("Cancel crop"));
+  await save();
+  expect(updateIdentityMock).not.toHaveBeenCalled();
+  select();
+  await user.click(await screen.findByText("Confirm crop"));
+  const options = screen.getByRole("button", { name: "Profile photo options" });
+  await user.click(options);
+  await user.click(screen.getByRole("menuitem", { name: "Edit photo" }));
+  await user.click(await screen.findByText("Cancel crop"));
+  expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  expect(options).toHaveFocus();
+  expect(uploadPhoto).not.toHaveBeenCalled();
+  await save();
+  await waitFor(() => expect(uploadPhoto).toHaveBeenCalledTimes(1));
+  expect(updateIdentityMock).not.toHaveBeenCalled();
+  await save();
+  await waitFor(() =>
+    expect(updateIdentityMock).toHaveBeenCalledWith(
+      expect.objectContaining({ avatar: "claim" }),
+    ),
+  );
+  expect(new TextDecoder().decode(uploadPhoto.mock.calls[1][0].bytes)).toBe(
+    "crop",
+  );
+});
+
+it("keeps a crop on its original revision when another tab saves during framing", async () => {
+  const user = userEvent.setup();
+  updateIdentityMock.mockReset();
+  uploadPhoto.mockReset();
+  const { container, rerender } = renderForm();
+  fireEvent.change(container.querySelector("input[type=file]")!, {
+    target: {
+      files: [new File(["photo"], "photo.jpg", { type: "image/jpeg" })],
+    },
+  });
+  const confirm = await screen.findByText("Confirm crop");
+  rerender(<ProfileIdentityHarness revision={1} />);
+  await user.click(confirm);
+  await user.click(
+    screen.getByRole("button", { name: "Save profile details" }),
+  );
+  expect(uploadPhoto).not.toHaveBeenCalled();
+  expect(updateIdentityMock).not.toHaveBeenCalled();
+  await user.click(screen.getByRole("button", { name: "Load saved version" }));
+  expect(
+    screen.queryByRole("button", { name: "Load saved version" }),
+  ).not.toBeInTheDocument();
 });

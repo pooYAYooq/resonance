@@ -3,6 +3,7 @@
  * Posts store blog article content with an optional image attachment.
  * Comments are linked to posts via a foreign key (`postId`).
  */
+import { sourceValidator } from "./avatarSource";
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
@@ -321,6 +322,19 @@ export default defineSchema({
     publishedCount: v.number(),
   }).index("by_tag", ["tag"]),
 
+  avatarSources: defineTable({
+    storageId: v.id("_storage"),
+    source: sourceValidator,
+  }).index("by_storage", ["storageId"]),
+  avatarClaims: defineTable({
+    owner: v.string(),
+    storageId: v.id("_storage"),
+    createdAt: v.number(),
+    expiresAt: v.number(),
+  })
+    .index("by_storage", ["storageId"])
+    .index("by_expiry", ["expiresAt"]),
+
   /**
    * App-level user enrichment table, synced from Better Auth on sign-in.
    *
@@ -332,6 +346,7 @@ export default defineSchema({
    * `userId` holds the Better Auth user ID (string), not the Convex doc `_id`.
    */
   users: defineTable({
+    avatarStorageId: v.optional(v.id("_storage")),
     userId: v.string(),
     displayName: v.string(),
     /** Public username styled for display; `usernameLower` is its lookup key. */
@@ -389,6 +404,7 @@ export default defineSchema({
      * operations (e.g. `syncUser`, `getCurrentUser`).
      */
     .index("by_userId", ["userId"])
+    .index("by_avatar", ["avatarStorageId"])
     /**
      * Secondary lookup: support future public profile pages or search by
      * display name without scanning the entire table.

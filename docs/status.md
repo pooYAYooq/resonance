@@ -6,6 +6,8 @@ a session history.
 
 ## Current focus
 
+Custom profile photos are the active post-v1.0 change.
+
 v1.0 is complete in this revision. All 29 delivery items are Done.
 [Release review](RELEASE_REVIEW.md) records the maintainer's 2026-11-19 pass:
 all 23 release-critical checks passed with only the existing accepted gaps. The
@@ -22,8 +24,8 @@ fictional sample data.
 
 ## Next action
 
-No v1.0 work remains. Public-content moderation, reporting, and publication
-policy are the first post-v1.0 priority; the remaining uncommitted scope is in
+Verify [custom profile photos](KNOWN_LIMITATIONS.md#custom-profile-photos)
+before returning to moderation. Remaining scope is in
 [the roadmap](../ROADMAP.md#post-10-not-committed). The demo deployment is a
 portfolio showcase, not a public launch.
 

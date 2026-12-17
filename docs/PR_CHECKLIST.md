@@ -9,6 +9,9 @@ require PRs and the CI `checks` and `ui-tests` jobs on `main` without requiring
 another person's approval. Verify the actual branch protection/ruleset before
 claiming this is enforced; changing those settings needs maintainer approval.
 
+Every PR description must end with a standalone final line exactly
+`@codex review`. Preserve it when editing the description.
+
 ## 1. Scope and branch
 
 - Confirm the approved outcome and read [status.md](status.md). Consult only

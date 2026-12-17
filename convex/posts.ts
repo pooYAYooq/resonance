@@ -1,3 +1,4 @@
+import { avatarUrl } from "./avatars";
 /**
  * Blog post queries and mutations.
  * Defines Convex operations for creating, listing, and retrieving posts,
@@ -618,7 +619,7 @@ export const getPosts = query({
           imageUrl,
           authorName: user?.displayName ?? null,
           authorUsername: usernames.get(post.authorId) ?? null,
-          authorAvatarUrl: user?.avatarUrl ?? null,
+          authorAvatarUrl: await avatarUrl(ctx, user),
           isLiked,
           isBookmarked,
         };
@@ -759,7 +760,7 @@ export const getPostById = query({
       imageUrl: resolvedImageUrl,
       authorName: author?.displayName ?? null,
       authorUsername,
-      authorAvatarUrl: author?.avatarUrl ?? null,
+      authorAvatarUrl: await avatarUrl(ctx, author),
       inlineImages,
       authorExists: author !== null,
       isLiked,
@@ -838,7 +839,7 @@ export const getPostsByAuthorId = query({
           imageUrl,
           authorName: user?.displayName ?? null,
           authorUsername,
-          authorAvatarUrl: user?.avatarUrl ?? null,
+          authorAvatarUrl: await avatarUrl(ctx, user),
           isLiked,
           isBookmarked,
         };

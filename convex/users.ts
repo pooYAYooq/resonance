@@ -1,3 +1,4 @@
+import { avatarUrl } from "./avatars";
 /**
  * User queries and mutations.
  * Manages the app-level `users` table, synced from Better Auth identity.
@@ -152,10 +153,17 @@ export const getCurrentUser = query({
       return null;
     }
 
-    return await ctx.db
+    const user = await ctx.db
       .query("users")
       .withIndex("by_userId", (q) => q.eq("userId", authUser._id))
       .unique();
+    if (!user) return null;
+    const result = {
+      ...user,
+      avatarUrl: (await avatarUrl(ctx, user)) ?? undefined,
+    };
+    delete result.avatarStorageId;
+    return result;
   },
 });
 
@@ -196,7 +204,7 @@ export const getUserProfile = query({
       displayName: user.displayName,
       username: user.username ?? null,
       bio: user.bio,
-      avatarUrl: user.avatarUrl,
+      avatarUrl: (await avatarUrl(ctx, user)) ?? undefined,
       joinedDate:
         user.joinedAt != null ? formatCalendarJoinedDate(user.joinedAt) : null,
       followerCount: user.followerCount,

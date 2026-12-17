@@ -1,3 +1,4 @@
+import { avatarUrl } from "./avatars";
 import { ConvexError, v } from "convex/values";
 import {
   paginationOptsValidator,
@@ -113,7 +114,7 @@ export const getFeed = query({
         imageUrl,
         authorName: user?.displayName ?? null,
         authorUsername: usernames.get(post.authorId) ?? null,
-        authorAvatarUrl: user?.avatarUrl ?? null,
+        authorAvatarUrl: await avatarUrl(ctx, user),
         isLiked: !!like,
         isBookmarked: !!bookmark,
       });

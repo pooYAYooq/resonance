@@ -1799,3 +1799,9 @@ pre.type-code code {
     transform: translateX(0);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="sheet-overlay"]:has(+ [data-photo-sheet]) {
+    animation: none !important;
+  }
+}
