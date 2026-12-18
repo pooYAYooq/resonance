@@ -1,6 +1,8 @@
 "use client";
 
-import { Fragment, useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
+import { CodeLines } from "./CodeLines";
+import { CodeBlock } from "./CodeBlock";
 import { normalizeCodeLanguage } from "@/lib/code-languages";
 import {
   highlightCode,
@@ -32,31 +34,8 @@ export function HighlightedCodeClient({
   }, [code, language]);
 
   return (
-    <pre className="surface-code overflow-x-auto p-4 type-code">
-      <code className="type-code" data-language={normalizedLanguage}>
-        {lines
-          ? lines.map((line, lineIndex) => (
-              <Fragment key={lineIndex}>
-                {line.map((token, tokenIndex) => (
-                  <span
-                    className="shiki-token"
-                    data-testid="highlight-token"
-                    key={tokenIndex}
-                    style={
-                      {
-                        "--shiki-light": token.lightColor,
-                        "--shiki-dark": token.darkColor,
-                      } as CSSProperties
-                    }
-                  >
-                    {token.content}
-                  </span>
-                ))}
-                {lineIndex < lines.length - 1 ? "\n" : null}
-              </Fragment>
-            ))
-          : code}
-      </code>
-    </pre>
+    <CodeBlock code={code} language={normalizedLanguage}>
+      <CodeLines code={code} lines={lines} />
+    </CodeBlock>
   );
 }

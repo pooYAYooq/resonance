@@ -184,8 +184,7 @@ function renderBlocks(
 
 /**
  * Synchronous public-style renderer for client-side previews (Review). Mirrors
- * `PostBody`, but renders code blocks without syntax highlighting because the
- * server highlighter is not available on the client.
+ * `PostBody`, with client-side highlighting after mount.
  */
 export function PostBodyPreview({
   body,

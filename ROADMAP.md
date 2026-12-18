@@ -282,6 +282,8 @@ for cleanup.
 
 ## Active post-1.0 work
 
+- Done. Reader and Review code block controls. See the
+  [browser checks](docs/VISUAL_SYSTEM_EVIDENCE.md#reader-and-review-code-blocks).
 - In progress. Shared local image cropping and custom profile photos precede
   moderation. See [verification gaps](docs/KNOWN_LIMITATIONS.md#custom-profile-photos).
   Cover and inline image integrations remain separate.

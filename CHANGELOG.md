@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Readers and authors reviewing a post can see the code language, toggle wrapping
+  and line numbers per block, and copy the original code. Wrapping starts on
+  and line numbers start off.
+
 - Authors can crop, reframe, replace and remove their profile photo. Only the
   confirmed crop is public.
 

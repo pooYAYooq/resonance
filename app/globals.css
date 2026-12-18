@@ -540,10 +540,8 @@ pre.type-code code {
 [data-studio-canvas] .bn-editor .bn-inline-content code {
   overflow-wrap: anywhere;
 }
-/* On phones, soft-wrap code so authors and readers can see the whole line
- * without a horizontal scrollbar. Wider screens keep scrolling. */
+/* Keep the editor’s phone-only wrapping independent of reader controls. */
 @media (width < 40rem) {
-  pre.type-code,
   [data-studio-canvas] .bn-editor [data-content-type="codeBlock"] > pre {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -1804,4 +1802,39 @@ pre.type-code code {
   [data-slot="sheet-overlay"]:has(+ [data-photo-sheet]) {
     animation: none !important;
   }
+}
+
+/* Offset only visual continuations. The first row retains its source indent. */
+pre[data-wrap="true"] .code-line {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  padding-inline-start: var(--continuation);
+  text-indent: calc(-1 * var(--continuation));
+}
+
+/* Keep the gutter outside selectable text and number only source lines. */
+pre[data-numbered="true"] {
+  padding-inline-start: 7ch;
+}
+
+.code-number {
+  display: none;
+}
+
+pre[data-numbered="true"] .code-number {
+  display: inline-block;
+  vertical-align: top;
+  width: 0;
+  position: relative;
+  user-select: none;
+}
+
+.code-number::before {
+  content: attr(data-number);
+  position: absolute;
+  inset-inline-end: 2ch;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
