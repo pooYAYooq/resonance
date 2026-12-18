@@ -284,6 +284,8 @@ for cleanup.
 
 - Done. Reader and Review code block controls. See the
   [browser checks](docs/VISUAL_SYSTEM_EVIDENCE.md#reader-and-review-code-blocks).
+- Branded 404 with links to the blog and home is implemented; visual browser
+  verification remains open.
 - In progress. Shared local image cropping and custom profile photos precede
   moderation. See [verification gaps](docs/KNOWN_LIMITATIONS.md#custom-profile-photos).
   Cover and inline image integrations remain separate.
@@ -339,7 +341,7 @@ Reader engagement follow-ups requested on 2026-10-03, outside V1-09 and committe
 
 Other uncommitted work:
 
-- Branded 404 with navigation; static `/about` and a `/contact` form.
+- Static `/about` and a `/contact` form.
 - Optional `EmptyState` rollout audit for comments and remaining search/pagination
   states. Profiles, Discover, feed, liked, saved, notifications, drafts, and
   published lists already use it. Separate from required V1-22 page-state work.

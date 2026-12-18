@@ -521,6 +521,9 @@
   Load more fallback and a polite status; focus is restored when an auto-load
   removes the button
 
+Unknown URLs show a branded 404 with links to the blog and home. Missing
+profiles and posts retain their specific recovery messages.
+
 ### Profiles & Settings
 
 - Select the centred photo or pencil in Edit Profile to upload a still JPEG,
