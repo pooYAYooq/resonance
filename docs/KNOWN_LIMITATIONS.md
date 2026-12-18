@@ -40,6 +40,8 @@ such as comments and notifications still need browser verification.
 
 ## Accessibility and responsive behavior
 
+- The branded 404 has not yet been visually verified in a browser across
+  viewport sizes and themes.
 - Comment conversations have automated and managed Chromium coverage, plus
   reported Android phone passes for navigation, reading, posting, notifications,
   and themes/keyboard behavior. A real screen reader is unavailable. PK deferred
