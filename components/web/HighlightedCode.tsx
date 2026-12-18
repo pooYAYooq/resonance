@@ -1,13 +1,12 @@
+import { CodeLines } from "./CodeLines";
+import { CodeBlock } from "./CodeBlock";
 import { normalizeCodeLanguage } from "@/lib/code-languages";
 import { highlightCode } from "@/lib/shiki/highlight-code";
-import { Fragment, type CSSProperties } from "react";
 
 type HighlightedCodeProps = {
   code: string;
   language: unknown;
 };
-
-const fallbackClassName = "surface-code overflow-x-auto p-4 type-code";
 
 export async function HighlightedCode({
   code,
@@ -23,31 +22,8 @@ export async function HighlightedCode({
   }
 
   return (
-    <pre className={fallbackClassName}>
-      <code className="type-code" data-language={normalizedLanguage}>
-        {lines
-          ? lines.map((line, lineIndex) => (
-              <Fragment key={lineIndex}>
-                {line.map((token, tokenIndex) => (
-                  <span
-                    className="shiki-token"
-                    data-testid="highlight-token"
-                    key={tokenIndex}
-                    style={
-                      {
-                        "--shiki-light": token.lightColor,
-                        "--shiki-dark": token.darkColor,
-                      } as CSSProperties
-                    }
-                  >
-                    {token.content}
-                  </span>
-                ))}
-                {lineIndex < lines.length - 1 ? "\n" : null}
-              </Fragment>
-            ))
-          : code}
-      </code>
-    </pre>
+    <CodeBlock code={code} language={normalizedLanguage}>
+      <CodeLines code={code} lines={lines} />
+    </CodeBlock>
   );
 }

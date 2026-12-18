@@ -662,8 +662,13 @@
   document heading scale; the editor keeps its compact scale; notification rows
   and PR #131 topic typography retain their treatments
 - JetBrainsMono Nerd Font Propo (OFL 1.1) renders inline and block code with
-  Nerd glyphs and contextual ligatures. ASCII columns stay aligned; code wraps
+  Nerd glyphs and contextual ligatures. ASCII columns stay aligned. Editor code wraps
   below 40rem and scrolls horizontally at wider widths
+- Reader and publication Review code blocks show the language and wrap
+  by default. Continuations indent two columns beyond the source indentation,
+  capped at ten columns. Each block has independent wrapping and line number
+  toggles. Numbers start hidden and count blank lines but skip wrapped
+  continuations. Copy preserves the original source and whitespace.
 - Home and public reader routes share a persistent Navbar; route changes focus
   the destination while query and fragment interactions retain their own focus.
 - Public reader routes carry a persistent notice that the live demo's profiles,
