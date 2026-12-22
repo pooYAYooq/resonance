@@ -85,6 +85,15 @@ export const discardExpired = internalMutation({
 // Remove one item per call and reschedule so large guests stay within
 // Convex mutation limits while reusing the normal deletion paths.
 async function removeActivity(ctx: MutationCtx, id: string) {
+  // Drop session media holds first so post and upload cleanup can reclaim files.
+  const mediaClaim = await ctx.db
+    .query("sessionMediaClaims")
+    .withIndex("by_userId", (q) => q.eq("userId", id))
+    .first();
+  if (mediaClaim) {
+    await ctx.db.delete(mediaClaim._id);
+    return true;
+  }
   const getProfile = (userId: string) =>
     ctx.db
       .query("users")

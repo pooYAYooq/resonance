@@ -490,6 +490,7 @@ export default defineSchema({
     releasedAt: v.optional(v.number()),
     consumedAt: v.optional(v.number()),
   })
+    .index("by_userId", ["userId"])
     .index("by_userId_and_sessionId", ["userId", "sessionId"])
     .index("by_userId_and_sessionId_and_storageId", [
       "userId",

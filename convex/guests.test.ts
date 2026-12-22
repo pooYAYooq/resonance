@@ -166,6 +166,48 @@ it("manual discard removes a published post and leaves a permanent account intac
   });
 });
 
+it("releases guest media holds so post cleanup can delete stored files", async () => {
+  const t = setup();
+  const userId = await signIn(t);
+  const now = Date.now();
+  const storageId = await t.run((ctx) => storeTestImage(ctx));
+  await t.run(async (ctx) => {
+    await ctx.db.insert("sessionMediaClaims", {
+      userId,
+      sessionId: "new:new",
+      storageId,
+      createdAt: now,
+      renewedAt: now,
+      expiresAt: now + 60 * 60 * 1000,
+    });
+    const profile = await ctx.db
+      .query("users")
+      .withIndex("by_userId", (q) => q.eq("userId", userId))
+      .unique();
+    await ctx.db.patch(profile!._id, { publishedPostCount: 1 });
+    await ctx.db.insert("stats", { totalPosts: 1 });
+    await ctx.db.insert("posts", {
+      authorId: userId,
+      status: "published",
+      publishedAt: now,
+      body: "Remove this",
+      title: "Test",
+      tags: [],
+      createdAt: now,
+      updatedAt: now,
+      likeCount: 0,
+      commentCount: 0,
+      imageStorageId: storageId,
+    });
+  });
+  await t.mutation(internal.guests.discardGuest, { userId });
+  await t.finishAllScheduledFunctions(vi.runAllTimers);
+  await t.run(async (ctx) => {
+    expect(await ctx.db.query("sessionMediaClaims").collect()).toEqual([]);
+    expect(await ctx.db.system.get("_storage", storageId)).toBeNull();
+  });
+});
+
 it("rejects guest username claims and releases the generated name on manual discard", async () => {
   const t = setup();
   const userId = await signIn(t);
