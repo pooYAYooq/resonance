@@ -64,6 +64,15 @@ export function useDraftRecovery({
       : { ok: true };
   }, []);
 
+  // Save pending debounced edits before an account-keyed remount discards
+  // this editor instance. Explicit abandonment still suppresses the write.
+  useEffect(
+    () => () => {
+      flush();
+    },
+    [flush],
+  );
+
   const abandon = useCallback((): RecoveryResult => {
     const key = latestRef.current.sessionKey;
     abandonedKeyRef.current = key;

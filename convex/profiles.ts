@@ -55,6 +55,7 @@ const publicIdentityValidator = v.object({
 const editorProfileValidator = v.object({
   userId: v.string(),
   username: v.union(v.string(), v.null()),
+  isGuest: v.boolean(),
   usernameRevision: v.number(),
   newUsernameClaim: v.object({
     allowed: v.boolean(),
@@ -116,12 +117,13 @@ export const getEditorProfile = query({
     if (!user) return null;
     return {
       userId: user.userId,
-      email: user.email ?? null,
+      email: authUser.isAnonymous ? null : (user.email ?? null),
       avatarUrl: await avatarUrl(ctx, user),
       hasCustomAvatar: !!user.avatarStorageId,
       providerAvatarUrl: user.avatarUrl ?? null,
       identity: storedIdentity(user),
       username: user.username ?? null,
+      isGuest: authUser.isAnonymous === true,
       usernameRevision: user.usernameRevision ?? 0,
       newUsernameClaim: await readClaimAllowance(ctx, authUser._id),
       joinedAt: user.joinedAt ?? null,

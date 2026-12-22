@@ -1,4 +1,5 @@
 "use client";
+import { useGuestAccount, guestSignOutMessage } from "./guest-session";
 
 import type { ExitDecision } from "@/lib/authoring-exit-policy";
 import {
@@ -88,6 +89,7 @@ export function AuthoringExitDialog({
   onReconcile,
   onRestoreFocus,
 }: AuthoringExitDialogProps) {
+  const guest = useGuestAccount();
   const copy =
     decision.kind === "confirm"
       ? CONFIRM_COPY[decision.risk]
@@ -129,7 +131,11 @@ export function AuthoringExitDialog({
       >
         <AlertDialogHeader className="gap-stack-tight">
           <AlertDialogTitle>{copy.title}</AlertDialogTitle>
-          <AlertDialogDescription>{copy.description}</AlertDialogDescription>
+          <AlertDialogDescription>
+            {guest && risk === "sign-out"
+              ? guestSignOutMessage
+              : copy.description}
+          </AlertDialogDescription>
         </AlertDialogHeader>
         {error && (
           <p role="alert" className="type-supporting text-destructive">
@@ -160,7 +166,7 @@ export function AuthoringExitDialog({
               >
                 {leaveLabel}
               </AlertDialogAction>
-              {decision.canSaveDraft && (
+              {decision.canSaveDraft && !(guest && risk === "sign-out") && (
                 <AlertDialogAction
                   variant="secondary"
                   className="h-auto min-h-11 whitespace-normal"

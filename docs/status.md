@@ -6,7 +6,10 @@ a session history.
 
 ## Current focus
 
-Custom profile photos are the active post-v1.0 change.
+Portfolio guest access is implemented and locally verified. Verify the
+enabled flow on a development deployment before rollout.
+
+Custom profile photos remain in progress.
 
 v1.0 is complete in this revision. All 29 delivery items are Done.
 [Release review](RELEASE_REVIEW.md) records the maintainer's 2026-11-19 pass:
@@ -24,7 +27,8 @@ fictional sample data.
 
 ## Next action
 
-Verify [custom profile photos](KNOWN_LIMITATIONS.md#custom-profile-photos)
+Verify guest access on a development deployment. Verify
+[custom profile photos](KNOWN_LIMITATIONS.md#custom-profile-photos)
 before returning to moderation. Remaining scope is in
 [the roadmap](../ROADMAP.md#post-10-not-committed). The demo deployment is a
 portfolio showcase, not a public launch.

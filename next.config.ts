@@ -34,6 +34,10 @@ if (process.env.NEXT_PUBLIC_CONVEX_URL) {
  */
 const nextConfig: NextConfig = {
   images: {
+    // Serve local Convex files directly without proxying loopback through Next.
+    unoptimized:
+      process.env.NODE_ENV === "development" &&
+      (convexHostname === "127.0.0.1" || convexHostname === "localhost"),
     // Convex storage URLs are immutable for a given file id, so optimized
     // variants can be cached for as long as the upstream storage response.
     minimumCacheTTL: 60 * 60 * 24 * 31,

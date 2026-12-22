@@ -82,7 +82,7 @@ export default function SettingsRoute() {
           <div className="min-w-0">
             <p className="type-control">Signed-in account</p>
             <p className="type-supporting break-words text-muted-foreground">
-              {currentUser.email}
+              {currentUser.guestExpiresAt ? "Guest account" : currentUser.email}
             </p>
           </div>
           <Button

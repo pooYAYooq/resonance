@@ -40,6 +40,14 @@
 
 ### Authentication
 
+- Optional [portfolio guest access](docs/ARCHITECTURE.md#portfolio-guest-access)
+  opens the shared community without credentials. Guests can publish, comment
+  and use the authenticated workspace. Public contributions remain visible
+  until cleanup, normally after 24–25 hours. Guests see their cleanup time
+  and share a 50 MiB allowance across article uploads and profile photos.
+  Signing out ends access to guest drafts. When a guest account is discarded
+  during a session, a notice offers a return to login.
+
 - Email/password **and** Google/GitHub OAuth via Better Auth (runs inside Convex)
 - Every new account (email/password, Google, or GitHub) is provisioned an app
   profile and one generated `Reso_` + 10-character username in the same
@@ -162,9 +170,8 @@
   paste reports the exact limit it crossed
 - Canonical `blocknote@1` bodies with H1 reserved for the post title and H2 to
   H6 body headings; the reader renders the same contract without injected HTML
-- Silent local recovery for unsaved new posts and drafts, loaded back during
-  hydration with no prompt; published edits stay page-local until Update Post
-  succeeds
+- Local recovery restores unsaved new posts and drafts only for the account
+  that wrote them. Published edits stay page-local until Update Post succeeds.
 - Unsaved-exit guards: app-link departures for new posts and drafts write the
   latest recovery snapshot before leaving, with a light reminder when storage
   fails, for published edits, or for a selected cover File; Back/Forward
@@ -579,7 +586,8 @@ profiles and posts retain their specific recovery messages.
   authenticated workspace navigation at their existing URLs.
   Provider avatar and email remain contextual/read-only where shown.
 - Usernames are claimed from a dedicated editor with its own Save username
-  action, separate from the page-header Save. A claimed lowercase name is owned
+  action, separate from the page-header Save. Guests cannot rename their accounts.
+  Discard releases their generated username. A registered account’s lowercase name is owned
   permanently, including after a rename, and a deliberate claim of a previously
   unowned name starts a 90-day wait before another new name can be claimed.
   Switching to an owned previous name and changing capitalization are not

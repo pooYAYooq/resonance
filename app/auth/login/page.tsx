@@ -1,5 +1,6 @@
 "use client";
 import { loginSchema } from "@/schemas/auth";
+import { GuestButton } from "@/components/web/GuestButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -164,6 +165,7 @@ function LoginForm() {
                   <span>Login</span>
                 )}
               </Button>
+              <GuestButton returnTo={returnTo} />
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <span className="w-full border-t" />

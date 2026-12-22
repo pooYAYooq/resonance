@@ -7,7 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Switching accounts no longer restores another writer’s unsaved new post.
+  Older browser copies without an owner are no longer restored automatically.
+
 ### Added
+
+- Visitors can try the portfolio as temporary guests without registering.
 
 - Readers and authors reviewing a post can see the code language, toggle wrapping
   and line numbers per block, and copy the original code. Wrapping starts on

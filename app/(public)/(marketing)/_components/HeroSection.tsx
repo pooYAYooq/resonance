@@ -9,6 +9,7 @@
  * on child elements.
  */
 
+import { GuestButton } from "@/components/web/GuestButton";
 import { AuthCTA } from "@/components/web/AuthCTA";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -40,6 +41,7 @@ export function HeroSection() {
               <Button variant="outline" asChild>
                 <Link href="/blog">Read the Blog</Link>
               </Button>
+              <GuestButton />
             </div>
           </div>
         </div>

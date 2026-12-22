@@ -68,4 +68,10 @@ crons.interval(
   {},
 );
 
+crons.interval(
+  "Discard expired guests",
+  { hours: 1 },
+  internal.guests.discardExpired,
+  {},
+);
 export default crons;

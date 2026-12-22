@@ -1,4 +1,5 @@
 "use client";
+import { useGuestAccount, guestSignOutMessage } from "./guest-session";
 
 import {
   AlertDialog,
@@ -34,6 +35,7 @@ export function SignOutDialog({
   onConfirm,
   onRestoreFocus,
 }: SignOutDialogProps) {
+  const guest = useGuestAccount();
   return (
     <AlertDialog
       open={open}
@@ -54,7 +56,7 @@ export function SignOutDialog({
         <AlertDialogHeader className="gap-stack-tight">
           <AlertDialogTitle>Sign out?</AlertDialogTitle>
           <AlertDialogDescription>
-            You can sign back in at any time.
+            {guest ? guestSignOutMessage : "You can sign back in at any time."}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {error && (

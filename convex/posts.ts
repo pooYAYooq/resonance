@@ -6,7 +6,7 @@ import { avatarUrl } from "./avatars";
  * All write paths require an active Better Auth session.
  */
 
-import { mutation, query } from "./_generated/server";
+import { mutation, query, type MutationCtx } from "./_generated/server";
 
 import { ConvexError, v } from "convex/values";
 import { authComponent } from "./auth";
@@ -431,54 +431,61 @@ export const deleteDraft = mutation({
   handler: async (ctx, args) => {
     const user = await authComponent.safeGetAuthUser(ctx);
     if (!user) throw new ConvexError("Unauthorized");
-
-    const draft = await ctx.db.get(args.draftId);
-    if (!draft || draft.authorId !== user._id || draft.status !== "draft") {
-      throw new ConvexError("Post not found.");
-    }
-
-    if (draft.sourcePostId) {
-      await discardPendingPostEdit(ctx, draft);
-      return null;
-    }
-
-    const existingJob = await ctx.db
-      .query("draftUploadCleanupJobs")
-      .withIndex("by_postId", (q) => q.eq("postId", draft._id))
-      .unique();
-    const now = Date.now();
-    const leaseVersion = (existingJob?.leaseVersion ?? 0) + 1;
-    const jobId =
-      existingJob?._id ??
-      (await ctx.db.insert("draftUploadCleanupJobs", {
-        postId: draft._id,
-        cursor: null,
-        lockedUntil: 0,
-        updatedAt: now,
-        storageIds: [],
-        retainedStorageIds: [],
-        removeConsumed: true,
-        leaseVersion,
-      }));
-    if (existingJob) {
-      await ctx.db.patch(existingJob._id, {
-        cursor: null,
-        lockedUntil: 0,
-        updatedAt: now,
-        retainedStorageIds: [],
-        removeConsumed: true,
-        leaseVersion,
-      });
-    }
-    await ctx.db.delete(draft._id);
-    await ctx.scheduler.runAfter(
-      0,
-      internal.postDeletion.continueDraftUploadCleanup,
-      { jobId, leaseVersion },
-    );
-    return null;
+    return deleteDraftForOwner(ctx, args, user._id);
   },
 });
+
+export async function deleteDraftForOwner(
+  ctx: MutationCtx,
+  args: { draftId: Id<"posts"> },
+  ownerId: string,
+) {
+  const draft = await ctx.db.get(args.draftId);
+  if (!draft || draft.authorId !== ownerId || draft.status !== "draft") {
+    throw new ConvexError("Post not found.");
+  }
+
+  if (draft.sourcePostId) {
+    await discardPendingPostEdit(ctx, draft);
+    return null;
+  }
+
+  const existingJob = await ctx.db
+    .query("draftUploadCleanupJobs")
+    .withIndex("by_postId", (q) => q.eq("postId", draft._id))
+    .unique();
+  const now = Date.now();
+  const leaseVersion = (existingJob?.leaseVersion ?? 0) + 1;
+  const jobId =
+    existingJob?._id ??
+    (await ctx.db.insert("draftUploadCleanupJobs", {
+      postId: draft._id,
+      cursor: null,
+      lockedUntil: 0,
+      updatedAt: now,
+      storageIds: [],
+      retainedStorageIds: [],
+      removeConsumed: true,
+      leaseVersion,
+    }));
+  if (existingJob) {
+    await ctx.db.patch(existingJob._id, {
+      cursor: null,
+      lockedUntil: 0,
+      updatedAt: now,
+      retainedStorageIds: [],
+      removeConsumed: true,
+      leaseVersion,
+    });
+  }
+  await ctx.db.delete(draft._id);
+  await ctx.scheduler.runAfter(
+    0,
+    internal.postDeletion.continueDraftUploadCleanup,
+    { jobId, leaseVersion },
+  );
+  return null;
+}
 
 export const deletePublishedPost = mutation({
   args: { postId: v.id("posts") },
@@ -486,51 +493,58 @@ export const deletePublishedPost = mutation({
   handler: async (ctx, args) => {
     const user = await authComponent.safeGetAuthUser(ctx);
     if (!user) throw new ConvexError("Unauthorized");
-
-    const post = await ctx.db.get(args.postId);
-    if (!post || post.authorId !== user._id || post.status !== "published") {
-      throw new ConvexError("Post not found.");
-    }
-
-    const pending = await getPendingPostEdit(ctx, post._id);
-    if (pending) await ctx.db.delete(pending._id);
-
-    const existingJob = await ctx.db
-      .query("postDeletionJobs")
-      .withIndex("by_postId", (q) => q.eq("postId", post._id))
-      .unique();
-    const jobId =
-      existingJob?._id ??
-      (await ctx.db.insert("postDeletionJobs", {
-        postId: post._id,
-        authorId: post.authorId,
-        imageStorageId: post.imageStorageId,
-        likeCount: post.likeCount,
-        uniqueViewCount: post.uniqueViewCount ?? 0,
-        stage: "pendingUploads",
-        cursor: null,
-        commentCursor: null,
-        commentLikeCursor: null,
-        lockedUntil: 0,
-        updatedAt: Date.now(),
-        leaseVersion: 1,
-      }));
-    await deletePublishedPostProjection(ctx, post._id);
-    await ctx.db.delete(post._id);
-    await decrementPostCountInTransaction(ctx);
-    await adjustPublishedPostCount(ctx, post.authorId, -1);
-    await removeDeletedSelection(ctx, post.authorId, post._id);
-    await ctx.scheduler.runAfter(
-      0,
-      internal.postDeletion.continuePublishedPostDeletion,
-      {
-        jobId,
-        leaseVersion: 1,
-      },
-    );
-    return { started: true };
+    return deletePublishedPostForOwner(ctx, args, user._id);
   },
 });
+
+export async function deletePublishedPostForOwner(
+  ctx: MutationCtx,
+  args: { postId: Id<"posts"> },
+  ownerId: string,
+) {
+  const post = await ctx.db.get(args.postId);
+  if (!post || post.authorId !== ownerId || post.status !== "published") {
+    throw new ConvexError("Post not found.");
+  }
+
+  const pending = await getPendingPostEdit(ctx, post._id);
+  if (pending) await ctx.db.delete(pending._id);
+
+  const existingJob = await ctx.db
+    .query("postDeletionJobs")
+    .withIndex("by_postId", (q) => q.eq("postId", post._id))
+    .unique();
+  const jobId =
+    existingJob?._id ??
+    (await ctx.db.insert("postDeletionJobs", {
+      postId: post._id,
+      authorId: post.authorId,
+      imageStorageId: post.imageStorageId,
+      likeCount: post.likeCount,
+      uniqueViewCount: post.uniqueViewCount ?? 0,
+      stage: "pendingUploads",
+      cursor: null,
+      commentCursor: null,
+      commentLikeCursor: null,
+      lockedUntil: 0,
+      updatedAt: Date.now(),
+      leaseVersion: 1,
+    }));
+  await deletePublishedPostProjection(ctx, post._id);
+  await ctx.db.delete(post._id);
+  await decrementPostCountInTransaction(ctx);
+  await adjustPublishedPostCount(ctx, post.authorId, -1);
+  await removeDeletedSelection(ctx, post.authorId, post._id);
+  await ctx.scheduler.runAfter(
+    0,
+    internal.postDeletion.continuePublishedPostDeletion,
+    {
+      jobId,
+      leaseVersion: 1,
+    },
+  );
+  return { started: true };
+}
 
 /**
  * Retrieves a paginated list of blog posts, ordered by creation time in descending order.

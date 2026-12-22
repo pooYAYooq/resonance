@@ -85,6 +85,15 @@ function parseSnapshot(
   };
 }
 
+// Preserve the editor mode prefix for published-edit exclusion. Never read
+// an unscoped legacy snapshot because its owner cannot be established.
+export function accountRecoveryKey(
+  ownerId: string,
+  sessionKey: string,
+): string {
+  return sessionKey + ":owner:" + encodeURIComponent(ownerId);
+}
+
 export function draftRecoveryStorageKey(sessionKey: string): string {
   return `${DRAFT_RECOVERY_PREFIX}${sessionKey}`;
 }

@@ -18,6 +18,13 @@ export const COMMENT_CREATION_LIMIT = "commentCreation";
  * transaction as the ownership write.
  */
 export const rateLimiter = new RateLimiter(components.rateLimiter, {
+  guestCreation: {
+    kind: "token bucket",
+    rate: 10,
+    period: 60000,
+    capacity: 10,
+    applyUpdates: "transactionally",
+  },
   commentCreation: {
     kind: "token bucket",
     rate: 5,

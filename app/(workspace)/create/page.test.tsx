@@ -9,7 +9,11 @@ import {
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { BlockNoteDocument } from "@/lib/post-content";
-import { saveDraftRecovery, readDraftRecovery } from "@/lib/draft-recovery";
+import {
+  accountRecoveryKey,
+  saveDraftRecovery,
+  readDraftRecovery,
+} from "@/lib/draft-recovery";
 import type { Id } from "@/convex/_generated/dataModel";
 import CreateRoute from "./page";
 import {
@@ -543,7 +547,9 @@ describe("CreateRoute", () => {
     reserveAttemptMock.mockReset();
     reconcileAttemptMock.mockReset();
     convexQueryMock.mockReset();
-    viewerQueryMock.mockReset();
+    viewerQueryMock
+      .mockReset()
+      .mockReturnValue({ userId: "author-a", displayName: "You" });
     convexQueryMock.mockResolvedValue([]);
     draftIdParam.value = undefined;
     editPostIdParam.value = undefined;
@@ -612,6 +618,58 @@ describe("CreateRoute", () => {
   ) {
     await user.click(await screen.findByRole("button", { name: label }));
   }
+
+  it("keeps local writing separate across viewer changes and ignores ownerless copies", async () => {
+    const snapshot = {
+      title: "Private draft",
+      body: JSON.stringify(validEnvelope),
+      tags: [],
+    };
+    saveDraftRecovery("new:new", { ...snapshot, title: "Legacy writing" });
+    saveDraftRecovery(accountRecoveryKey("author-a", "new:new"), snapshot);
+    viewerQueryMock.mockReturnValue(undefined);
+    const view = render(<CreateRoute />);
+    expect(screen.queryByRole("textbox", { name: "Post title" })).toBeNull();
+    viewerQueryMock.mockReturnValue({
+      userId: "author-a",
+      displayName: "Guest",
+    });
+    view.rerender(<CreateRoute />);
+    expect(await screen.findByDisplayValue("Private draft")).toBeVisible();
+    viewerQueryMock.mockReturnValue({
+      userId: "author-b",
+      displayName: "Guest",
+    });
+    view.rerender(<CreateRoute />);
+    const title = await screen.findByRole("textbox", { name: "Post title" });
+    expect(title).toHaveValue("");
+    await userEvent.setup().type(title, "Second account");
+    window.dispatchEvent(new Event("pagehide"));
+    expect(
+      readDraftRecovery(accountRecoveryKey("author-b", "new:new"))?.proposal
+        .title,
+    ).toBe("Second account");
+    viewerQueryMock.mockReturnValue({
+      userId: "author-a",
+      displayName: "Guest",
+    });
+    view.rerender(<CreateRoute />);
+    expect(await screen.findByDisplayValue("Private draft")).toBeVisible();
+    expect(readDraftRecovery("new:new")?.proposal.title).toBe("Legacy writing");
+  });
+
+  it("flushes pending recovery writes before an account switch unmounts the editor", async () => {
+    const view = render(<CreateRoute />);
+    fireEvent.change(screen.getByRole("textbox", { name: "Post title" }), {
+      target: { value: "Latest writing" },
+    });
+    viewerQueryMock.mockReturnValue({ userId: "author-b", displayName: "You" });
+    view.rerender(<CreateRoute />);
+    expect(
+      readDraftRecovery(accountRecoveryKey("author-a", "new:new"))?.proposal
+        .title,
+    ).toBe("Latest writing");
+  });
 
   it("leaves authentication redirects to the workspace shell", async () => {
     useConvexAuthState.mockReturnValue({
@@ -896,9 +954,15 @@ describe("CreateRoute", () => {
       await screen.findByRole("button", { name: "Edit blog content" }),
     );
 
-    await waitFor(() => expect(readDraftRecovery("new:new")).not.toBeNull(), {
-      timeout: 2500,
-    });
+    await waitFor(
+      () =>
+        expect(
+          readDraftRecovery(accountRecoveryKey("author-a", "new:new")),
+        ).not.toBeNull(),
+      {
+        timeout: 2500,
+      },
+    );
   });
 
   it("keeps writing when Start fresh is cancelled and clears it only after confirmation", async () => {
@@ -909,7 +973,7 @@ describe("CreateRoute", () => {
       "Unsaved title",
     );
     await user.click(screen.getByRole("button", { name: "Edit blog content" }));
-    saveDraftRecovery("new:new", {
+    saveDraftRecovery(accountRecoveryKey("author-a", "new:new"), {
       title: "Unsaved title",
       body: JSON.stringify(validEnvelope),
       tags: [],
@@ -919,7 +983,9 @@ describe("CreateRoute", () => {
     expect(screen.getByRole("textbox", { name: "Post title" })).toHaveValue(
       "Unsaved title",
     );
-    expect(readDraftRecovery("new:new")).not.toBeNull();
+    expect(
+      readDraftRecovery(accountRecoveryKey("author-a", "new:new")),
+    ).not.toBeNull();
     await user.click(screen.getByRole("button", { name: "Start fresh" }));
     await user.click(
       within(screen.getByRole("alertdialog")).getByRole("button", {
@@ -929,13 +995,18 @@ describe("CreateRoute", () => {
     expect(screen.getByRole("textbox", { name: "Post title" })).toHaveValue("");
     expect(screen.getByText(JSON.stringify(emptyDocument))).toBeVisible();
     window.dispatchEvent(new Event("pagehide"));
-    expect(readDraftRecovery("new:new")).toBeNull();
+    expect(
+      readDraftRecovery(accountRecoveryKey("author-a", "new:new")),
+    ).toBeNull();
     await user.type(
       screen.getByRole("textbox", { name: "Post title" }),
       "Fresh writing",
     );
     window.dispatchEvent(new Event("pagehide"));
-    expect(readDraftRecovery("new:new")?.proposal.title).toBe("Fresh writing");
+    expect(
+      readDraftRecovery(accountRecoveryKey("author-a", "new:new"))?.proposal
+        .title,
+    ).toBe("Fresh writing");
     expect(saveDraftMock).not.toHaveBeenCalled();
     expect(publishPostMock).not.toHaveBeenCalled();
   });
@@ -990,7 +1061,10 @@ describe("CreateRoute", () => {
         "Keep this",
       );
       window.dispatchEvent(new Event("pagehide"));
-      expect(readDraftRecovery("new:new")?.proposal.title).toBe("Keep this");
+      expect(
+        readDraftRecovery(accountRecoveryKey("author-a", "new:new"))?.proposal
+          .title,
+      ).toBe("Keep this");
       expect(pushMock).not.toHaveBeenCalled();
     } finally {
       remove.mockRestore();
@@ -1326,7 +1400,7 @@ describe("CreateRoute", () => {
 
   it("ignores and clears an empty recovered snapshot", async () => {
     saveDraftRecovery(
-      "new:new",
+      accountRecoveryKey("author-a", "new:new"),
       {
         title: "",
         body: JSON.stringify({
@@ -1350,13 +1424,17 @@ describe("CreateRoute", () => {
 
     render(<CreateRoute />);
 
-    await waitFor(() => expect(readDraftRecovery("new:new")).toBeNull());
+    await waitFor(() =>
+      expect(
+        readDraftRecovery(accountRecoveryKey("author-a", "new:new")),
+      ).toBeNull(),
+    );
     expect(toastMock).not.toHaveBeenCalled();
   });
 
   it("silently loads unsaved work found in local storage", async () => {
     saveDraftRecovery(
-      "new:new",
+      accountRecoveryKey("author-a", "new:new"),
       {
         title: "Recovered title",
         body: JSON.stringify(validEnvelope),
@@ -1381,7 +1459,7 @@ describe("CreateRoute", () => {
 
   it("resolves storage media restored from a recovery snapshot", async () => {
     saveDraftRecovery(
-      "new:new",
+      accountRecoveryKey("author-a", "new:new"),
       {
         title: "Recovered media",
         body: JSON.stringify(inlineEnvelope),
@@ -1411,7 +1489,7 @@ describe("CreateRoute", () => {
 
   it("marks recovered media unavailable when the server cannot resolve it", async () => {
     saveDraftRecovery(
-      "new:new",
+      accountRecoveryKey("author-a", "new:new"),
       {
         title: "Recovered media",
         body: JSON.stringify(inlineEnvelope),
@@ -1438,7 +1516,7 @@ describe("CreateRoute", () => {
   it("removes an unavailable recovered media block", async () => {
     const user = userEvent.setup();
     saveDraftRecovery(
-      "new:new",
+      accountRecoveryKey("author-a", "new:new"),
       {
         title: "Recovered media",
         body: JSON.stringify(inlineEnvelope),
@@ -1789,7 +1867,7 @@ describe("CreateRoute", () => {
       updatedAt: 500,
     });
     saveDraftRecovery(
-      "draft:draft-1",
+      accountRecoveryKey("author-a", "draft:draft-1"),
       { title: "Local stale", body: JSON.stringify(validEnvelope), tags: [] },
       100,
     );
@@ -1798,7 +1876,9 @@ describe("CreateRoute", () => {
 
     expect(await screen.findByDisplayValue("Server newer")).toBeInTheDocument();
     expect(screen.queryByDisplayValue("Local stale")).toBeNull();
-    expect(readDraftRecovery("draft:draft-1")).toBeNull();
+    expect(
+      readDraftRecovery(accountRecoveryKey("author-a", "draft:draft-1")),
+    ).toBeNull();
   });
 
   it("restores a recovery snapshot newer than the server draft", async () => {
@@ -1814,7 +1894,7 @@ describe("CreateRoute", () => {
       updatedAt: 100,
     });
     saveDraftRecovery(
-      "draft:draft-1",
+      accountRecoveryKey("author-a", "draft:draft-1"),
       { title: "Local newer", body: JSON.stringify(validEnvelope), tags: [] },
       500,
     );
@@ -2122,7 +2202,7 @@ describe("CreateRoute", () => {
   it("opens the saved published post rather than an abandoned local edit", async () => {
     editPostIdParam.value = "post-1";
     saveDraftRecovery(
-      "published-edit:post-1",
+      accountRecoveryKey("author-a", "published-edit:post-1"),
       {
         title: "Abandoned edit",
         body: JSON.stringify(inlineEnvelope),
@@ -2149,7 +2229,11 @@ describe("CreateRoute", () => {
     expect(
       screen.queryByDisplayValue("Abandoned edit"),
     ).not.toBeInTheDocument();
-    expect(readDraftRecovery("published-edit:post-1")).toBeNull();
+    expect(
+      readDraftRecovery(
+        accountRecoveryKey("author-a", "published-edit:post-1"),
+      ),
+    ).toBeNull();
     expect(screen.getByRole("img", { name: "Inline image" })).toHaveAttribute(
       "src",
       "https://example.com/saved.png",
@@ -2193,7 +2277,7 @@ describe("CreateRoute", () => {
 
     expect(screen.getByDisplayValue("Unsaved post one")).toBeInTheDocument();
     saveDraftRecovery(
-      "published-edit:post-1",
+      accountRecoveryKey("author-a", "published-edit:post-1"),
       {
         title: "Unsaved post one",
         body: JSON.stringify(validEnvelope),
@@ -2205,7 +2289,11 @@ describe("CreateRoute", () => {
       screen.getByRole("button", { name: "Load requested document" }),
     );
     expect(await screen.findByDisplayValue("Post two")).toBeInTheDocument();
-    expect(readDraftRecovery("published-edit:post-1")).toBeNull();
+    expect(
+      readDraftRecovery(
+        accountRecoveryKey("author-a", "published-edit:post-1"),
+      ),
+    ).toBeNull();
   });
 
   it("clears a pending target when navigation becomes invalid", async () => {
@@ -3765,7 +3853,7 @@ describe("CreateRoute", () => {
       updatedAt: 1,
     });
     saveDraftRecovery(
-      "draft:draft-1",
+      accountRecoveryKey("author-a", "draft:draft-1"),
       {
         title: "Recovered title",
         body: JSON.stringify(validEnvelope),
@@ -3828,7 +3916,7 @@ describe("CreateRoute", () => {
       updatedAt: 1,
     });
     saveDraftRecovery(
-      "draft:draft-1",
+      accountRecoveryKey("author-a", "draft:draft-1"),
       {
         title: "Recovered title",
         body: JSON.stringify(validEnvelope),
@@ -3890,7 +3978,7 @@ describe("CreateRoute", () => {
       updatedAt: 1,
     });
     saveDraftRecovery(
-      "draft:draft-1",
+      accountRecoveryKey("author-a", "draft:draft-1"),
       {
         title: "Recovered title",
         body: JSON.stringify(validEnvelope),
@@ -3948,7 +4036,7 @@ describe("CreateRoute", () => {
       updatedAt: 1,
     });
     saveDraftRecovery(
-      "draft:draft-1",
+      accountRecoveryKey("author-a", "draft:draft-1"),
       {
         title: "Recovered title",
         body: JSON.stringify(validEnvelope),
@@ -3983,7 +4071,7 @@ describe("CreateRoute", () => {
       updatedAt: 1,
     });
     saveDraftRecovery(
-      "draft:draft-1",
+      accountRecoveryKey("author-a", "draft:draft-1"),
       {
         title: "Recovered title",
         body: JSON.stringify(validEnvelope),
@@ -4055,7 +4143,7 @@ describe("CreateRoute", () => {
       updatedAt: 1,
     });
     saveDraftRecovery(
-      "draft:draft-1",
+      accountRecoveryKey("author-a", "draft:draft-1"),
       {
         title: "Recovered title",
         body: JSON.stringify(validEnvelope),
@@ -4139,7 +4227,7 @@ describe("CreateRoute", () => {
       draftId === "draft-1" ? draftOne : draftTwo,
     );
     saveDraftRecovery(
-      "draft:draft-1",
+      accountRecoveryKey("author-a", "draft:draft-1"),
       {
         title: "Recovered title",
         body: JSON.stringify(validEnvelope),

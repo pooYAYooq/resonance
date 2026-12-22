@@ -13,7 +13,11 @@ import {
   getProposalEqualityKey,
   type CanonicalProposal,
 } from "@/lib/write-contract";
-import { clearDraftRecovery, readDraftRecovery } from "@/lib/draft-recovery";
+import {
+  clearDraftRecovery,
+  readDraftRecovery,
+  accountRecoveryKey,
+} from "@/lib/draft-recovery";
 import {
   hasUnsavedAuthoringWork,
   isEffectivelyEmptyProposal,
@@ -309,6 +313,22 @@ async function lookupOwnedCoverUrl(
  * @returns The blog post creation interface
  */
 export default function CreateRoute() {
+  const { isLoading: isAuthLoading, isAuthenticated } = useConvexAuth();
+  const currentUser = useQuery(
+    api.users.getCurrentUser,
+    !isAuthLoading && isAuthenticated ? {} : "skip",
+  );
+  if (isAuthLoading || !isAuthenticated || currentUser === undefined)
+    return (
+      <div role="status" className="py-12 text-center">
+        Loading editor…
+      </div>
+    );
+  if (!currentUser)
+    return (
+      <p role="alert">Your profile is unavailable. Please sign in again.</p>
+    );
+
   return (
     <>
       <CreateScrollbar />
@@ -323,13 +343,18 @@ export default function CreateRoute() {
           </div>
         }
       >
-        <CreateEditor />
+        <CreateEditor key={currentUser.userId} currentUser={currentUser} />
       </Suspense>
     </>
   );
 }
 
-function CreateEditor() {
+function CreateEditor({
+  currentUser,
+}: {
+  currentUser: { userId: string; displayName: string; avatarUrl?: string };
+}) {
+  const ownerId = currentUser.userId;
   const convex = useConvex();
   const activeUploadsRef = useRef(0);
   const [activeUploads, setActiveUploads] = useState(0);
@@ -341,6 +366,7 @@ function CreateEditor() {
     onUploadActivityChange: trackUploadActivity,
   });
   const [isPending, startTransition] = useTransition();
+  const [publishedDraft, setPublishedDraft] = useState<string>();
   const [draftId, setDraftId] = useState<Id<"posts"> | undefined>();
   const [coverStorageId, setCoverStorageId] = useState<Id<"_storage">>();
   const [coverImageUrl, setCoverImageUrl] = useState<string | undefined>();
@@ -454,11 +480,6 @@ function CreateEditor() {
     id: editorMode.id,
   };
   const capabilities = getEditorCapabilities(editorMode.mode);
-  const { isLoading: isAuthLoading, isAuthenticated } = useConvexAuth();
-  const currentUser = useQuery(
-    api.users.getCurrentUser,
-    !isAuthLoading && isAuthenticated ? {} : "skip",
-  );
   const hydratedDraft = useQuery(
     api.posts.getDraftById,
     activeTarget.editorMode === "draft" && activeTarget.id
@@ -881,7 +902,9 @@ function CreateEditor() {
         },
       });
       setDraftId(undefined);
-      const recovered = readRecoveredDraft(sessionKey);
+      const recovered = readRecoveredDraft(
+        accountRecoveryKey(ownerId, sessionKey),
+      );
       if (recovered) {
         form.reset({
           title: recovered.proposal.title,
@@ -974,7 +997,9 @@ function CreateEditor() {
     const serverImages = Object.fromEntries(
       target.inlineImages.map(({ storageId, url }) => [storageId, url]),
     );
-    const recovered = readRecoveredDraft(sessionKey);
+    const recovered = readRecoveredDraft(
+      accountRecoveryKey(ownerId, sessionKey),
+    );
     const serverUpdatedAt =
       typeof target.updatedAt === "number" ? target.updatedAt : 0;
     const matchesServer =
@@ -989,7 +1014,7 @@ function CreateEditor() {
       !matchesServer &&
       recovered.savedAt > serverUpdatedAt;
     if (recovered && !useRecovered) {
-      clearDraftRecovery(sessionKey);
+      clearDraftRecovery(accountRecoveryKey(ownerId, sessionKey));
     }
 
     if (recovered && useRecovered) {
@@ -1049,6 +1074,7 @@ function CreateEditor() {
     if (editorMode.mode === "draft") setDraftId(target._id);
     hydratedSessionKey.current = sessionKey;
   }, [
+    ownerId,
     claimRecoveredMedia,
     startRecoveredCoverResolution,
     clearCoverRetry,
@@ -1139,7 +1165,7 @@ function CreateEditor() {
   activeSessionKeyRef.current = activeSessionKey;
 
   const draftRecovery = useDraftRecovery({
-    sessionKey: activeSessionKey,
+    sessionKey: accountRecoveryKey(ownerId, activeSessionKey),
     ready: sessionState.baseline !== null,
     dirty: sessionState.dirty,
     proposal,
@@ -1538,7 +1564,13 @@ function CreateEditor() {
     ) : undefined;
 
   if (editorMode.mode !== "new") {
-    if (target === undefined) {
+    // Publishing removes the draft before navigation to Blog completes.
+    if (
+      target === undefined ||
+      (target === null &&
+        editorMode.mode === "draft" &&
+        (isPending || publishedDraft === editorMode.id))
+    ) {
       return (
         <DocumentStudio
           mode={editorMode.mode}
@@ -1869,6 +1901,7 @@ function CreateEditor() {
           toast.success("Post updated successfully!");
           router.push("/dashboard/published");
         } else if (mode === "publish") {
+          if (editorMode.mode === "draft") setPublishedDraft(editorMode.id);
           toast.success("Post published successfully!");
           router.push("/blog");
         } else {
@@ -2397,9 +2430,9 @@ function CreateEditor() {
                 inlineImages={reviewSnapshot.inlineImages}
                 coverUrl={reviewSnapshot.coverPreviewUrl}
                 author={{
-                  userId: currentUser?.userId ?? "preview-author",
-                  name: currentUser?.displayName ?? "You",
-                  avatarUrl: currentUser?.avatarUrl,
+                  userId: currentUser.userId,
+                  name: currentUser.displayName,
+                  avatarUrl: currentUser.avatarUrl,
                 }}
                 published={reviewSnapshot.published}
                 blockerMessage={

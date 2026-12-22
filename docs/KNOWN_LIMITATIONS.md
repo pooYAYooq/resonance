@@ -1,5 +1,18 @@
 # Known limitations
 
+## Portfolio guests
+
+Guest posts, comments and profile edits are public until discard. Cleanup is
+asynchronous and cannot prevent exposure before intervention. The guest upload allowance limits accepted content. Direct storage uploads
+can transfer bytes before validation, and files never reported to the app
+cannot be reconciled from a pending session alone. Local browser checks covered guest entry, saved covers, publishing,
+sign-out messaging and active-session discard. Hosted verification and
+an elapsed 24-hour cleanup check remain outstanding.
+Server cleanup cannot erase browser-local recovery copies. Account scoping
+prevents automatic restoration across accounts. Anyone with direct access to
+the browser profile can still inspect local storage.
+See [guest operations](ARCHITECTURE.md#portfolio-guest-access).
+
 Current constraints and verification gaps, not a second backlog. Scope and
 priorities belong in [ROADMAP.md](../ROADMAP.md). Remove or revise entries when
 evidence resolves them. The previous detailed delivery history remains in
