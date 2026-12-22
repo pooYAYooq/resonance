@@ -40,6 +40,8 @@
 
 ### Authentication
 
+- New guest accounts receive a distinct default display name based on
+  their generated username. Guests can still edit their display name.
 - Optional [portfolio guest access](docs/ARCHITECTURE.md#portfolio-guest-access)
   opens the shared community without credentials. Guests can publish, comment
   and use the authenticated workspace. Public contributions remain visible

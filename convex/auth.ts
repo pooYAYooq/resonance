@@ -164,6 +164,7 @@ export const authComponent = createClient<DataModel>(components.betterAuth, {
         }
         await ctx.runMutation(internal.usernames.provisionAccount, {
           authUserId: doc._id,
+          isAnonymous: doc.isAnonymous === true,
           name: doc.name ?? null,
           email: doc.email ?? null,
           image: doc.image ?? null,
