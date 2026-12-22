@@ -22,6 +22,8 @@ import type * as discover from "../discover.js";
 import type * as discoverProjection from "../discoverProjection.js";
 import type * as feed from "../feed.js";
 import type * as follows from "../follows.js";
+import type * as guestUploads from "../guestUploads.js";
+import type * as guests from "../guests.js";
 import type * as http from "../http.js";
 import type * as likes from "../likes.js";
 import type * as migrations from "../migrations.js";
@@ -67,6 +69,8 @@ declare const fullApi: ApiFromModules<{
   discoverProjection: typeof discoverProjection;
   feed: typeof feed;
   follows: typeof follows;
+  guestUploads: typeof guestUploads;
+  guests: typeof guests;
   http: typeof http;
   likes: typeof likes;
   migrations: typeof migrations;

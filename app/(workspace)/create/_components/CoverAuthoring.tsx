@@ -93,7 +93,12 @@ export default function CoverAuthoring({
       >
         {!cover && !failed
           ? "A cover is required to publish. You can save a draft without one."
-          : (statusLine ?? "A cover is required to publish.")}
+          : (statusLine ??
+            (failed || cover?.status === "failed"
+              ? "Replace or remove this cover."
+              : cover?.status === "resolved"
+                ? "Cover ready."
+                : "Preparing cover…"))}
       </p>
       {failed ? (
         <>

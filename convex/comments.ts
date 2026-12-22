@@ -11,10 +11,11 @@ import {
   internalMutation,
   mutation,
   query,
+  type MutationCtx,
   type QueryCtx,
 } from "./_generated/server";
 import { internal } from "./_generated/api";
-import type { Doc } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 import {
   paginationOptsValidator,
   paginationResultValidator,
@@ -449,63 +450,71 @@ export const deleteComment = mutation({
   handler: async (ctx, args) => {
     const user = await authComponent.safeGetAuthUser(ctx);
     if (!user) throw new ConvexError("Unauthorized");
-    const comment = await ctx.db.get(args.commentId);
-    if (!comment || comment.authorId !== user._id)
-      throw new ConvexError("Comment unavailable.");
-    if (comment.deletedAt !== undefined) return null;
-    const post = await requirePublishedPost(ctx, comment.postId);
-    if (!Number.isSafeInteger(post.commentCount) || post.commentCount < 1)
-      throw new ConvexError("Comment count is corrupted.");
-    if (comment.rootId) {
-      const root = await ctx.db.get(comment.rootId);
-      if (
-        !root ||
-        !Number.isSafeInteger(root.replyCount) ||
-        (root.replyCount ?? 0) < 1
-      )
-        throw new ConvexError("Reply count is corrupted.");
-      const remaining = root.replyCount! - 1;
-      await ctx.db.patch(root._id, {
-        replyCount: remaining,
-        ...(root.deletedAt !== undefined && remaining === 0
-          ? { hiddenAt: Date.now() }
-          : {}),
-      });
-      if (comment.replyToId) {
-        const target = await ctx.db.get(comment.replyToId);
-        if (!target || (target.directReplyCount ?? 0) < 1)
-          throw new ConvexError("Reply target count is corrupted.");
-        const remainingDirect = target.directReplyCount! - 1;
-        await ctx.db.patch(target._id, {
-          directReplyCount: remainingDirect,
-          ...(target.deletedAt !== undefined &&
-          target.rootId &&
-          remainingDirect === 0
-            ? { hiddenAt: Date.now() }
-            : {}),
-        });
-      }
-    }
-    await ctx.db.patch(comment._id, {
-      body: "",
-      deletedAt: Date.now(),
-      likeCount: 0,
-      ...((comment.rootId
-        ? (comment.directReplyCount ?? 0)
-        : (comment.replyCount ?? 0)) === 0
+    return deleteCommentForOwner(ctx, args, user._id);
+  },
+});
+
+export async function deleteCommentForOwner(
+  ctx: MutationCtx,
+  args: { commentId: Id<"comments"> },
+  ownerId: string,
+) {
+  const comment = await ctx.db.get(args.commentId);
+  if (!comment || comment.authorId !== ownerId)
+    throw new ConvexError("Comment unavailable.");
+  if (comment.deletedAt !== undefined) return null;
+  const post = await requirePublishedPost(ctx, comment.postId);
+  if (!Number.isSafeInteger(post.commentCount) || post.commentCount < 1)
+    throw new ConvexError("Comment count is corrupted.");
+  if (comment.rootId) {
+    const root = await ctx.db.get(comment.rootId);
+    if (
+      !root ||
+      !Number.isSafeInteger(root.replyCount) ||
+      (root.replyCount ?? 0) < 1
+    )
+      throw new ConvexError("Reply count is corrupted.");
+    const remaining = root.replyCount! - 1;
+    await ctx.db.patch(root._id, {
+      replyCount: remaining,
+      ...(root.deletedAt !== undefined && remaining === 0
         ? { hiddenAt: Date.now() }
         : {}),
     });
-    await ctx.db.patch(post._id, { commentCount: post.commentCount - 1 });
-    await updateDiscoverPostEngagement(ctx, post._id, {
-      commentCount: post.commentCount - 1,
-    });
-    await ctx.scheduler.runAfter(0, internal.comments.cleanupDeletedComment, {
-      commentId: comment._id,
-    });
-    return null;
-  },
-});
+    if (comment.replyToId) {
+      const target = await ctx.db.get(comment.replyToId);
+      if (!target || (target.directReplyCount ?? 0) < 1)
+        throw new ConvexError("Reply target count is corrupted.");
+      const remainingDirect = target.directReplyCount! - 1;
+      await ctx.db.patch(target._id, {
+        directReplyCount: remainingDirect,
+        ...(target.deletedAt !== undefined &&
+        target.rootId &&
+        remainingDirect === 0
+          ? { hiddenAt: Date.now() }
+          : {}),
+      });
+    }
+  }
+  await ctx.db.patch(comment._id, {
+    body: "",
+    deletedAt: Date.now(),
+    likeCount: 0,
+    ...((comment.rootId
+      ? (comment.directReplyCount ?? 0)
+      : (comment.replyCount ?? 0)) === 0
+      ? { hiddenAt: Date.now() }
+      : {}),
+  });
+  await ctx.db.patch(post._id, { commentCount: post.commentCount - 1 });
+  await updateDiscoverPostEngagement(ctx, post._id, {
+    commentCount: post.commentCount - 1,
+  });
+  await ctx.scheduler.runAfter(0, internal.comments.cleanupDeletedComment, {
+    commentId: comment._id,
+  });
+  return null;
+}
 
 export const cleanupDeletedComment = internalMutation({
   args: { commentId: v.id("comments") },

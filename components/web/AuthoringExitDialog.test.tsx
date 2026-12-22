@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { ExitDecision } from "@/lib/authoring-exit-policy";
+import { GuestContext } from "./guest-session";
 import { AuthoringExitDialog } from "./AuthoringExitDialog";
 
 const confirm = (
@@ -107,6 +108,30 @@ describe("AuthoringExitDialog", () => {
       screen.getByText(
         "Save a draft before leaving to avoid losing your work.",
       ),
+    ).toBeVisible();
+  });
+
+  it("warns guests that drafts cannot be recovered after sign-out", () => {
+    render(
+      <GuestContext.Provider value="guest">
+        <AuthoringExitDialog
+          open
+          decision={confirm("sign-out")}
+          pending={false}
+          error={null}
+          onStay={vi.fn()}
+          onLeave={vi.fn()}
+          onSave={vi.fn()}
+        />
+      </GuestContext.Provider>,
+    );
+    expect(screen.getByText(/return to this guest account/i)).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: "Save & sign out" }),
+    ).toBeNull();
+    expect(screen.getByRole("button", { name: "Cancel" })).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Discard & sign out" }),
     ).toBeVisible();
   });
 

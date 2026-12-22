@@ -282,6 +282,8 @@ for cleanup.
 
 ## Active post-1.0 work
 
+- Portfolio guest access and [cleanup](docs/ARCHITECTURE.md#portfolio-guest-access) are implemented; hosted verification remains pending.
+
 - Done. Reader and Review code block controls. See the
   [browser checks](docs/VISUAL_SYSTEM_EVIDENCE.md#reader-and-review-code-blocks).
 - Branded 404 with links to the blog and home is implemented; visual browser

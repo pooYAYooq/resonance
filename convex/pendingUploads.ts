@@ -1,3 +1,4 @@
+import { chargeGuest } from "./guestUploads";
 import { avatarOwned } from "./avatars";
 import { internal } from "./_generated/api";
 import {
@@ -119,8 +120,12 @@ export const createPendingUpload = mutation({
     const user = await requireAuthUser(ctx);
     const createdAt = Date.now();
     const expiresAt = createdAt + PENDING_UPLOAD_TTL_MS;
+    const guestReservation = user.isAnonymous
+      ? await chargeGuest(ctx, user._id)
+      : undefined;
     const uploadUrl = await ctx.storage.generateUploadUrl();
     const sessionId = await ctx.db.insert("pendingUploads", {
+      guestReservation,
       userId: user._id,
       createdAt,
       expiresAt,
@@ -209,6 +214,28 @@ export const finalizePendingUploadRecord = internalMutation({
         now,
         new Uint8Array(args.header),
       ));
+    if (valid && session.guestReservation !== undefined) {
+      const file = await ctx.db.system.get("_storage", args.storageId);
+      const guest = await ctx.db
+        .query("guestAccounts")
+        .withIndex("by_user", (q) => q.eq("userId", user._id))
+        .unique();
+      if (
+        !guest ||
+        guest.discarding ||
+        !file ||
+        file.size > session.guestReservation
+      ) {
+        await ctx.db.delete(args.sessionId);
+        await deleteStorageIfUnclaimed(ctx, args.storageId);
+        return { accepted: false };
+      }
+      await ctx.db.patch(guest._id, {
+        uploadedBytes:
+          (guest.uploadedBytes ?? 0) - session.guestReservation + file.size,
+      });
+      await ctx.db.patch(args.sessionId, { guestReservation: undefined });
+    }
     if (!valid) {
       await ctx.db.delete(args.sessionId);
       await deleteStorageIfUnclaimed(ctx, args.storageId);

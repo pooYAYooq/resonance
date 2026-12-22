@@ -1,3 +1,7 @@
+import {
+  GuestNotice,
+  GuestSessionBoundary,
+} from "@/components/web/GuestNotice";
 import type { Metadata, Viewport } from "next";
 import { Neuton, Work_Sans } from "next/font/google";
 import localFont from "next/font/local";
@@ -89,7 +93,11 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ConvexClientProvider>
-            <AuthoringExitProvider>{children}</AuthoringExitProvider>
+            <GuestNotice>
+              <AuthoringExitProvider>
+                <GuestSessionBoundary>{children}</GuestSessionBoundary>
+              </AuthoringExitProvider>
+            </GuestNotice>
           </ConvexClientProvider>
           <Toaster closeButton />
         </ThemeProvider>

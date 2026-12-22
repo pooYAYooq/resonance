@@ -24,6 +24,7 @@ components/ui/**
 .claude/skills/**
 
 # Local / env files
+.convex/
 .env*
 NOTES.local.md
 .next-docs/

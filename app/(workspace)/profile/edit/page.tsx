@@ -173,14 +173,24 @@ export default function EditProfileRoute() {
           aria-label="Username settings"
           className="density-form-controls min-w-0 spacing-form"
         >
-          <UsernameEditor
-            key={editorProfile.userId}
-            userId={editorProfile.userId}
-            initialUsername={editorProfile.username}
-            revision={editorProfile.usernameRevision}
-            newClaimAllowed={editorProfile.newUsernameClaim.allowed}
-            newClaimRetryAfterMs={editorProfile.newUsernameClaim.retryAfterMs}
-          />
+          {editorProfile.isGuest ? (
+            <div className="space-y-1">
+              <p>Guest account</p>
+              <p className="font-medium">@{editorProfile.username}</p>
+              <p className="type-supporting text-muted-foreground">
+                Only registered accounts can change usernames.
+              </p>
+            </div>
+          ) : (
+            <UsernameEditor
+              key={editorProfile.userId}
+              userId={editorProfile.userId}
+              initialUsername={editorProfile.username}
+              revision={editorProfile.usernameRevision}
+              newClaimAllowed={editorProfile.newUsernameClaim.allowed}
+              newClaimRetryAfterMs={editorProfile.newUsernameClaim.retryAfterMs}
+            />
+          )}
         </section>
 
         <section

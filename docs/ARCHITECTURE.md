@@ -6,6 +6,44 @@ the task, following the progressive documentation loading rule in `AGENTS.md`.
 
 ---
 
+## Portfolio guest access
+
+Set `GUEST_ACCESS=true` in Convex and build Next.js with
+`NEXT_PUBLIC_GUEST_ACCESS=true` to show **Continue as guest** on Home and Login.
+Both default to off. Disable the Convex setting to stop new sessions immediately.
+The hourly cleanup continues when entry is disabled.
+
+Better Auth's anonymous plugin uses normal sessions and profile provisioning.
+The creation trigger adds a guestAccounts row indexed by user and expiry.
+A shared token bucket allows ten registrations per minute with a burst of ten.
+Guests sign out before switching accounts. A notice shows the cleanup
+threshold in the visitor's local time. Profile and Settings omit synthetic email.
+
+Guest uploads share a 50 MiB lifetime allowance. Each direct upload URL reserves
+up to 25 MiB of remaining capacity. Successful finalization replaces this
+reservation with the verified file size exactly once. Abandoned or rejected
+uploads retain their reservation. Avatar registration charges the image and
+any editable source. Deleting files does not restore the allowance. Signing out alone leaves contributions
+visible until discard.
+
+In the Convex dashboard, run the internal query `guests:listGuests` with `{}`
+to preview the first 100 accounts by expiry. Match the username and copy the
+Better Auth user ID. Run `guests:discardGuest` with `{"userId":"<id>"}` for
+immediate intervention. This is destructive. Deleting a guest post also removes
+its discussion. On surviving posts, deletion clears guest comment text and
+preserves placeholders needed for replies. Never delete auth records by hand.
+
+`guests:discardExpired` with `{}` queues eligible guests in batches and runs
+hourly. Eligibility begins 24 hours after creation. Discard rechecks anonymous
+status, revokes sessions, drains contributions through scheduled mutations,
+then deletes the identity through the adapter so profile retirement runs.
+Each guest stores the scheduled cleanup ID. Sweeps skip pending and running
+jobs and retry cancelled or failed jobs. Check scheduled function failures and retry discard by ID if interrupted.
+Guest usernames are read-only. Discard releases the original generated claim
+before retirement. Unused uploads follow existing expiry jobs. Registered
+username reservations, historical
+view and growth metrics and thread placeholders can outlive the account.
+
 ## Custom profile photos
 
 The lazy ImageCropDialog and image-crop utilities operate on local files.
@@ -807,7 +845,11 @@ block through that path and fails if any block is discarded or rejected.
 
 Body headings use H2 through H6; the separate page title is the only H1.
 
-Unsaved new-post and draft work is kept in a per-session `localStorage` snapshot
+The editor waits for the authenticated profile and remounts on an account
+change. Its `localStorage` recovery key includes the account ID and document
+session. Legacy snapshots without an owner stay untouched and are never
+restored automatically. The editor uses the same key for reads, writes and
+removal
 (`lib/draft-recovery.ts`, driven by `useDraftRecovery`). It is written while the
 session is dirty (debounced, flushed on `pagehide`) and loaded back into the
 form and editor during hydration with no prompt. The snapshot is cleared when
@@ -1085,10 +1127,10 @@ styled/canonical pair.
 
 `users` gains optional `username` (styled), `usernameLower` (canonical), and
 `usernameRevision` (independent editor revision); existing records stay valid
-with the fields absent. The `usernameClaims` table holds one permanent row per
+with the fields absent. The `usernameClaims` table holds one row per
 canonical spelling with `by_usernameLower` for lookups and `by_ownerUserId` for
 bounded owner cleanup and a future private previous-name list. A present
-`ownerUserId` means the name belongs to that account permanently; an absent
+`ownerUserId` identifies the owner. Registered claims are permanent. An absent
 owner means a deleted account's name is permanently blocked, never free.
 
 `convex/usernameModel.ts` performs the transactional write shared by the public

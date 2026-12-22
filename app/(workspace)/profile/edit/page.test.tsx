@@ -195,6 +195,17 @@ describe("EditProfileRoute", () => {
     expect(link).toHaveTextContent("Back to profile");
   });
 
+  it("shows a read-only guest username and keeps profile editing available", () => {
+    currentQueryValue = { ...editorProfile, isGuest: true };
+    render(<SettingsRoute />);
+    expect(
+      screen.getByRole("region", { name: "Username settings" }),
+    ).toHaveTextContent("@pooya");
+    expect(screen.getByText(/only registered accounts/i)).toBeVisible();
+    expect(screen.queryByRole("textbox", { name: "Username" })).toBeNull();
+    expect(screen.getByRole("textbox", { name: "Instagram" })).toBeVisible();
+  });
+
   it("falls back to settings when the owner has no username", () => {
     currentQueryValue = { ...editorProfile, username: null };
     render(<SettingsRoute />);

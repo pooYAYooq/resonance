@@ -22,6 +22,8 @@ export const claimUsername = mutation({
   handler: async (ctx, args) => {
     const authUser = await authComponent.safeGetAuthUser(ctx);
     if (!authUser) throw new ConvexError("Unauthorized");
+    if (authUser.isAnonymous)
+      throw new ConvexError("Only registered accounts can change usernames.");
     const user = await getOwnProfile(ctx, authUser._id);
     if (!user) throw new ConvexError("Unauthorized");
     return await saveUsername(ctx, user, args.expectedRevision, args.username);

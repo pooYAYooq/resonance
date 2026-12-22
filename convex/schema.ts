@@ -19,6 +19,15 @@ import { v } from "convex/values";
  * - Timestamps (`createdAt`, `updatedAt`) are required on all tables.
  */
 export default defineSchema({
+  guestAccounts: defineTable({
+    userId: v.string(),
+    expiresAt: v.number(),
+    discarding: v.boolean(),
+    cleanupJob: v.optional(v.id("_scheduled_functions")),
+    uploadedBytes: v.optional(v.number()),
+  })
+    .index("by_user", ["userId"])
+    .index("by_expiry", ["expiresAt"]),
   /** Blog posts. Each post belongs to an author and tracks comment count. */
   posts: defineTable({
     title: v.string(),
@@ -100,6 +109,7 @@ export default defineSchema({
     hiddenAt: v.optional(v.number()),
     orderKey: v.string(),
   })
+    .index("by_author_deleted", ["authorId", "deletedAt"])
     .index("by_postId", ["postId"])
     .index("by_postId_and_createdAt", ["postId", "createdAt"])
     .index("by_rootId_and_hiddenAt_and_createdAt_and_orderKey", [
@@ -149,7 +159,9 @@ export default defineSchema({
     commentId: v.id("comments"),
     userId: v.string(),
     createdAt: v.number(),
-  }).index("by_commentId_and_userId", ["commentId", "userId"]),
+  })
+    .index("by_user", ["userId"])
+    .index("by_commentId_and_userId", ["commentId", "userId"]),
 
   /**
    * Individual follow relationships, one per follower per followed
@@ -232,6 +244,7 @@ export default defineSchema({
     createdAt: v.number(),
     readAt: v.optional(v.number()),
   })
+    .index("by_actor", ["actorId"])
     .index("by_recipientId_and_createdAt", ["recipientId", "createdAt"])
     .index("by_recipientId_and_actorId_and_dedupeKey", [
       "recipientId",
@@ -418,8 +431,8 @@ export default defineSchema({
     .index("by_email", ["email"]),
 
   /**
-   * Permanent username ownership, one row per canonical spelling for the life
-   * of the deployment. `ownerUserId` present means the name belongs to that
+   * Guest discard releases the initial generated claim before retirement.
+   * Other claims are permanent. `ownerUserId` present means the name belongs to that
    * account forever; absent means the name is permanently blocked (a deleted
    * account's name). Absent never means free.
    */
@@ -449,6 +462,7 @@ export default defineSchema({
    * owned by the Better Auth user and is consumed when a post is published.
    */
   pendingUploads: defineTable({
+    guestReservation: v.optional(v.number()),
     userId: v.string(),
     postId: v.optional(v.id("posts")),
     storageId: v.optional(v.id("_storage")),
@@ -572,6 +586,7 @@ export default defineSchema({
     updatedAt: v.optional(v.number()),
     leaseVersion: v.optional(v.number()),
   })
+    .index("by_author", ["authorId"])
     .index("by_postId", ["postId"])
     .index("by_lockedUntil", ["lockedUntil"]),
 

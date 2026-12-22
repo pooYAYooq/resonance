@@ -134,6 +134,8 @@ pnpm lint && pnpm typecheck && pnpm test:ci && pnpm test:component && pnpm build
 
 ## Project Structure
 
+For portfolio guest setup and manual moderation, see [guest access](docs/ARCHITECTURE.md#portfolio-guest-access).
+
 ```text
 app/
   fonts/                      # JetBrainsMono Nerd Font Propo WOFF2, OFL license, provenance
@@ -221,6 +223,8 @@ app/
   api/auth/[...all]/          # Better Auth route handler → Convex HTTP
 
 convex/
+  guestUploads.ts             # Guest upload allowance and reservations
+  guests.ts                   # Internal guest listing, discard and hourly cleanup
   schema.ts                   # Database schema, including Discover projections and counters, and users.welcomeDismissedAt
                               # (one-time welcome state)
   posts.ts                    # Draft save/publish, published editing/deletion, published-only reads, uploads, claims, and URL hydration

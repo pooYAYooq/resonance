@@ -50,6 +50,7 @@ async function scheduleDiscoverRepairIfNeeded(
 }
 
 const userValidator = v.object({
+  guestExpiresAt: v.optional(v.number()),
   _id: v.id("users"),
   _creationTime: v.number(),
   userId: v.string(),
@@ -158,8 +159,17 @@ export const getCurrentUser = query({
       .withIndex("by_userId", (q) => q.eq("userId", authUser._id))
       .unique();
     if (!user) return null;
+    const guest = authUser.isAnonymous
+      ? await ctx.db
+          .query("guestAccounts")
+          .withIndex("by_user", (q) => q.eq("userId", authUser._id))
+          .unique()
+      : null;
     const result = {
       ...user,
+      ...(authUser.isAnonymous
+        ? { email: undefined, guestExpiresAt: guest?.expiresAt }
+        : {}),
       avatarUrl: (await avatarUrl(ctx, user)) ?? undefined,
     };
     delete result.avatarStorageId;

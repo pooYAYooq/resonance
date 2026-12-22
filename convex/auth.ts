@@ -20,6 +20,13 @@ import { components, internal } from "./_generated/api";
 import { DataModel } from "./_generated/dataModel";
 import { env } from "./_generated/server";
 import { betterAuth } from "better-auth/minimal";
+import { anonymous } from "better-auth/plugins";
+import {
+  APIError,
+  createAuthMiddleware,
+  getSessionFromCtx,
+} from "better-auth/api";
+import { rateLimiter } from "./rateLimiter";
 import authConfig from "./auth.config";
 
 /**
@@ -140,11 +147,21 @@ const authFunctions: AuthFunctions = internal.auth;
  */
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 
+export const GUEST_SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+
 export const authComponent = createClient<DataModel>(components.betterAuth, {
   authFunctions,
   triggers: {
     user: {
       onCreate: async (ctx, doc) => {
+        if (doc.isAnonymous) {
+          await rateLimiter.limit(ctx, "guestCreation", { throws: true });
+          await ctx.db.insert("guestAccounts", {
+            userId: doc._id,
+            expiresAt: doc.createdAt + GUEST_SESSION_TTL_MS,
+            discarding: false,
+          });
+        }
         await ctx.runMutation(internal.usernames.provisionAccount, {
           authUserId: doc._id,
           name: doc.name ?? null,
@@ -242,6 +259,37 @@ export const createAuth = (ctx: GenericCtx<DataModel>) => {
       requireEmailVerification: false,
     },
     ...(Object.keys(socialProviders).length > 0 && { socialProviders }),
-    plugins: [convex({ authConfig })],
+    hooks: {
+      before: createAuthMiddleware(async (request) => {
+        const path = request.path;
+        if (
+          path === "/sign-in/anonymous" &&
+          process.env.GUEST_ACCESS !== "true"
+        )
+          throw new APIError("FORBIDDEN");
+        if (
+          /^\/(sign-in|sign-up|link-social|set-password|change-email|change-password|update-user|callback|oauth2)(\/|$)/.test(
+            path,
+          )
+        ) {
+          const session = await getSessionFromCtx(request);
+          if (
+            session &&
+            (path === "/sign-in/anonymous" ||
+              ("isAnonymous" in session.user && session.user.isAnonymous))
+          )
+            throw new APIError("FORBIDDEN", {
+              message: "Sign out before switching accounts.",
+            });
+        }
+      }),
+    },
+    plugins: [
+      anonymous({
+        generateName: () => "Guest",
+        disableDeleteAnonymousUser: true,
+      }),
+      convex({ authConfig }),
+    ],
   });
 };

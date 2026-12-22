@@ -1,3 +1,4 @@
+import { chargeGuest } from "./guestUploads";
 import { sourceValidator } from "./avatarSource";
 import { ConvexError, v } from "convex/values";
 import {
@@ -53,6 +54,13 @@ export const register = internalMutation({
   handler: async (ctx, args) => {
     const createdAt = Date.now(),
       expiresAt = createdAt + 3600000;
+    const file = await ctx.db.system.get("_storage", args.storageId);
+    if (!file) throw new ConvexError("Photo unavailable.");
+    await chargeGuest(
+      ctx,
+      args.owner,
+      file.size + (args.source?.bytes.byteLength ?? 0),
+    );
     if (args.source)
       await ctx.db.insert("avatarSources", {
         source: args.source,
