@@ -11,11 +11,13 @@ import {
   MAX_POST_AUTHOR_NAME_CODE_POINTS,
   truncatePostAuthorName,
 } from "../lib/post-capacity";
+import { GENERATED_USERNAME_PREFIX } from "../lib/username";
 import { ensureUsername } from "./usernameModel";
 
 /** The Better Auth user fields provisioning reads; the doc itself is opaque. */
 export type AuthUserLike = {
   _id: string;
+  isAnonymous?: boolean | null;
   name?: string | null;
   email?: string | null;
   image?: string | null;
@@ -107,5 +109,10 @@ export async function ensureAppProfile(
     throw new ConvexError("Failed to create the app profile");
   }
   const user = await ensureUsername(ctx, created);
+  if (authUser.isAnonymous && user.username) {
+    const displayName = `Guest ${user.username.slice(GENERATED_USERNAME_PREFIX.length)}`;
+    await ctx.db.patch(user._id, { displayName });
+    return { user: { ...user, displayName }, created: true };
+  }
   return { user, created: true };
 }

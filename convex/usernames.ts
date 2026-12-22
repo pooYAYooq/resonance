@@ -65,6 +65,7 @@ export const checkUsernameAvailability = query({
 export const provisionAccount = internalMutation({
   args: {
     authUserId: v.string(),
+    isAnonymous: v.optional(v.boolean()),
     name: v.union(v.string(), v.null()),
     email: v.union(v.string(), v.null()),
     image: v.union(v.string(), v.null()),
@@ -74,6 +75,7 @@ export const provisionAccount = internalMutation({
   handler: async (ctx, args): Promise<null> => {
     await ensureAppProfile(ctx, {
       _id: args.authUserId,
+      isAnonymous: args.isAnonymous,
       name: args.name,
       email: args.email,
       image: args.image,
