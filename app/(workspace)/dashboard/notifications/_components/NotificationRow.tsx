@@ -306,7 +306,7 @@ export function NotificationRow({
         {(notification.type === "comment" ||
           notification.type === "comment_like") &&
           notification.excerpt && (
-            <p className="col-start-2 row-start-3 mt-2 line-clamp-2 min-w-0 break-words text-sm leading-tight italic text-foreground">
+            <p className="col-start-2 row-start-3 mt-2 line-clamp-2 min-w-0 break-words text-sm leading-tight text-foreground">
               “
               <Link
                 href={commentHref!}
@@ -573,7 +573,7 @@ export function NotificationRow({
                 ) : (
                   <>
                     {notification.excerpt && (
-                      <blockquote className="mt-2 border-l-2 border-border pl-4 text-sm italic text-foreground">
+                      <blockquote className="mt-2 border-l-2 border-border pl-4 text-sm text-foreground">
                         <Link
                           href={commentHref!}
                           className="rounded-sm hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
