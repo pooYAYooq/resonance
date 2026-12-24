@@ -1,6 +1,6 @@
 ---
-name: code-review
-description: "AI-powered code review using CodeRabbit. Default code-review skill. Trigger for any explicit review request AND autonomously when the agent thinks a review is needed (code/PR/quality/security)."
+name: coderabbit-review
+description: "Review changes with CodeRabbit only when the user explicitly requests a CodeRabbit review."
 metadata:
   version: "0.1.0"
 ---
@@ -18,13 +18,7 @@ AI-powered code review using CodeRabbit. Enables developers to implement feature
 
 ## When to Use
 
-When user asks to:
-
-- Review code changes / Review my code
-- Check code quality / Find bugs or security issues
-- Get PR feedback / Pull request review
-- What's wrong with my code / my changes
-- Run coderabbit / Use coderabbit
+Use only for explicit CodeRabbit review requests. Generic review requests do not authorize sending diffs to CodeRabbit.
 
 ## How to Review
 
@@ -105,7 +99,7 @@ Create a task list for issues found that need to be addressed.
 
 ### 4. Fix Issues (Autonomous Workflow)
 
-When user requests implementation + review:
+When the user requests implementation and a CodeRabbit review:
 
 1. Implement the requested feature
 2. Run `coderabbit review --agent` with any requested scope flags (`-t`, `--base`, `--base-commit`, `--dir`)

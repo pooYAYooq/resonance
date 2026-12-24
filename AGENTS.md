@@ -134,6 +134,21 @@ of every session. It defines the working style the maintainer expects: defended
 opinions, honest pushback on scope and complexity, explicit decisions before
 reopening deferrals, and small verifiable changes.
 
+### Workflow selection
+
+- Scale work to the task. Honor explicitly selected skills and approved
+  decisions. Choose one lead workflow for planning or diagnosis and use
+  other skills for specific open questions.
+- Reuse approved specs and plans. Avoid duplicating them in the issue tracker.
+- Use one behavior-focused TDD loop. After tests pass, keep cleanup small
+  and behavior-preserving. Raise broader refactoring during review.
+- Reuse existing test and review results when they cover the same revision
+  and scope. Keep all required CI and acceptance checks.
+- Use `code-review` for standards and spec review. Use `coderabbit-review`
+  only when the user explicitly requests CodeRabbit.
+- Repository rules for local artifacts, documentation, Git approvals and
+  PRs apply throughout every skill workflow.
+
 ## Status and PR workflow
 
 - Update completed local plan steps and reconcile the affected permanent docs
